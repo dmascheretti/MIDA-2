@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 guide ��� 00-intro</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+  math[display=block]{overflow-x:auto;margin:.6em 0}
+  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#introduction-to-mida-2"
+id="toc-introduction-to-mida-2">Introduction to MIDA 2</a>
+<ul>
+<li><a href="#what-the-course-is-about"
+id="toc-what-the-course-is-about">What the course is about</a></li>
+<li><a href="#running-example-abs-braking"
+id="toc-running-example-abs-braking">Running example: ABS
+braking</a></li>
+<li><a href="#two-ways-to-build-a-model"
+id="toc-two-ways-to-build-a-model">Two ways to build a model</a></li>
+<li><a href="#state-sensing-software-sensing"
+id="toc-state-sensing-software-sensing">State sensing (software
+sensing)</a></li>
+<li><a href="#course-map" id="toc-course-map">Course map</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="introduction-to-mida-2">Introduction to MIDA 2</h1>
+<h2 id="what-the-course-is-about">What the course is about</h2>
+<ul>
+<li>Subtitle: <em>Black-box approaches for modeling and variable
+estimation.</em></li>
+<li>Picture: a car with sensors produces measured signals <span
+class="math inline">s(t)</span>, which feed a <strong>black-box
+(data-driven) model</strong> that outputs an estimate <span
+class="math inline">\hat y(t)</span> of a variable of interest.</li>
+<li>The black-box model is trained by <strong>supervised
+learning</strong> on recorded input/output data <span
+class="math inline">u(t), y(t)</span>.</li>
+</ul>
+<p>The whole course is about two closely related things:</p>
+<ol type="1">
+<li><strong>Building models from data</strong> (system identification):
+find a mathematical model of a dynamic system using measured inputs and
+outputs instead of physics.</li>
+<li><strong>Estimating variables that are not measured</strong> (state
+sensing, <em>virtual sensing</em>, <em>software sensing</em>): compute
+<span class="math inline">\hat y(t)</span> from signals <span
+class="math inline">s(t)</span> that <em>are</em> measured.</li>
+</ol>
+<p>"Black-box" means we do not care about the physics inside the box. We
+only want the input→output behaviour to be reproduced well.</p>
+<h3 id="course-organisation-and-exam">Course organisation and exam</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MIDA 1</strong></td>
+<td>General introduction to statistical learning, with a focus on
+dynamic systems</td>
+</tr>
+<tr class="even">
+<td><strong>MIDA 2</strong></td>
+<td>Focus on <strong>control-oriented learning</strong>: (i) system
+identification/modeling with a black-box approach; (ii) variable
+estimation (state sensing / virtual sensing)</td>
+</tr>
+</tbody>
+</table>
+<p>Together, MIDA 1 and MIDA 2 form one machine-learning course
+(lecturers: Sergio Savaresi, Giulio Panzani).</p>
+<p><strong>Exam: two parts</strong>, MIDA 1 (1 h 10 min) and MIDA 2 (1 h
+10 min). Each part has <strong>2 exercises + 2 theory
+questions</strong>.</p>
+<p>This repo covers MIDA 2 only. Because each part has two theory
+questions, you need to be able to <em>derive</em> and <em>explain</em>
+the main results, not only apply them. The theory chapters here are
+written with that in mind: every important derivation is spelled
+out.</p>
+<h2 id="running-example-abs-braking">Running example: ABS braking</h2>
+<h3 id="reference-example-abs-for-a-car-block-diagram">Reference
+example: ABS for a car (block diagram)</h3>
+<p><span class="math display">
+u(t) = V(t)\ \longrightarrow\ \boxed{\text{Car dynamics (vehicle +
+wheels)}}\ \longrightarrow\ y(t) = \lambda(t)
+</span></p>
+<ul>
+<li><strong>Input</strong> <span class="math inline">u(t) = V(t)</span>:
+voltage applied to the electric motor of the brake actuator.</li>
+<li><strong>Output</strong> <span class="math inline">y(t) =
+\lambda(t)</span>: longitudinal <strong>wheel slip</strong>.</li>
+</ul>
+<p>The ABS (Anti-lock Braking System) is the running example of the
+course. The thing we can act on is the voltage of the brake actuator's
+e-motor. The thing we want to control is the wheel slip. Everything
+between them (motor, hydraulics, wheel, tyre, vehicle) is "the
+system".</p>
+<h3 id="longitudinal-wheel-slip">Longitudinal wheel slip</h3>
+<p><span class="math display">
+\lambda(t) = \frac{v(t) - \omega(t)\,R}{v(t)}, \qquad 0 \le \lambda(t)
+\le 1
+</span></p>
+<ul>
+<li><span class="math inline">v(t)</span>: longitudinal speed of the
+vehicle (wheel centre); <span class="math inline">\omega(t)</span>:
+angular speed of the wheel; <span class="math inline">R</span>: wheel
+radius.</li>
+<li><span class="math inline">F_x(t)</span>: longitudinal friction force
+between tyre and ground, which brakes the car.</li>
+<li><span class="math inline">\lambda</span> is
+<strong>dimensionless</strong>: <span class="math inline">\lambda =
+0</span> means the wheel is <strong>free-rolling</strong> (<span
+class="math inline">\omega R = v</span>); <span
+class="math inline">\lambda = 1</span> means the wheel is
+<strong>locked</strong> (<span class="math inline">\omega = 0</span>
+while <span class="math inline">v &gt; 0</span>).</li>
+</ul>
+<p><span class="math inline">\omega R</span> is the speed of the tyre's
+contact point relative to the wheel centre. If it equals the vehicle
+speed, there is no sliding. When you brake, the wheel slows down more
+than the car, so <span class="math inline">\omega R &lt; v</span> and
+the slip grows. The definition above is the <strong>braking</strong>
+slip. In braking, <span class="math inline">0 \le \omega R \le v</span>,
+which is why <span class="math inline">\lambda \in [0,1]</span>.</p>
+<h3 id="longitudinal-tyre-force-vs-slip">Longitudinal tyre force vs.
+slip</h3>
+<ul>
+<li>The curve <span class="math inline">F_x(\lambda)</span> grows from
+0, reaches a <strong>peak</strong> at <span class="math inline">\lambda
+= \bar\lambda</span>, then decreases towards <span
+class="math inline">\lambda = 1</span>.</li>
+<li><strong>Stable region</strong> <span class="math inline">0 \le
+\lambda &lt; \bar\lambda</span>: more slip gives more braking
+force.</li>
+<li><strong>Unstable region</strong> <span
+class="math inline">\bar\lambda &lt; \lambda \le 1</span>: more slip
+gives <em>less</em> braking force, so the wheel tends to lock.</li>
+<li><span class="math inline">\bar\lambda</span> is the <strong>best
+performance point</strong>: maximum braking force, on the boundary
+between stability and instability.</li>
+</ul>
+<p>This is why ABS exists. Beyond the peak there is positive feedback:
+more brake torque → more slip → less friction force → the wheel
+decelerates even faster → it locks. A locked wheel gives less braking
+force <em>and</em> no lateral force, so the car can't be steered.
+Typical <span class="math inline">\bar\lambda</span> on dry asphalt is
+about 0.1–0.2.</p>
+<h3 id="abs-control-when-the-driver-overshoots-the-peak">ABS: control
+when the driver overshoots the peak</h3>
+<p><span class="math display">
+\bar\lambda\ (\text{desired slip}) \to \boxed{\text{ABS control
+algorithm}} \xrightarrow{\ V(t)\ } \boxed{\text{System (vehicle +
+wheels)}} \to \lambda(t)
+</span> with feedback of <span class="math inline">\lambda(t)</span> to
+the controller.</p>
+<ul>
+<li><strong>Why ABS is needed</strong>: if the driver asks for more slip
+than the optimum (overshoots the peak of <span
+class="math inline">F_x</span>), the tyre enters the unstable region and
+the wheel locks.</li>
+<li><strong>Model-based design</strong>: to design the ABS controller we
+need a model of the system. <strong>Key question: how do we model the
+dynamics from <span class="math inline">V(t)</span> to <span
+class="math inline">\lambda(t)</span>?</strong></li>
+</ul>
+<p>This motivates the first half of the course: you need a
+<strong>model</strong> to design a controller. The rest of the intro
+shows the two ways to get one.</p>
+<h3 id="multi-domain-modeling-of-vehicle-dynamics">Multi-domain modeling
+of vehicle dynamics</h3>
+<p>The chain from <span class="math inline">V(t)</span> to <span
+class="math inline">\lambda(t)</span> crosses several physical
+domains:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Block</th>
+<th>Dynamics</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Electric motor</td>
+<td>current dynamics in the e-motor</td>
+<td><strong>E</strong> (electrical)</td>
+</tr>
+<tr class="even">
+<td>Motor position / gears</td>
+<td>mechanical dynamics of the drivetrain</td>
+<td><strong>M</strong> (mechanical)</td>
+</tr>
+<tr class="odd">
+<td>Braking hydraulics</td>
+<td>hydraulic dynamics of the actuator (pressure)</td>
+<td><strong>H</strong> (hydraulic)</td>
+</tr>
+<tr class="even">
+<td>Wheel</td>
+<td>rotational dynamics of the wheel</td>
+<td><strong>M</strong></td>
+</tr>
+<tr class="odd">
+<td>Tyre</td>
+<td>tyre force dynamics (relaxation)</td>
+<td><strong>M</strong></td>
+</tr>
+<tr class="even">
+<td>Vehicle body</td>
+<td>longitudinal dynamics of the vehicle</td>
+<td><strong>M</strong></td>
+</tr>
+</tbody>
+</table>
+<p>It is a <strong>multi-domain (E, H, M) modeling problem</strong>.
+There are at least two ways to solve it: detailed physical (white-box)
+modeling, or data-driven (black-box / grey-box) modeling.</p>
+<p>Writing a first-principles model for every block is possible, but
+slow. It needs many parameters (motor constants, hydraulic volumes, tyre
+stiffness...), which are hard to measure. This motivates the black-box
+alternative.</p>
+<h2 id="two-ways-to-build-a-model">Two ways to build a model</h2>
+<h3 id="two-modeling-approaches-white-box-vs-black-box">Two modeling
+approaches: white-box vs. black-box</h3>
+<p><strong>1. White-box modeling</strong>: the model comes from first
+principles, e.g. <span class="math display">
+\begin{cases}
+m\,\dot v = \sum F = -F_x \quad &amp;\text{(vehicle longitudinal
+dynamics, Newton)}\\
+J\,\dot\omega = R\,F_x - T_b \quad &amp;\text{(wheel rotational
+dynamics, } T_b \text{ = brake torque)}\\
+\ \vdots &amp; \text{(motor, hydraulics, ...)}
+\end{cases}
+</span></p>
+<p><strong>2. Black-box modeling</strong>: run an
+<strong>experiment</strong> → collect <strong>data</strong> →
+<strong>learn</strong> the model from the data.</p>
+<ul>
+<li>Input <span class="math inline">u(t) = V(t)</span> (e.g. brake
+voltage/pressure), usually a rich random-like signal. Output <span
+class="math inline">y(t) = \lambda(t)</span>.</li>
+<li>Samples <span class="math inline">t = 1, 2, \dots, N</span>,
+sampling time <span class="math inline">\Delta</span> (e.g. 5 ms),
+number of data points <span class="math inline">N</span>.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>White-box</th>
+<th>Black-box</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Based on</td>
+<td>physics, first principles</td>
+<td>measured data</td>
+</tr>
+<tr class="even">
+<td>Needs</td>
+<td>knowledge of the system + parameter values</td>
+<td>an experiment that is "informative" enough</td>
+</tr>
+<tr class="odd">
+<td>Result</td>
+<td>physically interpretable model</td>
+<td>input-output model, parameters have no physical meaning</td>
+</tr>
+<tr class="even">
+<td>Typical cost</td>
+<td>long modeling time</td>
+<td>quick, but needs data and validation</td>
+</tr>
+</tbody>
+</table>
+<p>Grey-box (chapter 2.6) is the mix of the two: a physical structure
+with some parameters estimated from data.</p>
+<h2 id="state-sensing-software-sensing">State sensing (software
+sensing)</h2>
+<h3 id="second-problem-state-sensing--variable-estimation">Second
+problem: state sensing / variable estimation</h3>
+<ul>
+<li>The slip <span class="math inline">\lambda(t) = \dfrac{v(t) -
+\omega(t)R}{v(t)}</span> needs <span
+class="math inline">\omega(t)</span> (easy: wheel
+<strong>encoder</strong>) and <span class="math inline">v(t)</span>
+(hard: from <strong>GPS</strong> or optical sensors).</li>
+<li><strong>Limits of direct measurement</strong>: GPS is not always
+available (tunnels, urban canyons, low coverage). Optical ground-speed
+sensors are not always available (dirt, weather, occlusions), and they
+are expensive.</li>
+<li><strong>So we must estimate</strong> <span
+class="math inline">v(t)</span> (and hence <span
+class="math inline">\lambda(t)</span>), using a model and the signals
+that <em>are</em> measured, e.g. wheel speeds <span
+class="math inline">\omega_1,\dots,\omega_4</span>, longitudinal
+acceleration <span class="math inline">a_x</span>, steering angle <span
+class="math inline">\delta</span>, GPS when available, IMU...</li>
+<li>Block diagram: <span class="math inline">V(t) \to</span> System
+<span class="math inline">\to \lambda(t)</span> (not measurable). The
+measured signals go into a <strong>state estimator /
+sensor-fusion</strong> block, which outputs <span
+class="math inline">\hat v(t)</span> and therefore <span
+class="math inline">\hat\lambda(t)</span>.</li>
+<li><strong>Goal</strong>: estimate the unmeasurable wheel slip <span
+class="math inline">\lambda(t)</span> with a model-based observer or a
+data-driven estimator (sensor fusion).</li>
+</ul>
+<p>This is the second big topic of MIDA 2: <strong>software (virtual)
+sensing</strong>. A variable that we can't measure cheaply or reliably
+is computed from other measurements. There are two families of
+solutions, both in the course:</p>
+<ul>
+<li><strong>model-based</strong> (e.g. the Kalman filter, chapter 2.4):
+needs a model of the system;</li>
+<li><strong>black-box</strong> (chapter 2.5): learn the map from
+measured signals to the variable directly from data, using a training
+set where the variable <em>was</em> measured (e.g. with an expensive
+sensor during testing).</li>
+</ul>
+<h3 id="summary-of-a-general-control-architecture-eg-abs">Summary of a
+general control architecture (e.g. ABS)</h3>
+<p><span class="math display">
+\underbrace{\text{Reference calculation \&amp; planning}}_{\text{e.g.
+desired slip}} \xrightarrow{\bar\lambda} \text{Control algorithm}
+\xrightarrow{u = V} \text{System (vehicle + wheels)}
+\xrightarrow{\lambda} \text{output}
+</span> <strong>Sensors</strong> measure some variables (e.g. wheel
+speeds). An estimator turns them into <span
+class="math inline">\hat\lambda</span>, which is fed back to the
+controller.</p>
+<p>This course focuses on:</p>
+<ol type="1">
+<li><strong>System modeling</strong>: modeling the vehicle and its
+subsystems.</li>
+<li><strong>State sensing / variable estimation</strong>: estimating
+relevant variables from available sensors.</li>
+</ol>
+<p>Approaches: model-based (Kalman filter, observers) and black-box /
+machine learning (data-driven models).</p>
+<p>Every modern control system has these blocks:
+<strong>planning</strong> (what we want), <strong>control</strong> (how
+to get it), <strong>plant</strong>, <strong>sensing/estimation</strong>
+(what is happening). MIDA 2 gives you the tools for the <em>model</em>
+of the plant, which control design needs, and for the
+<em>estimation</em> block.</p>
+<h3 id="end-to-end-ai-for-control-main-idea">End-to-end AI for control:
+main idea</h3>
+<ul>
+<li><strong>Goal</strong>: use AI to learn <em>end-to-end</em> the map
+from sensor measurements <span class="math inline">s(t)</span> to the
+control action <span class="math inline">u(t)</span>, replicating an
+existing (good) controller.</li>
+<li><strong>Training (data collection)</strong>: record sequences while
+the system works correctly (e.g. with a well-designed controller).
+Dataset: <span class="math inline">\{s(t), u(t), y(t)\}</span> with good
+control performance.</li>
+<li><strong>Supervised learning (end-to-end)</strong>.</li>
+<li><strong>Deployment</strong>: the trained model maps <span
+class="math inline">s(t)</span> directly to <span
+class="math inline">u(t)</span> and replaces the controller.</li>
+</ul>
+<p>This is the extreme form of the black-box idea: learn the controller
+itself, not the plant model or the estimator. It is powerful, but:</p>
+<ul>
+<li>it can only be as good as the controller it imitates (or the
+behaviour in the data);</li>
+<li>closed-loop <strong>stability guarantees</strong> are hard to
+obtain;</li>
+<li>the training data must cover every operating condition the
+controller will meet.</li>
+</ul>
+<p>This is why the course focuses on the <em>components</em> (model
+identification, state estimation), which are better understood and
+easier to certify.</p>
+<h2 id="course-map">Course map</h2>
+<h3 id="course-outline">Course outline</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Topic</th>
+<th>Approach</th>
+<th>Model domain</th>
+<th>Signal domain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.1</td>
+<td>Black-box system identification</td>
+<td>Non-parametric</td>
+<td>State-space (SS)</td>
+<td>Time</td>
+</tr>
+<tr class="even">
+<td>2.2</td>
+<td>Black-box system identification</td>
+<td>Parametric</td>
+<td>Transfer function (TF)</td>
+<td>Time</td>
+</tr>
+<tr class="odd">
+<td>2.3</td>
+<td>Black-box system identification</td>
+<td>Parametric</td>
+<td>Transfer function (TF)</td>
+<td>Frequency</td>
+</tr>
+<tr class="even">
+<td>2.4</td>
+<td>State sensing (model-based, in feedback)</td>
+<td>Model-based (e.g. Kalman filter)</td>
+<td>State-space (SS)</td>
+<td>Time</td>
+</tr>
+<tr class="odd">
+<td>2.5</td>
+<td>State sensing</td>
+<td>Black-box, including AI and Transformers</td>
+<td>State-space (SS)</td>
+<td>Time</td>
+</tr>
+<tr class="even">
+<td>2.6</td>
+<td>Grey-box modeling and state sensing</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>How the chapter files in this repo map onto the outline:</p>
+<ul>
+<li><code>01-chapter1.md</code> → <strong>2.1</strong> (subspace /
+state-space identification from data)</li>
+<li><code>02-chapter2.md</code> → <strong>2.2</strong> (parametric
+identification in the time domain)</li>
+<li><code>04-chapter4.md</code> → <strong>2.4</strong> (Kalman
+filter)</li>
+<li><code>05-chapter5.md</code> → <strong>2.5</strong> (black-box
+software sensing)</li>
+<li>Chapters 2.3 (frequency domain) and 2.6 (grey-box) will be
+added.</li>
+</ul>
+</body>
+</html>

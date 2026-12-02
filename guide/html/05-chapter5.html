@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 guide ��� 05-chapter5</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+  math[display=block]{overflow-x:auto;margin:.6em 0}
+  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#25--black-box-software-sensing"
+id="toc-25--black-box-software-sensing">2.5 · Black-box software
+sensing</a>
+<ul>
+<li><a href="#overview" id="toc-overview">Overview</a></li>
+<li><a href="#lti-systems" id="toc-lti-systems">LTI systems</a></li>
+<li><a href="#nonlinear-systems-three-architectures"
+id="toc-nonlinear-systems-three-architectures">Nonlinear systems: three
+architectures</a></li>
+<li><a href="#model-based-vs-black-box-sensing"
+id="toc-model-based-vs-black-box-sensing">Model-based vs. black-box
+sensing</a></li>
+<li><a href="#exam-theory-questions" id="toc-exam-theory-questions">Exam
+theory questions</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="25--black-box-software-sensing">2.5 · Black-box software
+sensing</h1>
+<h2 id="overview">Overview</h2>
+<p><em>Chapter 2.5 — Black-box variable estimation and SW-sensing.</em>
+Measured data <span class="math inline">y(t)</span> (and <span
+class="math inline">u(t)</span>) → <strong>black-box estimator</strong>
+→ estimated variable <span class="math inline">\hat x(t)</span>.</p>
+<h3 id="recap-of-the-kf-approach-chapter-24">Recap of the KF approach
+(chapter 2.4)</h3>
+<p>In chapter 2.4 we built a SW sensor based on a <strong>given</strong>
+system model. Main features of the KF approach:</p>
+<ul>
+<li>a <strong>white-box model</strong> is needed as a prerequisite;</li>
+<li><strong>no training dataset</strong> is needed (in principle);</li>
+<li>it is a <strong>constructive</strong> method using
+<strong>feedback</strong> on the model;</li>
+<li>in principle it can estimate <strong>totally unmeasurable</strong>
+states.</li>
+</ul>
+<h3 id="can-we-estimate-hat-xt-in-a-different-way">Can we estimate <span
+class="math inline">\hat x(t)</span> in a different way?</h3>
+<p><strong>Yes</strong>: with a <strong>black-box</strong> approach we
+can entirely <strong>reuse</strong> system-identification theory and
+methods (identification applied to a SW-sensing problem). This chapter
+focuses only on <strong>schemes/architectures</strong>: the basic
+algorithm is the same as for black-box system identification.</p>
+<h2 id="lti-systems">LTI systems</h2>
+<h3 id="start-with-lti-systems">Start with LTI systems</h3>
+<p>The system (<span class="math inline">u\to G\to(+)\to z^{-1}\to x\to
+H\to(+)\to y</span>, with feedback <span class="math inline">F</span>
+and noises) is <strong>not available as a model</strong>. We can only
+measure <span class="math inline">u(t)</span> and <span
+class="math inline">y(t)</span>. The SW-sensing algorithm takes <span
+class="math inline">u</span>, <span class="math inline">y</span> and
+returns <span class="math inline">\hat x(t)</span>. We solve this as a
+<strong>black-box system identification problem</strong>.</p>
+<h3 id="sw-sensing-with-lti-systems-structure">SW-sensing with LTI
+systems: structure</h3>
+<p>If <span class="math inline">\mathcal S</span> is LTI, the SW sensor
+has the structure <span class="math display">
+\hat x(t\mid t) = \underbrace{S_{ux}(z)}_{\text{TF } u(t-1)\to\hat
+x(t\mid t)}u(t-1) + \underbrace{S_{yx}(z)}_{\text{TF } y(t)\to\hat
+x(t\mid t)}y(t)
+</span> <strong>Problem</strong>: estimate these TFs from data.
+<strong>Training dataset</strong>: <span
+class="math inline">\{u(1..N)\}</span>, <span
+class="math inline">\{y(1..N)\}</span> <strong>and <span
+class="math inline">\{x(1..N)\}</span></strong>. This is
+<strong>supervised learning</strong>: in the training phase we need a
+dataset that <strong>includes the state measurement</strong> (with
+physical sensors, e.g. expensive ones used only on a test vehicle). In
+the <strong>production</strong> phase, the state sensors can be
+<strong>removed</strong>.</p>
+<p>Why this structure: the steady-state KF in filter form is itself an
+LTI system with inputs <span class="math inline">u</span> and <span
+class="math inline">y</span> and output <span class="math inline">\hat
+x(t\mid t)</span>. So the <em>optimal</em> estimator does have this
+form. The black-box approach estimates it directly from data instead of
+computing it from <span class="math inline">F, G, H, V_1,
+V_2</span>.</p>
+<p>The essential difference from the KF: <strong>here <span
+class="math inline">x</span> must be measurable, at least during
+training.</strong> The KF can estimate states that are never
+measured.</p>
+<h3 id="parametric-models-with-system-identification">Parametric models
+with system identification</h3>
+<p><span class="math display">
+\hat x(t\mid t) = S_{ux}(z;\theta)\,u(t-1) + S_{yx}(z;\theta)\,y(t)
+</span> <span class="math inline">S_{ux}(z;\theta)</span> and <span
+class="math inline">S_{yx}(z;\theta)</span> are parametric models (e.g.
+TFs of ARX/ARMAX type) estimated from data with the methods of chapter
+2.2 (PEM, least squares...). It is a <strong>MIMO</strong>
+identification problem: <strong>2 (vector) inputs</strong>, <span
+class="math inline">u(t)</span> and <span
+class="math inline">y(t)</span>; the <strong>output is the state
+vector</strong> <span class="math inline">x(t)</span>.</p>
+<p><strong>Simplest concrete choice (ARX/FIR type)</strong> : for each
+state component <span class="math inline">x_i</span>, <span
+class="math inline">x_i(t) = \sum_{k=1}^{n_u}\beta_ku(t-k) +
+\sum_{k=0}^{n_y}\gamma_ky(t-k) + \text{error}</span>. This is linear in
+the parameters, so it is solved by <strong>least squares</strong>
+exactly as in chapter 2.2 (the target is <span
+class="math inline">x_i(t)</span> instead of <span
+class="math inline">y(t)</span>).</p>
+<h2 id="nonlinear-systems-three-architectures">Nonlinear systems: three
+architectures</h2>
+<h3 id="from-linear-to-nonlinear-systems-graphical-notation">From linear
+to nonlinear systems; graphical notation</h3>
+<p>Now the system is <strong>nonlinear</strong> (with states and
+disturbances); the SW sensor takes its input and output and gives <span
+class="math inline">\hat x(t\mid t)</span>. Graphical notation: plain
+box = <strong>linear dynamic</strong>; double-border box =
+<strong>nonlinear static</strong>; hatched double-border box =
+<strong>nonlinear dynamic</strong> system.</p>
+<h3 id="architecture-1-recurrent-dynamic-neural-networks">Architecture
+#1: recurrent (dynamic) neural networks</h3>
+<p>The most general option: a <strong>recurrent (dynamic) neural
+network</strong>, with inputs <span class="math inline">u(t)</span>,
+<span class="math inline">y(t)</span> and output <span
+class="math inline">\hat x(t\mid t)</span>.</p>
+<ul>
+<li><strong>Neuron of a static NN</strong>: <span
+class="math inline">\sigma\big(\sum_ia_i\,\text{in}_i + b\big)</span>, a
+nonlinear <strong>static</strong> function.</li>
+<li><strong>Neuron of a dynamic NN</strong>: the neuron's output is fed
+back through a delay <span class="math inline">z^{-1}</span> with weight
+<span class="math inline">c</span> and added to the weighted sum: <span
+class="math inline">o(t) = \sigma\big(\sum_ia_i\,\text{in}_i(t) + b +
+c\,o(t-1)\big)</span>, a nonlinear <strong>dynamic</strong>
+function.</li>
+</ul>
+<p>The internal feedback gives the network <strong>memory</strong> (an
+internal state), so it can represent dynamic systems by itself, without
+being fed delayed signals explicitly. Modern variants: LSTM, GRU. In the
+course outline, Transformers (attention over a time window) are the
+latest alternative.</p>
+<h3 id="parameters-of-the-dynamic-nn">Parameters of the dynamic NN</h3>
+<p>The parameters are all the parameters of all the neurons (<span
+class="math inline">a</span>, <span class="math inline">b</span>, <span
+class="math inline">c</span>...). They're estimated with the classical
+supervised parametric pipeline: <strong>dataset → parametric model <span
+class="math inline">\mathcal M(\theta)</span> → performance index <span
+class="math inline">J_N(\theta)</span> → optimisation</strong>. A very
+general and flexible architecture, but <strong>not the most
+used</strong>, because:</p>
+<ul>
+<li><strong>training complexity</strong>: the optimisation is very
+computationally demanding ("optimisation through time", i.e.
+back-propagation through time);</li>
+<li><strong>convergence</strong> of training and <strong>asymptotic
+stability</strong> of the resulting NN are <strong>not
+guaranteed</strong>.</li>
+</ul>
+<h3 id="architecture-2-cascade-fir-like-scheme">Architecture #2: cascade
+(FIR-like) scheme</h3>
+<p>Split the nonlinear dynamic system into a <strong>cascade</strong>
+of:</p>
+<ol type="1">
+<li>a <strong>linear dynamic, fixed</strong> part: tapped delay lines
+<span class="math inline">u(t-1),\dots,u(t-n_u)</span> and <span
+class="math inline">y(t), y(t-1),\dots,y(t-n_y)</span> (no parameters to
+learn);</li>
+<li>a <strong>nonlinear static parametric</strong> function <span
+class="math inline">f(\cdot;\theta)</span> (e.g. a static NN), giving
+<span class="math inline">\hat x(t\mid t) =
+f\big(u(t-1),\dots,u(t-n_u),\ y(t),\dots,y(t-n_y);\
+\theta\big)</span>.</li>
+</ol>
+<p>Training focuses on <span class="math inline">f(\cdot;\theta)</span>
+only.</p>
+<p>This is the nonlinear generalisation of an <strong>FIR /
+NARX</strong> model (no feedback of the estimate). "Linear dynamic
+(fixed)" = just delays.</p>
+<h3 id="training-stability-and-scalability-architecture-2">Training,
+stability and scalability (Architecture #2)</h3>
+<ul>
+<li><strong>Training</strong> only on the nonlinear static part: a
+standard static regression problem (e.g. a feed-forward NN),
+simple.</li>
+<li><strong>Stability is guaranteed by construction</strong>: an
+FIR-like architecture with <strong>no recursive elements</strong>
+(bounded inputs → bounded output, if <span class="math inline">f</span>
+is bounded/continuous).</li>
+<li><strong>MIMO</strong>: <span class="math inline">u\in\mathbb
+R^m</span>, <span class="math inline">y\in\mathbb R^p</span>, <span
+class="math inline">x\in\mathbb R^n</span> ⇒ <span class="math display">
+f(\cdot;\theta):\ \mathbb R^{m\,n_u + p\,(n_y+1)}\to\mathbb R^n
+</span></li>
+<li>⚠️ <strong>Critical aspect</strong>: the input dimension of the NN
+can be <strong>very high</strong>. To capture slow dynamics without
+feedback you need long delay lines (<span class="math inline">n_u,
+n_y</span> large), so you need many parameters and much more data (curse
+of dimensionality).</li>
+</ul>
+<h3
+id="architecture-3-cascade-with-a-recursive-iir-like-scheme">Architecture
+#3: cascade with a recursive (IIR-like) scheme</h3>
+<p>As in #2, but the static function is <strong>also</strong> fed with
+<strong>past values of the state</strong>: <span
+class="math inline">x(t-1),\dots,x(t-n_x)</span>: <span
+class="math display">
+\hat x(t\mid t) = f\big(u(t-1..t-n_u),\ y(t..t-n_y),\ x(t-1..t-n_x);\
+\theta\big)
+</span></p>
+<ul>
+<li><strong>Training</strong>: the <strong>measured</strong> states are
+used as inputs (available in the training set). This is a static
+regression ("teacher forcing" / series-parallel configuration).</li>
+<li><strong>In production</strong>: the state sensors are gone, so the
+loop must be <strong>closed</strong> and <span
+class="math inline">f</span> is fed with its own past estimates <span
+class="math inline">\hat x(t-1\mid t-1), \hat x(t-2\mid
+t-2),\dots</span> (parallel configuration). That makes the scheme
+<strong>recursive</strong> (IIR-like).</li>
+</ul>
+<p>This is the nonlinear generalisation of an <strong>ARX / IIR</strong>
+model (NARX with output feedback). The mismatch between training (true
+past states) and production (estimated past states) is the source of the
+stability issue discussed next: errors can accumulate through the
+loop.</p>
+<h3 id="advantages-of-architecture-3">Advantages of Architecture #3</h3>
+<ul>
+<li><strong>#3 vs. #2</strong>: the delays <span
+class="math inline">n_u</span>, <span class="math inline">n_y</span> can
+be <strong>much smaller</strong> (the memory is carried by the fed-back
+states), so the input of <span
+class="math inline">f(\cdot;\theta)</span> is smaller.</li>
+<li><strong>#3 vs. #1</strong>: <strong>training is much
+simpler</strong>: it is the training of a <strong>static</strong>
+NN.</li>
+<li><strong>But</strong> #3 can have <strong>stability issues</strong>
+(like #1) in production.</li>
+</ul>
+<p><strong>Best? It depends...</strong></p>
+<p><strong>Summary table</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>#1 Recurrent NN</th>
+<th>#2 FIR-like cascade</th>
+<th>#3 IIR-like cascade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Training</td>
+<td>hard (through time)</td>
+<td>easy (static)</td>
+<td>easy (static, teacher forcing)</td>
+</tr>
+<tr class="even">
+<td>Stability in production</td>
+<td>not guaranteed</td>
+<td><strong>guaranteed</strong></td>
+<td>not guaranteed</td>
+</tr>
+<tr class="odd">
+<td>Input dimension</td>
+<td>small</td>
+<td><strong>large</strong></td>
+<td>small</td>
+</tr>
+<tr class="even">
+<td>Linear analogue</td>
+<td>state-space / IIR</td>
+<td>FIR</td>
+<td>ARX / IIR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="model-based-vs-black-box-sensing">Model-based vs. black-box
+sensing</h2>
+<h3 id="final-comparison-model-based-kf-vs-black-box-sensing">Final
+comparison: model-based (KF) vs. black-box sensing</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>KF (model-based, ch. 2.4)</th>
+<th>Black box (ch. 2.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>White-box model of <span class="math inline">\mathcal S</span>
+needed as a prerequisite</td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr class="even">
+<td>Training dataset needed</td>
+<td>(No) in principle; in practice yes, to tune <span
+class="math inline">V_1</span>, <span
+class="math inline">V_2</span></td>
+<td><strong>Yes</strong> (including measurements of <span
+class="math inline">x</span>)</td>
+</tr>
+<tr class="odd">
+<td>Interpretability of the SW sensor</td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr class="even">
+<td>Easy re-tuning for similar systems</td>
+<td><strong>Yes</strong> (change the physical parameters)</td>
+<td><strong>No</strong> (a new dataset and re-training are needed)</td>
+</tr>
+<tr class="odd">
+<td>Accuracy of the estimated variable</td>
+<td>Good (depends on the quality of the model)</td>
+<td>Very good (if the data are representative)</td>
+</tr>
+<tr class="even">
+<td>Can estimate <strong>physically unmeasurable</strong> variables</td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong> (the variable must be measured in the training
+set)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best? There is no absolute best</strong>: it depends on the
+specific problem.</p>
+<p>Mixed approaches (<strong>grey-box</strong>, chapter 2.6) combine the
+two: e.g. a physical model whose unknown parameters are learned from
+data, or a KF whose model is identified with 4SID.</p>
+<h2 id="exam-theory-questions">Exam theory questions</h2>
+<ol type="1">
+<li>How do you build a SW sensor with a black-box approach for an LTI
+system? Structure <span class="math inline">\hat x = S_{ux}u(t-1) +
+S_{yx}y(t)</span>; why a training set with measured states is
+needed.</li>
+<li>Describe the three nonlinear architectures (recurrent NN, FIR-like
+cascade, IIR-like cascade), with pros and cons (training, stability,
+dimension).</li>
+<li>Compare KF and black-box SW-sensing (the final table): when would
+you use each?</li>
+</ol>
+</body>
+</html>

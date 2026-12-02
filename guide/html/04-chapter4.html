@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 guide ��� 04-chapter4</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+  math[display=block]{overflow-x:auto;margin:.6em 0}
+  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#24--software-sensing-with-the-kalman-filter"
+id="toc-24--software-sensing-with-the-kalman-filter">2.4 · Software
+sensing with the Kalman filter</a>
+<ul>
+<li><a href="#overview" id="toc-overview">Overview</a></li>
+<li><a href="#why-software-sensing" id="toc-why-software-sensing">Why
+software sensing</a></li>
+<li><a href="#the-basic-system-and-its-assumptions"
+id="toc-the-basic-system-and-its-assumptions">The basic system and its
+assumptions</a></li>
+<li><a href="#the-kalman-filter-equations"
+id="toc-the-kalman-filter-equations">The Kalman filter
+equations</a></li>
+<li><a href="#steady-state-kalman-filter"
+id="toc-steady-state-kalman-filter">Steady-state Kalman filter</a></li>
+<li><a href="#coloured-noise-state-extension"
+id="toc-coloured-noise-state-extension">Coloured noise: state
+extension</a></li>
+<li><a href="#extensions-of-the-kalman-filter"
+id="toc-extensions-of-the-kalman-filter">Extensions of the Kalman
+filter</a></li>
+<li><a href="#extended-kalman-filter-ekf"
+id="toc-extended-kalman-filter-ekf">Extended Kalman filter
+(EKF)</a></li>
+<li><a href="#case-study-suspended-seat"
+id="toc-case-study-suspended-seat">Case study: suspended seat</a></li>
+<li><a href="#exam-theory-questions" id="toc-exam-theory-questions">Exam
+theory questions</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="24--software-sensing-with-the-kalman-filter">2.4 · Software
+sensing with the Kalman filter</h1>
+<h2 id="overview">Overview</h2>
+<p><em>Chapter 2.4 — SW-sensing in state space, using feedback on
+models: the <strong>Kalman Filter</strong>.</em> State-space model with
+noise: <span class="math inline">x(t+1) = Fx(t) + Gu(t) + v_1(t)</span>,
+<span class="math inline">y(t) = Hx(t) + v_2(t)</span>. The Kalman
+filter (a copy of the model, corrected by the gain <span
+class="math inline">K</span>) takes <span
+class="math inline">y(t)</span> and produces the state estimate <span
+class="math inline">\hat x(t)</span>.</p>
+<h3 id="state-space-model-with-noise-the-model-is-given">State-space
+model with noise; the model is GIVEN</h3>
+<p><span class="math display">
+\begin{cases}x(t+1) = Fx(t) + Gu(t) + v_1(t)\\ y(t) = Hx(t) +
+v_2(t)\end{cases}
+</span> <strong>Assumption</strong>: the system model is
+<strong>given</strong>, usually developed in a
+<strong>white-box</strong> way (physics).</p>
+<p>Unlike chapters 2.1–2.2, here we don't identify the model: we
+<strong>use</strong> it to estimate what we can't measure. (If you don't
+have the model, you identify it first with 4SID, chapter 2.1, or by
+grey-box methods.)</p>
+<h2 id="why-software-sensing">Why software sensing</h2>
+<h3 id="motivation-and-goals-of-the-kf-1-and-2">Motivation and goals of
+the KF (1 and 2)</h3>
+<p>Given an SS model, KF theory solves the following problems
+optimally:</p>
+<ol type="1">
+<li><strong><span class="math inline">k</span>-step-ahead prediction of
+the output</strong> <span class="math inline">\hat y(t+k\mid t)</span>:
+already solved in chapter 2.2 with TF models.</li>
+<li><strong><span class="math inline">k</span>-step-ahead prediction of
+the state</strong> <span class="math inline">\hat x(t+k\mid t)</span>
+from <span class="math inline">\{u(1..t)\}</span>, <span
+class="math inline">\{y(1..t)\}</span>. <strong>New</strong>: the state
+is not measured, and this can't be done with TF models (they have no
+state).</li>
+</ol>
+<h3 id="goal-3-estimating-the-state-filtering">Goal 3: estimating the
+state (filtering)</h3>
+<ol start="3" type="1">
+<li><strong>Estimate the state now</strong>: <span
+class="math inline">\hat x(t\mid t)</span>, given <span
+class="math inline">\{y(1),\dots,y(t)\}</span>. Not a prediction but an
+<strong>estimate</strong> of the current state. This is
+<strong>SW-sensing / virtual sensing / variable
+estimation</strong>.</li>
+</ol>
+<h3 id="why-sw-sensing-matters">Why SW-sensing matters</h3>
+<p>MIMO system: <span class="math inline">m</span> inputs (control
+variables or measurable disturbances), <span
+class="math inline">n</span> states (internal variables), <span
+class="math inline">p</span> measured outputs. <strong>Typical
+situation: <span class="math inline">n\gg p</span></strong>, i.e. far
+fewer sensors than state variables. Having the <strong>full
+state</strong> (measured or estimated) is very important for:
+<strong>controller design</strong> (e.g. state-feedback methods) and
+<strong>monitoring</strong> (fault detection, ageing detection,
+predictive maintenance).</p>
+<h3 id="sw-sensing-fills-the-gap-between-sensors-and-states">SW-sensing
+fills the gap between sensors and states</h3>
+<p>System with non-measured disturbances. Its measured inputs and
+outputs feed a <strong>Kalman filter</strong> (the SW-sensing
+algorithm), which outputs <span class="math inline">\hat x(t\mid
+t)</span>: a "<strong>sensorless</strong>" measurement of the state.</p>
+<h3 id="example-tyre-pressure-monitoring">Example: tyre pressure
+monitoring</h3>
+<ol type="1">
+<li><strong>Direct TPMS</strong>: 4 physical pressure sensors (one per
+wheel).</li>
+<li><strong>Indirect TPMS (i-TPMS)</strong>: <strong>software
+estimation</strong> of <span class="math inline">\hat p_1,\dots,\hat
+p_4</span> from wheel speeds <span
+class="math inline">\omega_1..\omega_4</span>, GPS, steering angle.</li>
+</ol>
+<p>How i-TPMS works: a deflated tyre has a smaller rolling radius, so it
+spins faster at the same vehicle speed, and its torsional/vertical
+resonance frequency shifts. Comparing the wheel speeds against each
+other and against the vehicle speed (GPS) reveals the pressure change,
+with no extra sensors.</p>
+<h3 id="design-dilemma-sw-sensing-vs-physical-sensing">Design dilemma:
+SW-sensing vs. physical sensing</h3>
+<p>When both options exist there's a <strong>trade-off between fixed and
+variable cost</strong>. Physical sensing has a <strong>variable</strong>
+cost (<span class="math inline">N\times</span> unit cost); SW-sensing
+has a <strong>fixed</strong> development cost (the algorithm), with a
+near-zero cost per unit.</p>
+<ul>
+<li><strong>Large-volume production</strong>: SW-sensing is
+cheaper.</li>
+<li><strong>Low-volume production</strong>: physical sensors can be
+cheaper.</li>
+<li>If physical sensing is <strong>not an option</strong>, the choice is
+easy.</li>
+</ul>
+<p>Break-even analysis: plot total cost vs. production volume <span
+class="math inline">N</span>. Physical sensing is a line through the
+origin (slope = unit cost); SW-sensing is a nearly flat line at the
+development cost. They cross at <span class="math inline">N^* =
+\text{dev. cost}/\text{unit cost}</span>; above <span
+class="math inline">N^*</span> SW-sensing wins.</p>
+<h3 id="key-questions-in-sw-sensing-design">Key questions in SW-sensing
+design</h3>
+<ol type="1">
+<li><strong>Is it cheaper</strong> than physical sensing? (cost)</li>
+<li><strong>Is it feasible?</strong> → <strong>observability</strong> of
+the state from the outputs.</li>
+<li><strong>Is the quality good enough?</strong> The SW-sensing
+estimation error plays the role of the noise of a physical sensor.</li>
+</ol>
+<h3 id="sw-sensing-with-a-cheap-physical-sensor">SW-sensing with a cheap
+physical sensor</h3>
+<p>Is SW-sensing useful even when a cheap physical sensor is available?
+<strong>Yes.</strong></p>
+<ul>
+<li>Main benefit: improve the <strong>SNR</strong> of the physical
+sensor (noise cleaning).</li>
+<li><strong>Redundancy (fail-safe)</strong>: monitor whether the
+physical sensor works well (<strong>fault detection</strong>), and
+replace it on-line if it fails.</li>
+<li>Key setup: a <strong>primary</strong> physical sensor plus a
+<strong>secondary (redundant)</strong> SW sensor.</li>
+</ul>
+<h3 id="improving-a-physical-sensor">Improving a physical sensor</h3>
+<p>We measure <span class="math inline">y_1(t) = x_2(t)</span>, but the
+measurement is affected by significant noise. Standard solution:
+<strong>low-pass filtering</strong> → <span class="math inline">\hat
+y_1(t)</span>, a smooth but <strong>delayed</strong> version of <span
+class="math inline">x_2(t)</span>.</p>
+<h3 id="low-pass-filtering-vs-sw-sensing-in-feedback">Low-pass filtering
+vs. SW-sensing in feedback</h3>
+<ul>
+<li>A low-pass filter introduces a <strong>phase lag</strong>.</li>
+<li>If the filtered signal is used for <strong>feedback
+control</strong>, the lag reduces the <strong>phase margin</strong>:
+less robustness, risk of instability.</li>
+<li>A <strong>software sensor</strong> (model-based estimation, using
+<span class="math inline">u</span> and <span
+class="math inline">y</span>) gives <strong>noise reduction without
+phase lag</strong>, because it exploits the structure of the physical
+system.</li>
+</ul>
+<p>A filter only knows the signal, so to reject noise it must average
+over the past (introducing delay). An observer knows the
+<strong>dynamics</strong>: it can <em>predict</em> how the signal should
+evolve and use the noisy measurement only to correct that prediction.
+The model "fills in" the missing information instead of a delay.</p>
+<h2 id="the-basic-system-and-its-assumptions">The basic system and its
+assumptions</h2>
+<h3 id="from-the-basic-system-to-extensions">From the basic system to
+extensions</h3>
+<ol type="1">
+<li><strong>Basic system</strong>: no exogenous input (time series),
+linear, time-invariant. Basic problem: <strong>one-step
+prediction</strong>.</li>
+<li><strong>Extensions</strong>: <span class="math inline">k</span>-step
+prediction (including <span class="math inline">k = 0</span>, the
+"filter"), exogenous input, time-varying systems (<span
+class="math inline">F(t), G(t), \dots</span>).</li>
+<li><strong>Nonlinear</strong> systems → <strong>Extended Kalman Filter
+(EKF)</strong>.</li>
+</ol>
+<h3 id="detailed-description-of-the-basic-system">Detailed description
+of the basic system</h3>
+<p><span class="math display">
+\mathcal S:\ \begin{cases}x(t+1) = Fx(t) + v_1(t) &amp; \text{(state
+equation)}\\ y(t) = Hx(t) + v_2(t) &amp; \text{(output
+equation)}\end{cases}
+</span> (For the basic problem <span class="math inline">u(t)</span> is
+removed, i.e. <span class="math inline">Gu(t)</span> and <span
+class="math inline">Du(t)</span> are crossed out.) <span
+class="math inline">x\in\mathbb R^n</span>, <span
+class="math inline">y\in\mathbb R^p</span>. MIMO in general (SISO is a
+special case).</p>
+<h3 id="the-state-noise-v_1t">The state noise <span
+class="math inline">v_1(t)</span></h3>
+<p><span class="math inline">v_1(t)\in\mathbb R^n</span> is the
+<strong>state noise</strong> (or <strong>model noise</strong>): it
+accounts for model errors and unmeasured disturbances. <span
+class="math inline">v_1\sim WN(0, V_1)</span>:</p>
+<ol type="1">
+<li><span class="math inline">E[v_1(t)] = 0</span>;</li>
+<li><span class="math inline">E[v_1(t)v_1(t)^\top] = V_1</span>: an
+<span class="math inline">n\times n</span> covariance matrix, symmetric,
+<strong>positive semidefinite</strong> (<span
+class="math inline">V_1\succeq0</span>);</li>
+<li><span class="math inline">E[v_1(t)v_1(t-\tau)^\top] = 0</span> for
+all <span class="math inline">t</span> and all <span
+class="math inline">\tau\ne0</span> (<strong>whiteness</strong>).</li>
+</ol>
+<p><span class="math inline">V_1</span> is only semidefinite because
+some states may not be disturbed at all (e.g. an integrator: position =
+integral of velocity, exact).</p>
+<h3 id="the-output-noise-v_2t">The output noise <span
+class="math inline">v_2(t)</span></h3>
+<p><span class="math inline">v_2(t)\in\mathbb R^p</span> is the
+<strong>output (measurement) noise</strong>, <span
+class="math inline">v_2\sim WN(0, V_2)</span>: zero mean; <span
+class="math inline">E[v_2v_2^\top] = V_2</span>, <span
+class="math inline">p\times p</span>, symmetric, <strong>positive
+definite by assumption</strong> (<span
+class="math inline">V_2\succ0</span>); white. <span
+class="math inline">V_2\succ0</span> is needed in the KF equations,
+where <span class="math inline">HPH^\top + V_2</span> must be
+invertible.</p>
+<p><span class="math inline">V_2\succ0</span> means every sensor has
+<em>some</em> noise. Physically reasonable, and it guarantees that the
+matrix inverted in the gain formula is nonsingular.</p>
+<h3 id="relationship-between-v_1-and-v_2">Relationship between <span
+class="math inline">v_1</span> and <span
+class="math inline">v_2</span></h3>
+<p><span class="math display">
+E\big[v_1(t)v_2(t-\tau)^\top\big] = \begin{cases}V_{12} &amp; \tau = 0\\
+0 &amp; \tau\neq0\end{cases}
+</span> They can be correlated only at the same time. <span
+class="math inline">V_{12}</span> is the <span
+class="math inline">n\times p</span> cross-covariance. In real
+applications we almost always assume <strong><span
+class="math inline">V_{12} = 0</span></strong> (<span
+class="math inline">v_1\perp v_2</span>).</p>
+<h3 id="initial-conditions">Initial conditions</h3>
+<p>Probabilistic description of <span class="math inline">x(1)</span>:
+<span class="math inline">E[x(1)] = X_0</span>, <span
+class="math inline">\operatorname{var}[x(1)] = E[(x(1) - X_0)(x(1) -
+X_0)^\top] = P_0</span>. <span class="math inline">P_0 = 0</span> means
+the initial condition is known perfectly. Also assume <span
+class="math inline">x(1)\perp v_1(t)</span> and <span
+class="math inline">x(1)\perp v_2(t)</span> (the I.C. is uncorrelated
+with the noises). These are technical assumptions that guarantee the
+theoretical <strong>optimality</strong> of the KF.</p>
+<h2 id="the-kalman-filter-equations">The Kalman filter equations</h2>
+<h3 id="the-kf-solution-for-the-basic-problem-no-proof">The KF solution
+for the basic problem (no proof)</h3>
+<p><span class="math display">
+\begin{aligned}
+\hat x(t+1\mid t) &amp;= F\hat x(t\mid t-1) + K(t)\,e(t)
+&amp;&amp;\text{state eq. with correction}\\
+\hat y(t\mid t-1) &amp;= H\hat x(t\mid t-1) &amp;&amp;\text{output
+eq.}\\
+e(t) &amp;= y(t) - \hat y(t\mid t-1) &amp;&amp;\text{innovation (output
+error)}\\
+K(t) &amp;= \big(FP(t)H^\top + V_{12}\big)\big(HP(t)H^\top +
+V_2\big)^{-1} &amp;&amp;\text{KF gain}\\
+P(t+1) &amp;= \big(FP(t)F^\top + V_1\big) - \big(FP(t)H^\top +
+V_{12}\big)\big(HP(t)H^\top + V_2\big)^{-1}\big(FP(t)H^\top +
+V_{12}\big)^\top &amp;&amp;\text{Difference Riccati Equation (DRE)}
+\end{aligned}
+</span> Two dynamic equations, each needing an initial condition: <span
+class="math inline">\hat x(1\mid0) = E[x(1)] = X_0</span>, <span
+class="math inline">P(1) = \operatorname{var}[x(1)] = P_0</span>.</p>
+<p><strong>Memorise this algorithm</strong>: it is the core of the
+chapter. The gain <span class="math inline">K(t)</span> and <span
+class="math inline">P(t)</span> do <strong>not</strong> depend on the
+data, so they can be computed off-line. Only <span
+class="math inline">\hat x</span> depends on the measurements.</p>
+<p>Don't confuse the innovation <span class="math inline">e(t)</span>
+with the white noise <span class="math inline">e(t)</span> of the ARMA
+chapter. They are related: for the steady-state KF, the innovation is
+exactly the white noise of the equivalent canonical model.</p>
+<h3 id="structure-of-kt-and-the-dre">Structure of <span
+class="math inline">K(t)</span> and the DRE</h3>
+<p>Every term has the shape <span
+class="math inline">\big(\square\,P(t)\,\lozenge^\top + \text{noise
+matrix}\big)</span>:</p>
+<ul>
+<li><strong>"State"</strong>: <span class="math inline">FP(t)F^\top +
+V_1</span></li>
+<li><strong>"Output"</strong>: <span class="math inline">HP(t)H^\top +
+V_2</span></li>
+<li><strong>"Mix"</strong>: <span class="math inline">FP(t)H^\top +
+V_{12}</span></li>
+</ul>
+<p><span class="math display">
+K(t) = (\text{Mix})(\text{Output})^{-1},\qquad P(t+1) = (\text{State}) -
+(\text{Mix})(\text{Output})^{-1}(\text{Mix})^\top
+</span></p>
+<p>A memory trick: <span class="math inline">F</span> goes with the
+state, <span class="math inline">H</span> with the output, and the noise
+matrix matches the pair (<span class="math inline">F,F\to V_1</span>;
+<span class="math inline">H,H\to V_2</span>; <span
+class="math inline">F,H\to V_{12}</span>).</p>
+<h3
+id="the-dre-is-an-autonomous-nonlinear-matrix-difference-equation">The
+DRE is an autonomous nonlinear matrix difference equation</h3>
+<p>The DRE is a <strong>nonlinear, matrix, difference equation</strong>
+(studied by Count Jacopo Riccati in the early <strong>1700s</strong>).
+It's an <strong>autonomous</strong> dynamical system (no inputs): <span
+class="math display">
+P(t+1) = f\big(P(t)\big),\qquad P(1) = P_0
+</span></p>
+<h3 id="meaning-of-pt">Meaning of <span
+class="math inline">P(t)</span></h3>
+<p><span class="math display">
+P(t) = E\Big[\big(x(t) - \hat x(t\mid t-1)\big)\big(x(t) - \hat x(t\mid
+t-1)\big)^\top\Big] = \operatorname{cov}\big[x(t) - \hat x(t\mid
+t-1)\big]
+</span> <span class="math inline">P(t)</span> (<span
+class="math inline">n\times n</span>, symmetric, positive semidefinite)
+is the <strong>covariance matrix of the one-step prediction error of the
+state</strong>.</p>
+<p>That's why <span class="math inline">P</span> is so useful: its
+diagonal entries are the <strong>variances of the estimation errors of
+each state</strong>. It tells you how good the software sensor is (the
+"quality" key question) <strong>before</strong> you even run it on
+data.</p>
+<h3 id="block-scheme-of-the-kf">Block scheme of the KF</h3>
+<ul>
+<li><strong>Physical system</strong> <span class="math inline">\mathcal
+S</span>: <span class="math inline">v_1\to(+)\to z^{-1}\to x(t)\to
+H\to(+v_2)\to y(t)</span>, with feedback through <span
+class="math inline">F</span>.</li>
+<li><strong>KF algorithm</strong>: an identical copy, <span
+class="math inline">\hat x(t+1\mid t)\to z^{-1}\to\hat x(t\mid t-1)\to
+H\to\hat y(t\mid t-1)</span>, with feedback through <span
+class="math inline">F</span>, plus the <strong>feedback
+correction</strong>: <span class="math inline">e(t) = y(t) - \hat
+y(t\mid t-1)</span> is multiplied by <span
+class="math inline">K(t)</span> and added to the state update.</li>
+<li>Outputs: <span class="math inline">\hat y(t\mid t-1)</span> and the
+state estimate <span class="math inline">\hat x(t\mid t-1)</span>.</li>
+</ul>
+<h3 id="the-idea-behind-the-kf-simple-and-intuitive">The idea behind the
+KF: simple and intuitive</h3>
+<ul>
+<li>Make a <strong>replica</strong> of the system equations, without
+noise (a <strong>digital twin</strong>).</li>
+<li>Compute the estimated output <span class="math inline">\hat y(t\mid
+t-1)</span> and compare it with the real output <span
+class="math inline">y(t)</span>.</li>
+<li>Make a <strong>feedback correction</strong> proportional to the
+output error.</li>
+</ul>
+<p>The feedback is used <strong>not for control</strong> but for
+<strong>state estimation</strong>: the goal is to keep the model
+<strong>aligned</strong> with the real system.</p>
+<p>Without correction (<span class="math inline">K = 0</span>), the
+replica runs in open loop: any mismatch in the initial condition, or any
+disturbance <span class="math inline">v_1</span>, makes it drift away
+from the real state (or diverge, if <span class="math inline">F</span>
+is unstable). The correction "pulls" it back using the measured output.
+The KF chooses <span class="math inline">K(t)</span>
+<strong>optimally</strong>, trading off trust in the model (<span
+class="math inline">V_1</span>) against trust in the sensor (<span
+class="math inline">V_2</span>).</p>
+<h3 id="the-idea-of-the-state-observer-known-well-before-kalman">The
+idea of the "state observer" (known well before Kalman)</h3>
+<p>Kalman's fundamental contribution: showing how to compute the
+<strong>optimal correction gain <span
+class="math inline">K(t)</span></strong>. <span
+class="math inline">K(t)</span> can easily be a big <span
+class="math inline">n\times p</span> matrix, which is very hard to tune
+by hand.</p>
+<ul>
+<li><span class="math inline">K</span> <strong>"too small"</strong>:
+poor correction, poor estimation performance (the filter basically runs
+open loop).</li>
+<li><span class="math inline">K</span> <strong>"too big"</strong>: the
+filter can become <strong>unstable</strong> and/or <strong>over-amplify
+the noise</strong> (it trusts the noisy sensor too much).</li>
+</ul>
+<p>"State observer" (Luenberger, 1960s): the same structure, with <span
+class="math inline">K</span> chosen by <strong>pole placement</strong>
+of <span class="math inline">F - KH</span>. The KF chooses <span
+class="math inline">K</span> to <strong>minimise the variance of the
+estimation error</strong>, taking the noise statistics into account.</p>
+<h3 id="kalmans-optimal-solution-for-kt">Kalman's optimal solution for
+<span class="math inline">K(t)</span></h3>
+<p>Kalman gave the <strong>optimal</strong> <span
+class="math inline">K(t)</span> in <strong>closed form</strong>,
+starting from the system model <span class="math inline">\{F, G, H, V_1,
+V_2, V_{12}\}</span> (plus <span class="math inline">X_0</span>, <span
+class="math inline">P_0</span>).</p>
+<ul>
+<li>The design <strong>does NOT require a training dataset</strong>: the
+basic KF is <strong>not</strong> an ML technique. We only need the model
+equations of <span class="math inline">\mathcal S</span>.</li>
+<li>The <strong>"dark side"</strong>: we need reliable values of <span
+class="math inline">V_1, V_2, (V_{12})</span>. These are usually
+estimated <strong>empirically from a dataset</strong>, so in practice
+the KF does need some "<strong>training</strong>" (tuning) on data.</li>
+</ul>
+<p>Typical practice: <span class="math inline">V_2</span> from the
+sensor <strong>datasheet</strong> (or from data recorded with the system
+at rest). <span class="math inline">V_1</span> is a <strong>tuning
+knob</strong>: increase it if the filter is too slow or follows the
+model too much, decrease it if it's too noisy.</p>
+<h2 id="steady-state-kalman-filter">Steady-state Kalman filter</h2>
+<h3 id="the-kf-is-ltv-even-though-the-system-is-lti">The KF is LTV even
+though the system is LTI</h3>
+<p>Even if <span class="math inline">\mathcal S</span> is
+<strong>LTI</strong>, the KF is an <strong>LTV</strong> system, because
+<span class="math inline">K(t)</span> is a time-varying matrix.</p>
+<h3 id="two-problems-with-an-ltv-kf">Two problems with an LTV KF</h3>
+<ol type="1">
+<li><strong>Checking asymptotic stability is very difficult</strong>
+(nearly impossible in high dimension). Reminder: for an LTI system you
+check <span class="math inline">\operatorname{eig}(F)</span>. For an LTV
+system, <strong>even if all eigenvalues of <span
+class="math inline">F(t)</span> are strictly inside the unit circle for
+every <span class="math inline">t</span>, stability is NOT
+guaranteed</strong> (counter-intuitive).</li>
+<li><strong>Computational load</strong>: at every step <span
+class="math inline">K(t)</span> and the DRE must be updated. That can be
+very demanding when <span class="math inline">n</span> and <span
+class="math inline">p</span> are large, mainly because of the inversion
+of <span class="math inline">HP(t)H^\top + V_2</span> (<span
+class="math inline">p\times p</span>).</li>
+</ol>
+<h3 id="looking-for-the-lti-asymptotic-solution">Looking for the LTI
+asymptotic solution</h3>
+<p>If <span class="math inline">P(t)\to\bar P</span> as <span
+class="math inline">t\to\infty</span>, then <span
+class="math inline">K(t)\to\bar K</span>. Using this <strong>fixed
+gain</strong> makes the KF an <strong>LTI system</strong> (the
+<strong>steady-state Kalman filter</strong>).</p>
+<h3 id="assume-the-steady-state-kf-exists-check-its-stability">Assume
+the steady-state KF exists; check its stability</h3>
+<p><span class="math display">
+\hat x(t+1\mid t) = F\hat x(t\mid t-1) + \bar K\big(y(t) - H\hat x(t\mid
+t-1)\big)
+= \underbrace{(F - \bar KH)}_{\text{state matrix of the KF}}\hat x(t\mid
+t-1) + \bar K\,y(t)
+</span> The KF is stable if and only if all the eigenvalues of <span
+class="math inline">F - \bar KH</span> are strictly inside the unit
+circle. <strong>This is different from the stability of the
+system</strong>, which depends on <span
+class="math inline">\operatorname{eig}(F)</span>.</p>
+<p>The estimation error <span class="math inline">\tilde x(t) = x(t) -
+\hat x(t\mid t-1)</span> evolves as <span class="math inline">\tilde
+x(t+1) = (F - \bar KH)\tilde x(t) + v_1(t) - \bar Kv_2(t)</span>. So
+stability of <span class="math inline">F - \bar KH</span> means
+<strong>the effect of a wrong initial estimate dies out</strong> and the
+error stays bounded. A <strong>stable filter can estimate the state of
+an unstable system</strong> (that's one of the main points of the
+KF).</p>
+<h3
+id="existence-of-bar-k--existence-of-bar-p-equilibrium-of-the-dre">Existence
+of <span class="math inline">\bar K</span> ↔︎ existence of <span
+class="math inline">\bar P</span> (equilibrium of the DRE)</h3>
+<p>Reminder: an equilibrium of <span class="math inline">\dot x =
+f(x)</span> solves <span class="math inline">0 = f(\bar x)</span> (CT);
+an equilibrium of <span class="math inline">x(t+1) = f(x(t))</span>
+solves <span class="math inline">\bar x = f(\bar x)</span> (DT). Apply
+this to the DRE <span class="math inline">P(t+1) = f(P(t))</span>: <span
+class="math inline">\bar P = f(\bar P)</span>.</p>
+<h3 id="the-algebraic-riccati-equation-are">The Algebraic Riccati
+Equation (ARE)</h3>
+<p><span class="math display">
+\bar P = \big(F\bar PF^\top + V_1\big) - \big(F\bar PH^\top +
+V_{12}\big)\big(H\bar PH^\top + V_2\big)^{-1}\big(F\bar PH^\top +
+V_{12}\big)^\top
+</span> Not a dynamic equation but an <strong>algebraic</strong> one:
+the <strong>ARE</strong>. If <span class="math inline">\bar P</span>
+exists, it must solve the ARE (it's an equilibrium of the DRE). Then
+<span class="math inline">\bar K = (F\bar PH^\top + V_{12})(H\bar
+PH^\top + V_2)^{-1}</span>. <strong>Three questions:</strong></p>
+<ol type="1">
+<li><strong>Existence</strong>: does the ARE have (positive
+semidefinite) solutions?</li>
+<li><strong>Convergence</strong>: does <span
+class="math inline">P(t)\to\bar P</span> for every <span
+class="math inline">P_0\succeq0</span>?</li>
+<li><strong>Stability</strong>: are all the eigenvalues of <span
+class="math inline">F - \bar KH</span> strictly inside the unit
+circle?</li>
+</ol>
+<p>The ARE generally has <strong>several</strong> solutions (it's
+quadratic in <span class="math inline">\bar P</span>), some of which
+aren't positive semidefinite (they can't be covariance matrices). We
+need the one that is p.s.d. <strong>and</strong> gives a stable filter
+(the "stabilising solution").</p>
+<h3 id="use-the-asymptotic-kf-theorems">Use the asymptotic KF
+theorems</h3>
+<p>Answering the three questions directly is very complicated,
+especially for large <span class="math inline">n</span>. Two famous
+<strong>asymptotic KF theorems</strong> give <strong>sufficient</strong>
+(unfortunately <strong>not necessary</strong>) conditions for existence,
+convergence and stability.</p>
+<h3 id="first-asymptotic-theorem">First asymptotic theorem</h3>
+<p><strong>Assumptions</strong>: <span class="math inline">V_{12} =
+0</span>; <span class="math inline">\mathcal S</span> is
+<strong>asymptotically stable</strong> (all eigenvalues of <span
+class="math inline">F</span> strictly inside the unit circle).
+<strong>Then</strong>:</p>
+<ul>
+<li>the ARE has <strong>one unique</strong> positive semidefinite
+solution <span class="math inline">\bar P\succeq0</span>;</li>
+<li>the DRE <strong>converges</strong> to <span class="math inline">\bar
+P</span> for any <span class="math inline">P_0\succeq0</span>;</li>
+<li>the corresponding <span class="math inline">\bar K</span> makes all
+the eigenvalues of <span class="math inline">F - \bar KH</span> strictly
+inside the unit circle.</li>
+</ul>
+<h3 id="preparing-theorem-2-rewrite-the-state-noise">Preparing theorem
+2: rewrite the state noise</h3>
+<p>Replace <span class="math inline">v_1(t)</span> by <span
+class="math inline">\Gamma\omega(t)</span> with <span
+class="math inline">\omega\sim WN(0, I)</span>, so that <span
+class="math inline">V_1 = \Gamma\Gamma^\top</span> (<span
+class="math inline">\Gamma</span> is a "square root" of <span
+class="math inline">V_1</span>). Scalar example: <span
+class="math inline">v_1\sim WN(0,4) \Rightarrow v_1(t) =
+2\,\omega(t)</span>, <span class="math inline">\omega\sim
+WN(0,1)</span>, <span class="math inline">\Gamma = 2</span>. <span
+class="math display">
+\mathcal S:\ \begin{cases}x(t+1) = Fx(t) + \Gamma\omega(t), &amp;
+\omega\sim WN(0, I)\\ y(t) = Hx(t) + v_2(t), &amp; v_2\sim WN(0,
+V_2)\end{cases}
+</span></p>
+<p>For a diagonal <span class="math inline">V_1 =
+\operatorname{diag}(\lambda_i^2)</span>, <span
+class="math inline">\Gamma = \operatorname{diag}(\lambda_i)</span>. If
+some <span class="math inline">\lambda_i = 0</span> (states without
+noise), <span class="math inline">\Gamma</span> can be taken with fewer
+columns. In general use a Cholesky factor.</p>
+<h3 id="observability-and-controllability-from-the-noise">Observability
+and controllability (from the noise)</h3>
+<ul>
+<li><strong>Observability</strong> of <span class="math inline">x</span>
+from <span class="math inline">y</span>: <span
+class="math inline">\mathcal O = [H;\ HF;\ \dots;\ HF^{n-1}]</span> has
+full rank.</li>
+<li><strong>Controllability of <span class="math inline">x</span> from
+the noise</strong> <span class="math inline">v_1 = \Gamma\omega</span>:
+<span class="math inline">\mathcal R = [\Gamma\ \ F\Gamma\ \ \cdots\ \
+F^{n-1}\Gamma]</span> has full rank.</li>
+</ul>
+<p>Controllability from noise means: <strong>every state is "excited" by
+the noise</strong>. Intuitively, if a state isn't disturbed at all, the
+filter becomes "over-confident" about it (<span
+class="math inline">P\to</span> singular in that direction), and the
+steady-state gain stops correcting it. If that state is also unstable,
+the filter can fail.</p>
+<h3 id="second-asymptotic-theorem">Second asymptotic theorem</h3>
+<p><strong>Assumptions</strong>: <span class="math inline">V_{12} =
+0</span>; <span class="math inline">(F, H)</span>
+<strong>observable</strong>; <span class="math inline">(F,
+\Gamma)</span> <strong>controllable</strong>. <strong>Asymptotic
+stability of the system is NOT required.</strong>
+<strong>Then</strong>:</p>
+<ul>
+<li>the ARE has <strong>one unique positive definite</strong> solution
+<span class="math inline">\bar P\succ0</span> (positive
+<em>definite</em>, which is stronger than positive semidefinite);</li>
+<li>the DRE <strong>converges</strong> to <span class="math inline">\bar
+P</span> for any <span class="math inline">P_0\succeq0</span>;</li>
+<li>the corresponding <span class="math inline">\bar K</span> makes all
+the eigenvalues of <span class="math inline">F - \bar KH</span> strictly
+inside the unit circle.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Theorem 1</th>
+<th>Theorem 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Needs</td>
+<td><span class="math inline">F</span> asymptotically stable</td>
+<td><span class="math inline">(F,H)</span> observable, <span
+class="math inline">(F,\Gamma)</span> controllable</td>
+</tr>
+<tr class="even">
+<td>Gives</td>
+<td>unique <span class="math inline">\bar P\succeq0</span></td>
+<td>unique <span class="math inline">\bar P\succ0</span></td>
+</tr>
+<tr class="odd">
+<td>Use when</td>
+<td>stable system</td>
+<td>possibly <strong>unstable</strong> system (e.g. integrators)</td>
+</tr>
+</tbody>
+</table>
+<p>Both need <span class="math inline">V_{12} = 0</span>. Both are only
+<strong>sufficient</strong>: if neither applies, the steady-state KF may
+still work, but there's no guarantee. (Weaker conditions exist,
+"detectability" and "stabilisability", but they aren't part of the
+course.)</p>
+<h2 id="coloured-noise-state-extension">Coloured noise: state
+extension</h2>
+<h3 id="coloured-non-white-noise-the-trick-is-state-extension">Coloured
+(non-white) noise: the trick is state extension</h3>
+<p>The KF formulas assume <span class="math inline">v_1</span> and <span
+class="math inline">v_2</span> are <strong>white</strong>. If they
+aren't, we <strong>include the noise dynamics in the system</strong> (an
+<strong>extended</strong> system). Example: <span class="math display">
+\mathcal S:\ \begin{cases}x(t+1) = a\,x(t) + \eta(t)\\ y(t) = b\,x(t) +
+v_2(t)\end{cases},\quad v_2\sim WN(0,1),\quad
+\eta(t) = \frac{1}{1 - cz^{-1}}e(t)\ \text{(AR(1), coloured)},\ e\sim
+WN(0,1),\ e\perp v_2
+</span> The KF formulas can't be used as they are.</p>
+<h3 id="state-extension">State extension</h3>
+<p><span class="math inline">\eta(t) = c\,\eta(t-1) + e(t)</span>, so
+<span class="math inline">\eta(t+1) = c\,\eta(t) + e(t+1)</span>. Define
+<span class="math inline">\nu(t) = e(t+1)\sim WN(0,1)</span>, <span
+class="math inline">\nu\perp v_2</span>: <span class="math display">
+\eta(t+1) = c\,\eta(t) + \nu(t)
+</span> Extended state: <span class="math inline">x_1(t) = x(t)</span>,
+<span class="math inline">x_2(t) = \eta(t)</span>, <span
+class="math inline">X(t) = [x_1(t),\ x_2(t)]^\top</span>.</p>
+<h3 id="extended-system-in-standard-form">Extended system in standard
+form</h3>
+<p><span class="math display">
+\begin{cases}x_1(t+1) = a\,x_1(t) + x_2(t)\\ x_2(t+1) = c\,x_2(t) +
+\nu(t)\\ y(t) = b\,x_1(t) + v_2(t)\end{cases}
+\qquad
+F = \begin{bmatrix}a &amp; 1\\ 0 &amp; c\end{bmatrix},\quad H =
+\begin{bmatrix}b &amp; 0\end{bmatrix},\quad
+V_1 = \begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix},\quad V_2 = 1,\quad
+V_{12} = 0
+</span> Now the system is in the standard form for the KF (<span
+class="math inline">n = 2</span>): the noise dynamics have become part
+of the system dynamics. In practice this problem typically shows up on
+<span class="math inline">v_2</span> (a sensor with non-white
+measurement noise), and it's solved the same way.</p>
+<p>Check the theorems: eigenvalues of <span class="math inline">F</span>
+are <span class="math inline">a</span> and <span
+class="math inline">c</span>. If <span class="math inline">|a|, |c| &lt;
+1</span>, theorem 1 applies. Otherwise check theorem 2: <span
+class="math inline">\mathcal O = \begin{bmatrix}b &amp; 0\\ ab &amp;
+b\end{bmatrix}</span> has full rank if <span
+class="math inline">b\neq0</span>; with <span class="math inline">\Gamma
+= [0\ \ 1]^\top</span>, <span class="math inline">\mathcal R =
+\begin{bmatrix}0 &amp; 1\\ 1 &amp; c\end{bmatrix}</span> always has full
+rank.</p>
+<p><strong>Coloured <em>measurement</em> noise</strong> <span
+class="math inline">v_2(t) = \frac1{1 - dz^{-1}}e_2(t)</span>: add the
+state <span class="math inline">x_3 = v_2</span> with <span
+class="math inline">x_3(t+1) = d\,x_3(t) + e_2(t+1)</span>, and <span
+class="math inline">y = Hx + x_3</span>. The new output noise is then
+<strong>zero</strong>, so <span class="math inline">V_2 = 0</span>,
+which breaks the assumption <span class="math inline">V_2\succ0</span>.
+In practice you add a small fictitious <span class="math inline">V_2
+&gt; 0</span> (or use the more advanced "measurement differencing"
+approach).</p>
+<h2 id="extensions-of-the-kalman-filter">Extensions of the Kalman
+filter</h2>
+<h3 id="extension-1-multi-step-prediction">Extension #1: multi-step
+prediction</h3>
+<p>Assumption: <span class="math inline">\hat x(t+1\mid t)</span> is
+available (basic solution). The future noise is white with zero mean, so
+its best prediction is 0: <span class="math display">
+\hat x(t+2\mid t) = F\hat x(t+1\mid t),\quad \hat x(t+3\mid t) = F^2\hat
+x(t+1\mid t),\ \dots
+</span> <span class="math display">
+\boxed{\hat x(t+k\mid t) = F^{k-1}\hat x(t+1\mid t),\qquad \hat
+y(t+k\mid t) = H\hat x(t+k\mid t)}
+</span> (with an input: <span class="math inline">\hat x(t+k\mid t) =
+F\hat x(t+k-1\mid t) + Gu(t+k-1)</span>, if the future inputs are
+known.)</p>
+<h3 id="extension-2-the-filter-hat-xtmid-t">Extension #2: the "filter"
+<span class="math inline">\hat x(t\mid t)</span></h3>
+<p>If <span class="math inline">V_{12} = 0</span> (and no input), then
+<span class="math inline">\hat x(t+1\mid t) = F\hat x(t\mid t)</span>,
+so <span class="math display">
+\hat x(t\mid t) = F^{-1}\hat x(t+1\mid t).
+</span> <strong>Problem</strong>: if <span class="math inline">F</span>
+is <strong>not invertible</strong>, this doesn't work. There's a
+dedicated <strong>filter formula</strong> (below), which is also the one
+used in practice.</p>
+<h3 id="kf-in-filter-form-valid-if-v_12--0">KF in "filter" form (valid
+if <span class="math inline">V_{12} = 0</span>)</h3>
+<p><span class="math display">
+\begin{cases}
+\hat x(t\mid t) = F\hat x(t-1\mid t-1) + K_0(t)\,e(t)\\
+\hat y(t\mid t-1) = H\hat x(t\mid t-1),\qquad \hat x(t\mid t-1) = F\hat
+x(t-1\mid t-1)\\
+e(t) = y(t) - \hat y(t\mid t-1)\quad\text{(the error is still in
+prediction form)}
+\end{cases}
+</span> <strong>Filter gain</strong>: <span class="math inline">K_0(t) =
+P(t)H^\top\big(HP(t)H^\top + V_2\big)^{-1}</span>. <strong>DRE</strong>:
+the same as in prediction form. <strong>Predictor gain</strong> (if
+<span class="math inline">V_{12} = 0</span>): <span
+class="math inline">K(t) = FP(t)H^\top\big(HP(t)H^\top + V_2\big)^{-1} =
+F\,K_0(t)</span>.</p>
+<p>Standard two-step reading (predict / update):</p>
+<ol type="1">
+<li><strong>Predict</strong>: <span class="math inline">\hat x(t\mid
+t-1) = F\hat x(t-1\mid t-1)\ (+Gu(t-1))</span>.</li>
+<li><strong>Update (correct)</strong>: <span class="math inline">\hat
+x(t\mid t) = \hat x(t\mid t-1) + K_0(t)\big(y(t) - H\hat x(t\mid
+t-1)\big)</span>.</li>
+</ol>
+<h3 id="extension-3-exogenous-input-ut">Extension #3: exogenous input
+<span class="math inline">u(t)</span></h3>
+<p>System: <span class="math inline">x(t+1) = Fx(t) + Gu(t) +
+v_1(t)</span>, <span class="math inline">y = Hx + v_2</span>. KF: <span
+class="math display">
+\hat x(t+1\mid t) = F\hat x(t\mid t-1) + Gu(t) + K(t)e(t)
+</span> <strong><span class="math inline">K(t)</span> is identical to
+the case without <span class="math inline">Gu(t)</span>, and <span
+class="math inline">P(t)</span> is the same</strong>, because <span
+class="math inline">Gu(t)</span> is known and adds no uncertainty.</p>
+<h3 id="extension-4-from-lti-to-ltv">Extension #4: from LTI to LTV</h3>
+<p><span class="math inline">x(t+1) = F(t)x(t) + G(t)u(t) +
+v_1(t)</span>, <span class="math inline">y(t) = H(t)x(t) +
+v_2(t)</span>. <strong>The KF is exactly the same</strong>: replace
+<span class="math inline">F, G, H</span> with <span
+class="math inline">F(t), G(t), H(t)</span> in every equation. There is
+<strong>no</strong> asymptotic solution, of course. Most typical
+situation: <strong>ageing</strong> of the system (slow variation of its
+parameters).</p>
+<h2 id="extended-kalman-filter-ekf">Extended Kalman filter (EKF)</h2>
+<h3 id="extension-5-nonlinear-systems-extended-kf-ekf">Extension #5:
+nonlinear systems (Extended KF, EKF)</h3>
+<p><span class="math display">
+\mathcal S:\ \begin{cases}x(t+1) = f\big(x(t)\big) + g\big(u(t)\big) +
+v_1(t)\\ y(t) = h\big(x(t)\big) + v_2(t)\end{cases}
+</span> with <span class="math inline">f, g, h</span> nonlinear and of
+class <span class="math inline">C^1</span> (differentiable). Example
+(<span class="math inline">n = 1</span>): <span
+class="math inline">x(t+1) = \tfrac13x^5(t) + u^3(t) + v_1(t)</span>,
+<span class="math inline">y(t) = e^{x(t)} + v_2(t)</span>. How do we
+design a KF? Follow the general idea: a replica of the system plus a
+feedback correction.</p>
+<h3 id="ekf-block-scheme">EKF block scheme</h3>
+<p>The EKF replicates the <strong>nonlinear</strong> system (<span
+class="math inline">g(\cdot)</span>, <span
+class="math inline">f(\cdot)</span>, <span
+class="math inline">h(\cdot)</span>, without noise) and corrects it with
+the innovation <span class="math inline">e(t) = y(t) - \hat y(t\mid
+t-1)</span>. <strong>The question: what gain?</strong></p>
+<h3 id="two-options-for-the-ekf-gain">Two options for the EKF gain</h3>
+<ol type="1">
+<li>The gain is a <strong>nonlinear function</strong> of <span
+class="math inline">e(t)</span>: <span
+class="math inline">K(e(t))</span>. The most "natural" choice, but hard
+to design.</li>
+<li>The gain is (again) a <strong>linear time-varying</strong> block:
+<span class="math inline">K(t)\,e(t)</span>. <strong>This is the EKF
+choice</strong>: it reuses almost all the KF formulas.</li>
+</ol>
+<h3 id="ekf-in-practice-local-linearisation-at-each-step">EKF in
+practice: local linearisation at each step</h3>
+<p>Approximate a <strong>time-invariant nonlinear</strong> system with a
+<strong>linear time-varying</strong> one, then use the standard KF
+formulas for LTV systems (extension #4): <span class="math display">
+K(t) = \big(F(t)P(t)H(t)^\top + V_{12}\big)\big(H(t)P(t)H(t)^\top +
+V_2\big)^{-1},\qquad
+P(t+1) = \big(F(t)P(t)F(t)^\top + V_1\big) -
+(\cdots)(\cdots)^{-1}(\cdots)^\top
+</span></p>
+<h3 id="computing-ft-and-ht-the-ekf-algorithm">Computing <span
+class="math inline">F(t)</span> and <span
+class="math inline">H(t)</span>; the EKF algorithm</h3>
+<p><span class="math display">
+F(t) = \left.\frac{\partial f(x)}{\partial x}\right|_{x = \hat x(t\mid
+t-1)},\qquad
+H(t) = \left.\frac{\partial h(x)}{\partial x}\right|_{x = \hat x(t\mid
+t-1)}
+</span> (Jacobian matrices, evaluated at each sampling time around the
+last prediction.) <strong>EKF algorithm, at each step:</strong></p>
+<ol type="1">
+<li>take the last prediction <span class="math inline">\hat x(t\mid
+t-1)</span>;</li>
+<li>compute <span class="math inline">F(t)</span> and <span
+class="math inline">H(t)</span>;</li>
+<li>compute <span class="math inline">K(t)</span> and update <span
+class="math inline">P(t)\to P(t+1)</span>;</li>
+<li>prediction update with the <strong>nonlinear</strong> model: <span
+class="math inline">\hat x(t+1\mid t) = f(\hat x(t\mid t-1)) + g(u(t)) +
+K(t)\big(y(t) - h(\hat x(t\mid t-1))\big)</span>; iterate.</li>
+</ol>
+<p><strong>Example (the scalar nonlinear system above)</strong> : <span
+class="math inline">f(x) = \tfrac13x^5 \Rightarrow F(t) = \tfrac53\hat
+x(t\mid t-1)^4</span>; <span class="math inline">h(x) = e^x \Rightarrow
+H(t) = e^{\hat x(t\mid t-1)}</span>.</p>
+<p>Remark: <span class="math inline">F(t)</span> can also be evaluated
+at the filtered estimate <span class="math inline">\hat x(t\mid
+t)</span> (the most up-to-date one), while <span
+class="math inline">H(t)</span> is evaluated at <span
+class="math inline">\hat x(t\mid t-1)</span>. Evaluating both at <span
+class="math inline">\hat x(t\mid t-1)</span> is the simpler
+prediction-form EKF.</p>
+<h3 id="remarks-on-the-ekf">Remarks on the EKF</h3>
+<ul>
+<li>A <strong>major extension</strong> of the KF, applicable to a large
+class of nonlinear systems.</li>
+<li><strong>No asymptotic solution</strong> (it is intrinsically
+LTV).</li>
+<li><strong>Main issues</strong>: it's almost impossible to guarantee
+asymptotic stability theoretically (only extensive empirical validation
+is possible), and it's computationally demanding.</li>
+<li>Widely used today, but mostly limited to
+<strong>non-safety-critical</strong> applications (e.g. not for ABS),
+<strong>non-mission-critical</strong> applications (e.g. not for a rover
+on Mars), and cases with plenty of computing power.</li>
+</ul>
+<h2 id="case-study-suspended-seat">Case study: suspended seat</h2>
+<h3 id="example-almost-a-real-application-a-suspended-seat">Example
+("almost" a real application): a suspended seat</h3>
+<p>A <strong>suspended seat</strong> in an off-highway vehicle (e.g. a
+tractor). <strong>Sensors</strong>: an elongation (stroke) sensor
+between seat and cabin; a vertical accelerometer at the bottom of the
+cabin. <strong>Problem</strong>: estimate the <strong>vertical speed of
+the seat</strong> (useful for control strategies such as skyhook, for
+active or semi-active suspensions).</p>
+<h3 id="step-1-white-box-model">Step 1: white-box model</h3>
+<p>Mass <span class="math inline">M</span> (seat + driver), spring
+stiffness <span class="math inline">K</span>, shock-absorber damping
+<span class="math inline">C</span>. <span class="math inline">z</span> =
+height of the seat; <span class="math inline">z_d</span> = height of the
+cabin floor (the <strong>disturbance</strong>).
+<strong>Sensors</strong>: <span class="math inline">\ddot z_d</span>
+(accelerometer on the cabin) and <span class="math inline">z -
+z_d</span> (stroke). <strong>Variable to estimate</strong>: <span
+class="math inline">\hat{\dot z}</span>.</p>
+<h3 id="newtons-law-vertical-motion">Newton's law (vertical motion)</h3>
+<p><span class="math display">
+M\ddot z = -C\big(\dot z - \dot z_d\big) - K\big(z - z_d\big)\
+\big(-Mg\big)
+</span> Shock absorber: a force proportional and opposite to the
+elongation <strong>speed</strong> (dissipative). Spring: proportional
+and opposite to the <strong>elongation</strong> (conservative).
+<strong>Gravity is constant</strong>: it can be neglected by working
+around the equilibrium (static deflection).</p>
+<p>Careful: here <span class="math inline">K</span> (spring stiffness)
+and <span class="math inline">C</span> (damping) are physical
+parameters, not the Kalman gain or the output matrix.</p>
+<h3 id="4th-order-system-state-input-output">4th-order system: state,
+input, output</h3>
+<p>We need to add the 2nd-order dynamics from <span
+class="math inline">\ddot z_d</span> (measured) to <span
+class="math inline">z_d</span>, so overall we get a
+<strong>4th-order</strong> system: <span class="math display">
+X(t) = \begin{bmatrix}z\\ \dot z\\ z_d\\ \dot z_d\end{bmatrix} =
+\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}\quad(\text{we need to
+estimate } x_2 = \dot z),
+\qquad u(t) = \ddot z_d(t),\qquad y(t) = z - z_d.
+</span></p>
+<h3 id="block-diagram-and-the-ct-state-space-form">Block diagram and the
+CT state-space form</h3>
+<p>Input <span class="math inline">u = \ddot z_d</span>; output <span
+class="math inline">y = z - z_d</span>; plus unmeasurable disturbances.
+CT state-space model: <span class="math inline">\dot X = AX + Bu</span>,
+<span class="math inline">y = CX</span> (4 first-order equations).</p>
+<h3 id="continuous-time-state-space-model">Continuous-time state-space
+model</h3>
+<p><span class="math display">
+\begin{cases}
+\dot x_1 = x_2\\
+\dot x_2 = -\frac CM(x_2 - x_4) - \frac KM(x_1 - x_3)\\
+\dot x_3 = x_4\\
+\dot x_4 = u\\
+y = x_1 - x_3
+\end{cases}
+\qquad
+A = \begin{bmatrix}0&amp;1&amp;0&amp;0\\ -\frac KM &amp; -\frac CM &amp;
+\frac KM &amp; \frac CM\\
+0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{bmatrix},\
+B = \begin{bmatrix}0\\0\\0\\1\end{bmatrix},\
+C_{out} = \begin{bmatrix}1&amp;0&amp;-1&amp;0\end{bmatrix},\ D = 0
+</span> LTI, 4th order, SISO.</p>
+<h3 id="discretisation-forward-euler">Discretisation (forward
+Euler)</h3>
+<p>Choose a sampling time <span class="math inline">\Delta</span> (e.g.
+<span class="math inline">\Delta = 5</span> ms, <span
+class="math inline">f_s = 200</span> Hz, Nyquist frequency <span
+class="math inline">f_N = 100</span> Hz). Forward Euler: <span
+class="math inline">\dot X\approx\dfrac{X(t + \Delta) -
+X(t)}{\Delta}</span>. Example: <span class="math inline">\dot x_1 = x_2
+\Rightarrow x_1(t+\Delta) = x_1(t) + \Delta\,x_2(t)</span>.</p>
+<p>In general, forward Euler gives <span class="math inline">F = I +
+\Delta A</span>, <span class="math inline">G = \Delta B</span>. It's
+simple, but it's only accurate (and can only preserve stability) if
+<span class="math inline">\Delta</span> is small compared with the
+system's time constants. The exact alternative is <span
+class="math inline">F = e^{A\Delta}</span>, <span class="math inline">G
+= \int_0^\Delta e^{A\tau}d\tau\,B</span> (zero-order hold).</p>
+<h3 id="discrete-time-state-space-representation">Discrete-time
+state-space representation</h3>
+<p><span class="math display">
+F = I + \Delta A = \begin{bmatrix}1&amp;\Delta&amp;0&amp;0\\
+-\frac{K\Delta}M &amp; 1 - \frac{C\Delta}M &amp; \frac{K\Delta}M &amp;
+\frac{C\Delta}M\\
+0&amp;0&amp;1&amp;\Delta\\0&amp;0&amp;0&amp;1\end{bmatrix},\quad
+G = \begin{bmatrix}0\\0\\0\\\Delta\end{bmatrix},\quad H =
+\begin{bmatrix}1&amp;0&amp;-1&amp;0\end{bmatrix},\quad D = 0
+</span> With the noises: <span class="math inline">x(t+1) = Fx(t) +
+Gu(t) + v_1(t)</span>, <span class="math inline">y(t) = Hx(t) +
+v_2(t)</span>, where <span class="math inline">v_1 = [v_{1,1}, v_{1,2},
+v_{1,3}, v_{1,4}]^\top</span>.</p>
+<h3 id="noise-covariances">Noise covariances</h3>
+<p><span class="math inline">v_1\sim WN(0, V_1)</span>, <span
+class="math inline">v_2\sim WN(0, V_2)</span>, and we assume <span
+class="math inline">V_{12} = 0</span>. <span class="math display">
+V_1 = \operatorname{diag}\big(\lambda_{1,1}^2,\ \lambda_{1,2}^2,\
+\lambda_{1,3}^2,\ \lambda_{1,4}^2\big)
+</span></p>
+<ul>
+<li><span class="math inline">\lambda_{1,1}^2, \lambda_{1,2}^2,
+\lambda_{1,3}^2</span>: no obvious physical meaning, so they're set by
+<strong>empirical calibration</strong>. Further simplification: <span
+class="math inline">\lambda_{1,1}^2 = \lambda_{1,2}^2 = \lambda_{1,3}^2
+= \lambda_1^2</span> (a single tuning knob).</li>
+<li><span class="math inline">\lambda_{1,4}^2</span>: it can be linked
+to the <strong>accelerometer</strong> measurement noise. Since <span
+class="math inline">u = \ddot z_d</span> is measured with noise <span
+class="math inline">n_a</span>, it enters as <span
+class="math inline">\Delta\cdot n_a</span> in the <span
+class="math inline">x_4</span> equation, so <span
+class="math inline">\lambda_{1,4}^2 =
+\Delta^2\sigma_{acc}^2</span>.</li>
+<li><span class="math inline">V_2 = \lambda_2^2</span>: the variance of
+the <strong>stroke sensor</strong> noise (from the datasheet).</li>
+</ul>
+<h3 id="the-system-is-ready-for-the-kf-which-theorem-applies">The system
+is ready for the KF: which theorem applies?</h3>
+<p>With the noises added, the system is in the standard form for the
+Kalman filter. The plan would be: solve the ARE → find <span
+class="math inline">\bar P</span> → find <span class="math inline">\bar
+K</span> (steady-state filter). But first check which asymptotic theorem
+applies:</p>
+<ul>
+<li><strong>Theorem 1 does not apply as is.</strong> <span
+class="math inline">F</span> is block upper-triangular with diagonal
+blocks <span
+class="math inline">\begin{bmatrix}1&amp;\Delta\\-\frac{K\Delta}M&amp;1-\frac{C\Delta}M\end{bmatrix}</span>
+and <span
+class="math inline">\begin{bmatrix}1&amp;\Delta\\0&amp;1\end{bmatrix}</span>.
+The second block has a <strong>double eigenvalue at <span
+class="math inline">z = 1</span></strong> (the double integrator <span
+class="math inline">\ddot z_d\to\dot z_d\to z_d</span>), so the system
+is <strong>not</strong> asymptotically stable.</li>
+<li><strong>Theorem 2 does not apply either</strong>: <span
+class="math inline">(F, H)</span> is <strong>not observable</strong>.
+Adding the same constant to <span class="math inline">x_1 = z</span> and
+<span class="math inline">x_3 = z_d</span> changes neither the output
+<span class="math inline">y = x_1 - x_3</span> nor the dynamics:
+absolute heights can't be seen from relative measurements (the same
+holds for a common offset on <span class="math inline">\dot z</span> and
+<span class="math inline">\dot z_d</span>).</li>
+<li><strong>Practical fix</strong>: model the cabin motion as a
+<strong>stationary</strong> process, e.g. a "leaky" double integrator
+<span class="math inline">x_4(t+1) = (1-\alpha)x_4(t) + \Delta
+u(t)</span>, <span class="math inline">x_3(t+1) = (1-\beta)x_3(t) +
+\Delta x_4(t)</span> with small <span class="math inline">\alpha,\beta
+&gt; 0</span> (physically, <span class="math inline">z_d</span> and
+<span class="math inline">\dot z_d</span> have zero mean: the tractor
+doesn't fly away). Then <span class="math inline">F</span> is
+asymptotically stable and <strong>Theorem 1 applies</strong>: solve the
+ARE → <span class="math inline">\bar P</span> → <span
+class="math inline">\bar K</span>. This is why the example is only
+"almost" real.</li>
+</ul>
+<h2 id="exam-theory-questions">Exam theory questions</h2>
+<ol type="1">
+<li>Motivation for software sensing; the cost trade-off; the 3 key
+questions (cost, feasibility = observability, quality = <span
+class="math inline">P</span>).</li>
+<li>Basic system: assumptions on <span class="math inline">v_1</span>,
+<span class="math inline">v_2</span>, <span
+class="math inline">V_{12}</span>, initial conditions.</li>
+<li><strong>Write the KF equations</strong> (predictor form): state
+update, innovation, gain, DRE, initial conditions. Meaning of <span
+class="math inline">P(t)</span>. Block diagram and the "digital twin +
+feedback" idea.</li>
+<li>Why the KF is LTV; steady-state KF; stability = <span
+class="math inline">\operatorname{eig}(F - \bar KH)</span>; the ARE and
+the 3 questions.</li>
+<li><strong>State and compare the two asymptotic theorems.</strong></li>
+<li>Coloured noise: the state-extension trick (with an example).</li>
+<li>Extensions: <span class="math inline">k</span>-step prediction,
+filter form <span class="math inline">\hat x(t\mid t)</span> (gain <span
+class="math inline">K_0</span>), exogenous input (why <span
+class="math inline">K</span> doesn't change), LTV.</li>
+<li><strong>EKF</strong>: linearisation, Jacobians, algorithm,
+limits.</li>
+</ol>
+</body>
+</html>
