@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 ��� 05-chapter5</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+  math[display=block]{overflow-x:auto;margin:.6em 0}
+  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MIDA 2 ��� 05-chapter5</h1>
+</header>
+<h1
+id="chapter-5-25--black-box-variable-estimation-and-sw-sensing">Chapter
+5 (2.5) — Black-box variable estimation and SW-sensing</h1>
+<blockquote>
+<p>Original slides: <a
+href="../slides/original/05-chapter5.pdf"><code>slides/original/05-chapter5.pdf</code></a>
+(14 slides)</p>
+<p>Format per slide: <strong>Slide (corrected)</strong> · <strong>⚠️
+Errata</strong> (only where the original has mistakes) ·
+<strong>Explanation</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="slide-1--chapter-title">Slide 1 — Chapter title</h2>
+<p><strong>Slide (corrected)</strong> <em>Chapter 5 — Black-box variable
+estimation and SW-sensing.</em> Measured data
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>
+(and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t)</annotation></semantics></math>)
+→ <strong>black-box estimator</strong> → estimated variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t)</annotation></semantics></math>.</p>
+<hr />
+<h2 id="slide-2--recap-of-the-kf-approach-chapter-24">Slide 2 — Recap of
+the KF approach (chapter 2.4)</h2>
+<p><strong>Slide (corrected)</strong> In chapter 2.4 we built a SW
+sensor based on a <strong>given</strong> system model. Main features of
+the KF approach:</p>
+<ul>
+<li>a <strong>white-box model</strong> is needed as a prerequisite;</li>
+<li><strong>no training dataset</strong> is needed (in principle);</li>
+<li>it is a <strong>constructive</strong> method using
+<strong>feedback</strong> on the model;</li>
+<li>in principle it can estimate <strong>totally unmeasurable</strong>
+states.</li>
+</ul>
+<hr />
+<h2 id="slide-3--can-we-estimate-hat-xt-in-a-different-way">Slide 3 —
+Can we estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t)</annotation></semantics></math>
+in a different way?</h2>
+<p><strong>Slide (corrected)</strong> <strong>Yes</strong>: with a
+<strong>black-box</strong> approach we can entirely
+<strong>reuse</strong> system-identification theory and methods
+(identification applied to a SW-sensing problem). This chapter focuses
+only on <strong>schemes/architectures</strong>: the basic algorithm is
+the same as for black-box system identification.</p>
+<hr />
+<h2 id="slide-4--start-with-lti-systems">Slide 4 — Start with LTI
+systems</h2>
+<p><strong>Slide (corrected)</strong> The system
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>G</mi><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>→</mo><mi>x</mi><mo>→</mo><mi>H</mi><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">u\to G\to(+)\to z^{-1}\to x\to H\to(+)\to y</annotation></semantics></math>,
+with feedback
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+and noises) is <strong>not available as a model</strong>. We can only
+measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>.
+The SW-sensing algorithm takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+and returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t)</annotation></semantics></math>.
+We solve this as a <strong>black-box system identification
+problem</strong>.</p>
+<hr />
+<h2 id="slide-5--sw-sensing-with-lti-systems-structure">Slide 5 —
+SW-sensing with LTI systems: structure</h2>
+<p><strong>Slide (corrected)</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒮</mi><annotation encoding="application/x-tex">\mathcal S</annotation></semantics></math>
+is LTI, the SW sensor has the structure
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><munder><mrow><msub><mi>S</mi><mrow><mi>u</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">TF </mtext><mspace width="0.333em"></mspace></mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><munder><mrow><msub><mi>S</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">TF </mtext><mspace width="0.333em"></mspace></mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\hat x(t\mid t) = \underbrace{S_{ux}(z)}_{\text{TF } u(t-1)\to\hat x(t\mid t)}u(t-1) + \underbrace{S_{yx}(z)}_{\text{TF } y(t)\to\hat x(t\mid t)}y(t)
+</annotation></semantics></math> <strong>Problem</strong>: estimate
+these TFs from data. <strong>Training dataset</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>.</mi><mi>.</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{u(1..N)\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>.</mi><mi>.</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{y(1..N)\}</annotation></semantics></math>
+<strong>and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>.</mi><mi>.</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x(1..N)\}</annotation></semantics></math></strong>.
+This is <strong>supervised learning</strong>: in the training phase we
+need a dataset that <strong>includes the state measurement</strong>
+(with physical sensors, e.g. expensive ones used only on a test
+vehicle). In the <strong>production</strong> phase, the state sensors
+can be <strong>removed</strong>.</p>
+<p><strong>Explanation</strong> Why this structure: the steady-state KF
+in filter form is itself an LTI system with inputs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+and output
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t\mid t)</annotation></semantics></math>.
+So the <em>optimal</em> estimator does have this form. The black-box
+approach estimates it directly from data instead of computing it from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>,</mo><msub><mi>V</mi><mn>1</mn></msub><mo>,</mo><msub><mi>V</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">F, G, H, V_1, V_2</annotation></semantics></math>.</p>
+<p>The essential difference from the KF: <strong>here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+must be measurable, at least during training.</strong> The KF can
+estimate states that are never measured.</p>
+<hr />
+<h2 id="slide-6--parametric-models-with-system-identification">Slide 6 —
+Parametric models with system identification</h2>
+<p><strong>Slide (corrected)</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>S</mi><mrow><mi>u</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>S</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\hat x(t\mid t) = S_{ux}(z;\theta)\,u(t-1) + S_{yx}(z;\theta)\,y(t)
+</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>u</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{ux}(z;\theta)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{yx}(z;\theta)</annotation></semantics></math>
+are parametric models (e.g. TFs of ARX/ARMAX type) estimated from data
+with the methods of chapter 2 (PEM, least squares...). It is a
+<strong>MIMO</strong> identification problem: <strong>2 (vector)
+inputs</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>;
+the <strong>output is the state vector</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math>.</p>
+<p><strong>Explanation — simplest concrete choice (ARX/FIR
+type)</strong>: for each state component
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>u</mi></msub></msubsup><msub><mi>β</mi><mi>k</mi></msub><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><msub><mi>n</mi><mi>y</mi></msub></msubsup><msub><mi>γ</mi><mi>k</mi></msub><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mtext mathvariant="normal">error</mtext></mrow><annotation encoding="application/x-tex">x_i(t) = \sum_{k=1}^{n_u}\beta_ku(t-k) + \sum_{k=0}^{n_y}\gamma_ky(t-k) + \text{error}</annotation></semantics></math>.
+This is linear in the parameters, so it is solved by <strong>least
+squares</strong> exactly as in chapter 2 (the target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_i(t)</annotation></semantics></math>
+instead of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>).</p>
+<hr />
+<h2
+id="slide-7--from-linear-to-nonlinear-systems-graphical-notation">Slide
+7 — From linear to nonlinear systems; graphical notation</h2>
+<p><strong>Slide (corrected)</strong> Now the system is
+<strong>nonlinear</strong> (with states and disturbances); the SW sensor
+takes its input and output and gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t\mid t)</annotation></semantics></math>.
+Graphical notation: plain box = <strong>linear dynamic</strong>;
+double-border box = <strong>nonlinear static</strong>; hatched
+double-border box = <strong>nonlinear dynamic</strong> system.</p>
+<hr />
+<h2 id="slide-8--architecture-1-recurrent-dynamic-neural-networks">Slide
+8 — Architecture #1: recurrent (dynamic) neural networks</h2>
+<p><strong>Slide (corrected)</strong> The most general option: a
+<strong>recurrent (dynamic) neural network</strong>, with inputs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>
+and output
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t\mid t)</annotation></semantics></math>.</p>
+<ul>
+<li><strong>Neuron of a static NN</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mtext mathvariant="normal">in</mtext><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma\big(\sum_ia_i\,\text{in}_i + b\big)</annotation></semantics></math>,
+a nonlinear <strong>static</strong> function.</li>
+<li><strong>Neuron of a dynamic NN</strong>: the neuron's output is fed
+back through a delay
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">z^{-1}</annotation></semantics></math>
+with weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+and added to the weighted sum:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>σ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mtext mathvariant="normal">in</mtext><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mspace width="0.167em"></mspace><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o(t) = \sigma\big(\sum_ia_i\,\text{in}_i(t) + b + c\,o(t-1)\big)</annotation></semantics></math>,
+a nonlinear <strong>dynamic</strong> function.</li>
+</ul>
+<p><strong>Explanation</strong> The internal feedback gives the network
+<strong>memory</strong> (an internal state), so it can represent dynamic
+systems by itself, without being fed delayed signals explicitly. Modern
+variants: LSTM, GRU. In the course outline, Transformers (attention over
+a time window) are the latest alternative.</p>
+<hr />
+<h2 id="slide-9--parameters-of-the-dynamic-nn">Slide 9 — Parameters of
+the dynamic NN</h2>
+<p><strong>Slide (corrected)</strong> The parameters are all the
+parameters of all the neurons
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>...).
+They're estimated with the classical supervised parametric pipeline:
+<strong>dataset → parametric model
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℳ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal M(\theta)</annotation></semantics></math>
+→ performance index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J_N(\theta)</annotation></semantics></math>
+→ optimisation</strong>. A very general and flexible architecture, but
+<strong>not the most used</strong>, because:</p>
+<ul>
+<li><strong>training complexity</strong>: the optimisation is very
+computationally demanding ("optimisation through time", i.e.
+back-propagation through time);</li>
+<li><strong>convergence</strong> of training and <strong>asymptotic
+stability</strong> of the resulting NN are <strong>not
+guaranteed</strong>.</li>
+</ul>
+<hr />
+<h2 id="slide-10--architecture-2-cascade-fir-like-scheme">Slide 10 —
+Architecture #2: cascade (FIR-like) scheme</h2>
+<p><strong>Slide (corrected)</strong> Split the nonlinear dynamic system
+into a <strong>cascade</strong> of:</p>
+<ol type="1">
+<li>a <strong>linear dynamic, fixed</strong> part: tapped delay lines
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(t-1),\dots,u(t-n_u)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t), y(t-1),\dots,y(t-n_y)</annotation></semantics></math>
+(no parameters to learn);</li>
+<li>a <strong>nonlinear static parametric</strong> function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋅</mo><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\cdot;\theta)</annotation></semantics></math>
+(e.g. a static NN), giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>;</mo><mspace width="0.222em"></mspace><mi>θ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat x(t\mid t) = f\big(u(t-1),\dots,u(t-n_u),\ y(t),\dots,y(t-n_y);\ \theta\big)</annotation></semantics></math>.</li>
+</ol>
+<p>Training focuses on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋅</mo><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\cdot;\theta)</annotation></semantics></math>
+only.</p>
+<p><strong>⚠️ Errata</strong></p>
+<ul>
+<li>The block diagram feeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t-1),\dots,y(t-n_y)</annotation></semantics></math>
+only, but slide 11 counts
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>y</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(n_y+1)</annotation></semantics></math></strong>
+output inputs. That means
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math>
+is included</strong> too, which is correct for a <em>filter</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x(t\mid t)</annotation></semantics></math>
+(it should use the current measurement, as in slide 5). The diagram
+should also show the direct branch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">y(t)\to f</annotation></semantics></math>.</li>
+</ul>
+<p><strong>Explanation</strong> This is the nonlinear generalisation of
+an <strong>FIR / NARX</strong> model (no feedback of the estimate).
+"Linear dynamic (fixed)" = just delays.</p>
+<hr />
+<h2
+id="slide-11--training-stability-and-scalability-architecture-2">Slide
+11 — Training, stability and scalability (Architecture #2)</h2>
+<p><strong>Slide (corrected)</strong></p>
+<ul>
+<li><strong>Training</strong> only on the nonlinear static part: a
+standard static regression problem (e.g. a feed-forward NN),
+simple.</li>
+<li><strong>Stability is guaranteed by construction</strong>: an
+FIR-like architecture with <strong>no recursive elements</strong>
+(bounded inputs → bounded output, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is bounded/continuous).</li>
+<li><strong>MIMO</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">u\in\mathbb R^m</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">y\in\mathbb R^p</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb R^n</annotation></semantics></math>
+⇒
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋅</mo><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mspace width="0.222em"></mspace><msup><mi>ℝ</mi><mrow><mi>m</mi><mspace width="0.167em"></mspace><msub><mi>n</mi><mi>u</mi></msub><mo>+</mo><mi>p</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>y</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>→</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">
+f(\cdot;\theta):\ \mathbb R^{m\,n_u + p\,(n_y+1)}\to\mathbb R^n
+</annotation></semantics></math></li>
+<li>⚠️ <strong>Critical aspect</strong>: the input dimension of the NN
+can be <strong>very high</strong>. To capture slow dynamics without
+feedback you need long delay lines
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>u</mi></msub><mo>,</mo><msub><mi>n</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">n_u, n_y</annotation></semantics></math>
+large), so you need many parameters and much more data (curse of
+dimensionality).</li>
+</ul>
+<hr />
+<h2
+id="slide-12--architecture-3-cascade-with-a-recursive-iir-like-scheme">Slide
+12 — Architecture #3: cascade with a recursive (IIR-like) scheme</h2>
+<p><strong>Slide (corrected)</strong> As in #2, but the static function
+is <strong>also</strong> fed with <strong>past values of the
+state</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(t-1),\dots,x(t-n_x)</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>∣</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mi>.</mi><mi>.</mi><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>.</mi><mi>.</mi><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mi>.</mi><mi>.</mi><mi>t</mi><mo>−</mo><msub><mi>n</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>;</mo><mspace width="0.222em"></mspace><mi>θ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat x(t\mid t) = f\big(u(t-1..t-n_u),\ y(t..t-n_y),\ x(t-1..t-n_x);\ \theta\big)
+</annotation></semantics></math></p>
+<ul>
+<li><strong>Training</strong>: the <strong>measured</strong> states are
+used as inputs (available in the training set). This is a static
+regression ("teacher forcing" / series-parallel configuration).</li>
+<li><strong>In production</strong>: the state sensors are gone, so the
+loop must be <strong>closed</strong> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is fed with its own past estimates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>∣</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo>∣</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">\hat x(t-1\mid t-1), \hat x(t-2\mid t-2),\dots</annotation></semantics></math>
+(parallel configuration). That makes the scheme
+<strong>recursive</strong> (IIR-like).</li>
+</ul>
+<p><strong>Explanation</strong> This is the nonlinear generalisation of
+an <strong>ARX / IIR</strong> model (NARX with output feedback). The
+mismatch between training (true past states) and production (estimated
+past states) is the source of the stability issue on the next slide:
+errors can accumulate through the loop.</p>
+<hr />
+<h2 id="slide-13--advantages-of-architecture-3">Slide 13 — Advantages of
+Architecture #3</h2>
+<p><strong>Slide (corrected)</strong></p>
+<ul>
+<li><strong>#3 vs. #2</strong>: the delays
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>u</mi></msub><annotation encoding="application/x-tex">n_u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>y</mi></msub><annotation encoding="application/x-tex">n_y</annotation></semantics></math>
+can be <strong>much smaller</strong> (the memory is carried by the
+fed-back states), so the input of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>⋅</mo><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\cdot;\theta)</annotation></semantics></math>
+is smaller.</li>
+<li><strong>#3 vs. #1</strong>: <strong>training is much
+simpler</strong>: it is the training of a <strong>static</strong>
+NN.</li>
+<li><strong>But</strong> #3 can have <strong>stability issues</strong>
+(like #1) in production.</li>
+</ul>
+<p><strong>Best? It depends...</strong></p>
+<p><strong>Explanation — summary table</strong> | | #1 Recurrent NN | #2
+FIR-like cascade | #3 IIR-like cascade | |---|---|---|---| | Training |
+hard (through time) | easy (static) | easy (static, teacher forcing) | |
+Stability in production | not guaranteed | <strong>guaranteed</strong> |
+not guaranteed | | Input dimension | small | <strong>large</strong> |
+small | | Linear analogue | state-space / IIR | FIR | ARX / IIR |</p>
+<hr />
+<h2
+id="slide-14--final-comparison-model-based-kf-vs-black-box-sensing">Slide
+14 — Final comparison: model-based (KF) vs. black-box sensing</h2>
+<p><strong>Slide (corrected)</strong> | | KF (model-based, ch. 2.4) |
+Black box (ch. 2.5) | |---|---|---| | White-box model of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒮</mi><annotation encoding="application/x-tex">\mathcal S</annotation></semantics></math>
+needed as a prerequisite | <strong>Yes</strong> | <strong>No</strong> |
+| Training dataset needed | (No) in principle; in practice yes, to tune
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+| <strong>Yes</strong> (including measurements of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>)
+| | Interpretability of the SW sensor | <strong>Yes</strong> |
+<strong>No</strong> | | Easy re-tuning for similar systems |
+<strong>Yes</strong> (change the physical parameters) |
+<strong>No</strong> (a new dataset and re-training are needed) | |
+Accuracy of the estimated variable | Good (depends on the quality of the
+model) | Very good (if the data are representative) | | Can estimate
+<strong>physically unmeasurable</strong> variables |
+<strong>Yes</strong> | <strong>No</strong> (the variable must be
+measured in the training set) |</p>
+<p><strong>Best? There is no absolute best</strong>: it depends on the
+specific problem.</p>
+<p><strong>Explanation</strong> Mixed approaches
+(<strong>grey-box</strong>, chapter 2.6) combine the two: e.g. a
+physical model whose unknown parameters are learned from data, or a KF
+whose model is identified with 4SID.</p>
+<hr />
+<h1 id="-chapter-5--key-exam-questions-theory">📌 Chapter 5 — Key exam
+questions (theory)</h1>
+<ol type="1">
+<li>How do you build a SW sensor with a black-box approach for an LTI
+system? Structure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>S</mi><mrow><mi>u</mi><mi>x</mi></mrow></msub><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>S</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat x = S_{ux}u(t-1) + S_{yx}y(t)</annotation></semantics></math>;
+why a training set with measured states is needed.</li>
+<li>Describe the three nonlinear architectures (recurrent NN, FIR-like
+cascade, IIR-like cascade), with pros and cons (training, stability,
+dimension).</li>
+<li>Compare KF and black-box SW-sensing (the final table): when would
+you use each?</li>
+</ol>
+</body>
+</html>
