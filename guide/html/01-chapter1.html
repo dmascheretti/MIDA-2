@@ -1169,10 +1169,12 @@ decades</h3>
 <li><strong>Batch</strong>: it uses the whole dataset at once (not
 recursive). <strong>Non-parametric</strong>: no model structure is
 chosen beforehand.</li>
-<li>It needs very little data: <span class="math inline">\{\omega(1),
-\dots, \omega(2n+1)\}</span> to build <span class="math inline">\mathcal
-H_{n+1}</span>. For <span class="math inline">n = 4</span>, that's 9
-samples of the I.R.</li>
+<li>It needs very little data: <span class="math inline">\{\omega(0),
+\omega(1), \dots, \omega(2n+1)\}</span>. The samples <span
+class="math inline">\omega(1), \dots, \omega(2n+1)</span> build <span
+class="math inline">\mathcal H_{n+1}</span>, and <span
+class="math inline">\omega(0) = D</span>. For <span
+class="math inline">n = 4</span>, that's 10 samples of the I.R.</li>
 <li><strong>Reason</strong>: the very strong assumption of
 <strong>noise-free</strong> data.</li>
 <li><strong>Important remark</strong>: this noise-free algorithm was

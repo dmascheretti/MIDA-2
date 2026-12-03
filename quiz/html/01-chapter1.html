@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 quiz ��� 01-chapter1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="quiz--21--non-parametric-identification-4sid">Quiz · 2.1 —
+Non-parametric identification (4SID)</h1>
+<p>Answer each question on paper first, then open the solution. Section
+C has exercises in the style of past exam questions; the date in
+brackets says which exam each one is modelled on (PDFs in <a
+href="../../exams"><code>exams/</code></a>).</p>
+<p>Guide chapter: <a
+href="../../guide/html/01-chapter1.html"><code>guide/01-chapter1.md</code></a></p>
+<hr />
+<h2 id="a-flashcards">A. Flashcards</h2>
+<p><strong>A1.</strong> What are the three representations of an LTI
+system? Which one is <em>internal</em>?</p>
+<details><summary>Answer</summary>
+
+<ol type="1">
+<li><strong>State space</strong> <span class="math inline">x(t+1) =
+Fx(t) + Gu(t)</span>, <span class="math inline">y(t) = Hx(t) +
+Du(t)</span>. This is the internal one: it describes the states.</li>
+<li><strong>Transfer function</strong> <span class="math inline">W(z) =
+H(zI - F)^{-1}G + D</span>. External (input→output).</li>
+<li><strong>Impulse response / convolution</strong> <span
+class="math inline">y(t) = \sum_{k\ge0}\omega(k)\,u(t-k)</span>.
+External.</li>
+</ol>
+</details>
+
+<p><strong>A2.</strong> Write the formulas SS → TF and SS → IR.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">W(z) = H(zI - F)^{-1}G + D</span>.</p>
+<p><span class="math inline">\omega(0) = D</span>, <span
+class="math inline">\omega(k) = HF^{k-1}G</span> for <span
+class="math inline">k \ge 1</span>.</p>
+</details>
+
+<p><strong>A3.</strong> Why is the SS representation <em>not
+unique</em>? What stays the same?</p>
+<details><summary>Answer</summary>
+
+<p>Any change of coordinates <span class="math inline">\tilde x =
+Tx</span> (<span class="math inline">T</span> invertible) gives <span
+class="math inline">\tilde F = TFT^{-1}</span>, <span
+class="math inline">\tilde G = TG</span>, <span
+class="math inline">\tilde H = HT^{-1}</span>, <span
+class="math inline">\tilde D = D</span>: infinitely many SS models with
+the <strong>same TF and the same IR</strong>. The eigenvalues of <span
+class="math inline">F</span>, the order <span
+class="math inline">n</span> and the I/O behaviour stay the same.</p>
+</details>
+
+<p><strong>A4.</strong> How do you get the IR from a TF in practice?</p>
+<details><summary>Answer</summary>
+
+<p>By <strong>long division</strong> of the numerator by the denominator
+in powers of <span class="math inline">z^{-1}</span>: <span
+class="math inline">W(z) = \omega(0) + \omega(1)z^{-1} + \omega(2)z^{-2}
++ \dots</span>. For first-order factors use the geometric series <span
+class="math inline">\dfrac{1}{1 - az^{-1}} = \sum_k
+a^kz^{-k}</span>.</p>
+</details>
+
+<p><strong>A5.</strong> Define observability and controllability
+(reachability) and give the rank tests.</p>
+<details><summary>Answer</summary>
+
+<ul>
+<li><strong>Observable</strong>: the state can be reconstructed from a
+finite window of output measurements. Test: <span
+class="math inline">\mathcal O = [H;\ HF;\ \dots;\ HF^{n-1}]</span> has
+rank <span class="math inline">n</span>.</li>
+<li><strong>Controllable / reachable</strong>: every state can be
+reached from the origin with a suitable input. Test: <span
+class="math inline">\mathcal R = [G\ \ FG\ \ \dots\ \ F^{n-1}G]</span>
+has rank <span class="math inline">n</span>.</li>
+</ul>
+</details>
+
+<p><strong>A6.</strong> What does the Kalman decomposition tell you
+about the TF?</p>
+<details><summary>Answer</summary>
+
+<p>The state space splits into 4 parts: reachable/observable,
+reachable/unobservable, unreachable/observable,
+unreachable/unobservable. <strong>Only the reachable and observable part
+appears in the TF / IR.</strong> The other modes cancel (pole-zero
+cancellations), so the order of <span class="math inline">W(z)</span>
+can be smaller than <span class="math inline">\dim x</span>.</p>
+</details>
+
+<p><strong>A7.</strong> Write the Hankel matrix of order <span
+class="math inline">k</span>. Which samples of the IR does it use?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math display">
+\mathcal H_k = \begin{bmatrix}
+\omega(1) &amp; \omega(2) &amp; \cdots &amp; \omega(k)\\
+\omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(k+1)\\
+\vdots &amp; &amp; &amp; \vdots\\
+\omega(k) &amp; \omega(k+1) &amp; \cdots &amp; \omega(2k-1)
+\end{bmatrix}
+</span> It uses <span
+class="math inline">\omega(1),\dots,\omega(2k-1)</span> (not <span
+class="math inline">\omega(0)</span>). It is constant along the
+anti-diagonals.</p>
+</details>
+
+<p><strong>A8.</strong> Why is <span class="math inline">\mathcal H_{k}
+= \mathcal O_k\mathcal R_k</span>?</p>
+<details><summary>Answer</summary>
+
+<p>Entry <span class="math inline">(i,j)</span> is <span
+class="math inline">\omega(i+j-1) = HF^{i+j-2}G =
+(HF^{i-1})(F^{j-1}G)</span>: row <span class="math inline">i</span> of
+the extended observability matrix times column <span
+class="math inline">j</span> of the extended reachability matrix. So
+<span class="math inline">\operatorname{rank}\mathcal H_k \le n</span>,
+with equality for <span class="math inline">k\ge n</span> when the
+system is minimal.</p>
+</details>
+
+<p><strong>A9.</strong> How do you find the order <span
+class="math inline">n</span> from noise-free IR data?</p>
+<details><summary>Answer</summary>
+
+<p>Build <span class="math inline">\mathcal H_1, \mathcal H_2,
+\dots</span> and compute the rank (or determinant). The order is the
+first <span class="math inline">n</span> such that <span
+class="math inline">\operatorname{rank}\mathcal H_{n+1} =
+\operatorname{rank}\mathcal H_n = n</span> (for SISO: <span
+class="math inline">\det\mathcal H_n \ne 0</span> and <span
+class="math inline">\det\mathcal H_{n+1} = 0</span>).</p>
+</details>
+
+<p><strong>A10.</strong> List the steps of the noise-free 4SID
+(Ho–Kalman) algorithm.</p>
+<details><summary>Answer</summary>
+
+<ol type="1">
+<li>Find <span class="math inline">n</span> (rank of <span
+class="math inline">\mathcal H_k</span>).</li>
+<li>Factorise <span class="math inline">\mathcal H_{n+1} = \mathcal
+O_{n+1}\mathcal R_{n+1}</span> (<span class="math inline">\mathcal
+O_{n+1}</span> is <span class="math inline">(n+1)\times n</span>, <span
+class="math inline">\mathcal R_{n+1}</span> is <span
+class="math inline">n\times(n+1)</span>).</li>
+<li><span class="math inline">\hat H</span> = first row of <span
+class="math inline">\mathcal O_{n+1}</span>; <span
+class="math inline">\hat G</span> = first column of <span
+class="math inline">\mathcal R_{n+1}</span>.</li>
+<li><span class="math inline">\hat F = \mathcal O_1^{-1}\mathcal
+O_2</span> (shift invariance: <span class="math inline">\mathcal
+O_1</span> = first <span class="math inline">n</span> rows, <span
+class="math inline">\mathcal O_2</span> = last <span
+class="math inline">n</span> rows).</li>
+<li><span class="math inline">\hat D = \omega(0)</span>.</li>
+</ol>
+</details>
+
+<p><strong>A11.</strong> Why did Ho–Kalman stay "useless" until the
+'90s?</p>
+<details><summary>Answer</summary>
+
+<p>It assumes <strong>noise-free</strong> data. With noise, <span
+class="math inline">\mathcal H_k</span> is always full rank, so step 1
+never stops and the order can't be found. The fix is the
+<strong>SVD</strong>: build one big Hankel matrix with all the data,
+look at the singular values, keep the <span class="math inline">n</span>
+"large" ones (system) and discard the small ones (noise).</p>
+</details>
+
+<p><strong>A12.</strong> In the noisy algorithm, how is <span
+class="math inline">\hat F</span> obtained? Why not <span
+class="math inline">\mathcal O_1^{-1}\mathcal O_2</span>?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\hat{\mathcal O}</span> is tall (<span
+class="math inline">q\times n</span> with <span class="math inline">q
+&gt; n</span>), so <span class="math inline">\hat{\mathcal O}_1 F =
+\hat{\mathcal O}_2</span> is an <strong>overdetermined</strong> system
+with no exact solution. Use least squares: <span
+class="math inline">\hat F = (\hat{\mathcal O}_1^\top\hat{\mathcal
+O}_1)^{-1}\hat{\mathcal O}_1^\top\hat{\mathcal O}_2</span>
+(pseudo-inverse).</p>
+</details>
+
+<p><strong>A13.</strong> In what sense is 4SID "optimal"?</p>
+<details><summary>Answer</summary>
+
+<p>Truncating the SVD gives the matrix of rank <span
+class="math inline">n</span> <strong>closest</strong> to the measured
+Hankel matrix (Frobenius / 2-norm, Eckart–Young). It is not optimal in a
+prediction-error sense, and the result has no explicit parametric model
+class.</p>
+</details>
+
+<hr />
+<h2 id="b-multiple-choice">B. Multiple choice</h2>
+<p><strong>B1.</strong> <span class="math inline">W(z) = \dfrac{z -
+0.5}{(z-0.5)(z+0.2)}</span>. The I/O order of the system is</p>
+<p>(a) 2 (b) 1 (c) 0 (d) it depends on the realization</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. The factor <span class="math inline">(z -
+0.5)</span> cancels: <span class="math inline">W(z) = \dfrac{1}{z +
+0.2}</span>. The mode in <span class="math inline">0.5</span> is
+unreachable or unobservable, so it doesn't appear in the I/O
+behaviour.</p>
+</details>
+
+<p><strong>B2.</strong> With noisy IR data, the Hankel matrix <span
+class="math inline">\tilde{\mathcal H}_k</span> is</p>
+<p>(a) rank <span class="math inline">n</span> for <span
+class="math inline">k \ge n</span> (b) always full rank (c) always
+singular (d) symmetric positive definite</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. Random noise breaks every exact linear
+dependence. That's why you need the SVD to separate system and
+noise.</p>
+</details>
+
+<p><strong>B3.</strong> For <span class="math inline">n = 3</span>, how
+many IR samples does noise-free 4SID need (including <span
+class="math inline">D</span>)?</p>
+<p>(a) 6 (b) 7 (c) 8 (d) 9</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. <span class="math inline">\mathcal H_{n+1} =
+\mathcal H_4</span> uses <span
+class="math inline">\omega(1),\dots,\omega(7)</span>, plus <span
+class="math inline">\omega(0) = D</span>: 8 samples.</p>
+</details>
+
+<p><strong>B4.</strong> Singular values of a <span
+class="math inline">6\times6</span> Hankel matrix: <span
+class="math inline">12.1,\ 4.3,\ 0.09,\ 0.07,\ 0.05,\ 0.04</span>. A
+reasonable order is</p>
+<p>(a) 1 (b) 2 (c) 3 (d) 6</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. There is a clear jump after the second value;
+the rest are at the noise level.</p>
+</details>
+
+<p><strong>B5.</strong> In 4SID, which statement is FALSE?</p>
+<p>(a) It is non-parametric (b) It is batch (c) It needs the model order
+fixed in advance (d) It returns an SS model</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. The order is an <em>output</em> of the
+algorithm (rank / SVD), not an a-priori choice.</p>
+</details>
+
+<p><strong>B6.</strong> <span class="math inline">F = \begin{bmatrix}0.6
+&amp; 0.2\\0.2 &amp; 0.6\end{bmatrix}</span>, <span
+class="math inline">G = \begin{bmatrix}1\\1\end{bmatrix}</span>. The
+pair <span class="math inline">(F, G)</span> is</p>
+<p>(a) reachable (b) not reachable (c) reachable only if <span
+class="math inline">H \ne 0</span> (d) cannot be decided</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. <span class="math inline">FG = [0.8;\ 0.8] =
+0.8\,G</span>, so <span class="math inline">\mathcal R = [G\ \
+FG]</span> has rank 1. <span class="math inline">G</span> is an
+eigenvector of <span class="math inline">F</span>: the input only
+excites the mode <span class="math inline">0.8</span>.</p>
+</details>
+
+<hr />
+<h2 id="c-exam-style-exercises">C. Exam-style exercises</h2>
+<p><strong>C1.</strong> <em>(like 2026-01-21 ex. 1 and 2024-06-19 ex.
+1)</em> The impulse response of an LTI system is <span
+class="math inline">\omega(0) = 0,\ \omega(1) = 2,\ \omega(2) = 1,\
+\omega(k) = 0</span> for <span class="math inline">k\ge3</span>.</p>
+<p>a. Find the order with the Hankel method and a state-space
+realization <span class="math inline">(F, G, H, D)</span>. b. The input
+is white noise <span class="math inline">u(t)\sim
+WN(0,\lambda^2)</span>. Give a minimal description of the output process
+<span class="math inline">y(t)</span> and classify it.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">\mathcal H_1 =
+[2]</span>, rank 1. <span class="math inline">\mathcal H_2 =
+\begin{bmatrix}2&amp;1\\1&amp;0\end{bmatrix}</span>, <span
+class="math inline">\det = -1 \ne 0</span>. <span
+class="math inline">\mathcal H_3 =
+\begin{bmatrix}2&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}</span>,
+<span class="math inline">\det = 0</span>. So <span
+class="math inline">n = 2</span>.</p>
+<p>Factorise <span class="math inline">\mathcal H_3 = \mathcal
+O_3\mathcal R_3</span>. A simple choice: <span
+class="math inline">\mathcal R_3</span> = first two rows of <span
+class="math inline">\mathcal H_3</span>, <span
+class="math inline">\mathcal O_3 =
+\begin{bmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{bmatrix}</span>.</p>
+<ul>
+<li><span class="math inline">H</span> = first row of <span
+class="math inline">\mathcal O_3</span> = <span class="math inline">[1\
+\ 0]</span></li>
+<li><span class="math inline">G</span> = first column of <span
+class="math inline">\mathcal R_3</span> = <span class="math inline">[2;\
+1]</span></li>
+<li><span class="math inline">\mathcal O_1 = I</span>, <span
+class="math inline">\mathcal O_2 =
+\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}</span> ⇒ <span
+class="math inline">F = \mathcal O_1^{-1}\mathcal O_2 =
+\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}</span></li>
+<li><span class="math inline">D = \omega(0) = 0</span></li>
+</ul>
+<p>Check: <span class="math inline">HG = 2</span>, <span
+class="math inline">HFG = 1</span>, <span class="math inline">HF^2G =
+0</span> ✓. (Any other factorisation gives an equivalent
+realization.)</p>
+<p><strong>b.</strong> <span class="math inline">W(z) = 2z^{-1} +
+z^{-2}</span>, so <span class="math inline">y(t) = 2u(t-1) + u(t-2) =
+z^{-1}(2 + z^{-1})u(t)</span>. The delay doesn't change a stationary
+process, and <span class="math inline">2 + z^{-1} = 2(1 +
+\tfrac12z^{-1})</span> has its zero in <span
+class="math inline">-\tfrac12</span>, inside the unit circle. Canonical
+form: <span class="math display">
+y(t) = \eta(t) + \tfrac12\eta(t-1),\qquad \eta\sim WN(0, 4\lambda^2)
+</span> An <strong>MA(1)</strong> process.</p>
+</details>
+
+<p><strong>C2.</strong> <em>(like 2026-02-11 ex. 2.2)</em> <span
+class="math inline">W(z) = \dfrac{z - 0.2}{z^2 - 0.7z + 0.1}</span>.</p>
+<p>a. Compute <span
+class="math inline">\omega(0),\dots,\omega(3)</span>. b. Show with the
+Hankel method that the order is <strong>not</strong> 2, and explain
+why.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> Long division in <span
+class="math inline">z^{-1}</span>: <span class="math inline">\dfrac{z -
+0.2}{z^2 - 0.7z + 0.1} = z^{-1} + 0.5z^{-2} + 0.25z^{-3} + \dots</span>
+So <span class="math inline">\omega(0) = 0</span>, <span
+class="math inline">\omega(1) = 1</span>, <span
+class="math inline">\omega(2) = 0.5</span>, <span
+class="math inline">\omega(3) = 0.25</span>.</p>
+<p><strong>b.</strong> <span class="math inline">\det\mathcal H_2 =
+\det\begin{bmatrix}1 &amp; 0.5\\0.5 &amp; 0.25\end{bmatrix} = 0.25 -
+0.25 = 0</span>. So the order is 1, not 2.</p>
+<p>It can't be noise: the samples are exact, and noise would make the
+Hankel matrix full rank, not singular. The reason is a <strong>pole-zero
+cancellation</strong>: <span class="math inline">z^2 - 0.7z + 0.1 = (z -
+0.2)(z - 0.5)</span>, so <span class="math inline">W(z) = \dfrac{1}{z -
+0.5}</span>. The mode in <span class="math inline">0.2</span> is
+unreachable or unobservable and doesn't appear in the I/O behaviour.</p>
+</details>
+
+<p><strong>C3.</strong> <em>(like 2025-02-13 ex. 1)</em> <span
+class="math inline">F =
+\begin{bmatrix}0.6&amp;0.2\\0.2&amp;0.6\end{bmatrix}</span>, <span
+class="math inline">G = \begin{bmatrix}1\\1\end{bmatrix}</span>, <span
+class="math inline">H = [1\ \ 0]</span>, <span class="math inline">D =
+0</span>.</p>
+<p>a. Compute the Hankel matrix <span class="math inline">\mathcal
+H_2</span> and the I/O order. b. Compute the TF and interpret the
+result.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">FG = [0.8;\
+0.8]</span>, <span class="math inline">F^2G = [0.64;\ 0.64]</span>. So
+<span class="math inline">\omega(1) = 1</span>, <span
+class="math inline">\omega(2) = 0.8</span>, <span
+class="math inline">\omega(3) = 0.64</span>. <span
+class="math inline">\mathcal H_2 =
+\begin{bmatrix}1&amp;0.8\\0.8&amp;0.64\end{bmatrix}</span>, <span
+class="math inline">\det = 0</span> ⇒ I/O order <strong>1</strong>,
+although <span class="math inline">\dim x = 2</span>.</p>
+<p><strong>b.</strong> <span class="math inline">\det(zI - F) = (z -
+0.6)^2 - 0.04 = (z - 0.8)(z - 0.4)</span>. <span class="math inline">(zI
+- F)^{-1}G = \dfrac{1}{(z-0.8)(z-0.4)}\begin{bmatrix}z-0.6 &amp;
+0.2\\0.2 &amp; z-0.6\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix} =
+\dfrac{z-0.4}{(z-0.8)(z-0.4)}\begin{bmatrix}1\\1\end{bmatrix}</span>
+<span class="math inline">W(z) = H(zI - F)^{-1}G = \dfrac{1}{z -
+0.8}</span>.</p>
+<p>Interpretation: <span class="math inline">G</span> is the eigenvector
+of the eigenvalue <span class="math inline">0.8</span>, so the input
+never excites the mode <span class="math inline">0.4</span>. The system
+is <strong>not reachable</strong> (<span class="math inline">\mathcal R
+= [G\ \ FG]</span> has rank 1). The unreachable mode cancels from <span
+class="math inline">W(z)</span>, which is why the Hankel matrix has rank
+1.</p>
+</details>
+
+<hr />
+<h2 id="d-theory-questions-asked-in-past-exams">D. Theory questions
+asked in past exams</h2>
+<p>Practise writing a full answer (definitions + derivation + remarks),
+about one page each.</p>
+<ol type="1">
+<li><em>(2023-09-07)</em> Explain the <strong>realization</strong> of a
+transfer function into a state-space representation. → guide: "#2 (TF) →
+#1 (SS): realization"</li>
+<li><em>(2024-07-17)</em> Starting from an SS model, find the formula
+for the <strong>transfer function</strong> and for the <strong>impulse
+response</strong>. → guide: "Most common case: #1 (SS) → #2 (TF)" and
+"#1 (SS) → #3 (IR)"</li>
+<li><em>(2024-02-12)</em> Explain why (and how) the noise-free square
+Hankel matrix <span class="math inline">\mathcal H_{n+1}</span> can be
+factorised as the product of the extended observability and reachability
+matrices. → guide: "Factorisation of the Hankel matrix"</li>
+<li>Describe 4SID with noisy data, step by step: why the SVD, how to
+choose <span class="math inline">n</span>, how to get <span
+class="math inline">\hat F</span> by least squares. → guide: "4SID with
+noisy data (SVD)"</li>
+</ol>
+</body>
+</html>

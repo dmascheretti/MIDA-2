@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 quiz ��� 02-chapter2</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="quiz--22--parametric-identification-arma-prediction-pem">Quiz ·
+2.2 — Parametric identification (ARMA, prediction, PEM)</h1>
+<p>Answer each question on paper first, then open the solution. Section
+C has exercises in the style of past exam questions; the date in
+brackets says which exam each one is modelled on (PDFs in <a
+href="../../exams"><code>exams/</code></a>).</p>
+<p>Guide chapter: <a
+href="../../guide/html/02-chapter2.html"><code>guide/02-chapter2.md</code></a></p>
+<hr />
+<h2 id="a-flashcards">A. Flashcards</h2>
+<p><strong>A1.</strong> Define white noise <span
+class="math inline">e(t)\sim WN(\mu, \lambda^2)</span>.</p>
+<details><summary>Answer</summary>
+
+<p>A stationary process with <span class="math inline">E[e(t)] =
+\mu</span>, <span class="math inline">\operatorname{Var}[e(t)] =
+\lambda^2</span> and <span class="math inline">\gamma_e(\tau) = 0</span>
+for <span class="math inline">\tau \ne 0</span> (no correlation between
+different time instants). It is completely unpredictable from its past.
+Its spectrum is flat: <span class="math inline">\Gamma_e(\omega) =
+\lambda^2</span>.</p>
+</details>
+
+<p><strong>A2.</strong> Write an ARMA<span
+class="math inline">(n,m)</span> model and its transfer function.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">y(t) = a_1y(t-1) + \dots + a_ny(t-n) +
+c_0e(t) + c_1e(t-1) + \dots + c_me(t-m)</span>, <span
+class="math inline">e\sim WN(0,\lambda^2)</span>.</p>
+<p><span class="math inline">y(t) = W(z)e(t)</span>, <span
+class="math inline">W(z) = \dfrac{C(z)}{A(z)} = \dfrac{c_0 + c_1z^{-1} +
+\dots + c_mz^{-m}}{1 - a_1z^{-1} - \dots - a_nz^{-n}}</span>.</p>
+</details>
+
+<p><strong>A3.</strong> When is an ARMA process stationary?</p>
+<details><summary>Answer</summary>
+
+<p>When <span class="math inline">W(z)</span> is <strong>asymptotically
+stable</strong>: all poles (roots of <span
+class="math inline">A(z)</span>, in positive powers of <span
+class="math inline">z</span>) strictly inside the unit circle. The zeros
+don't matter for stationarity. An MA process is always stationary.</p>
+</details>
+
+<p><strong>A4.</strong> List the conditions for a
+<strong>canonical</strong> representation <span class="math inline">W(z)
+= C(z)/A(z)</span>.</p>
+<details><summary>Answer</summary>
+
+<ol type="1">
+<li><span class="math inline">C(z)</span> and <span
+class="math inline">A(z)</span> <strong>monic</strong> (leading
+coefficient 1);</li>
+<li><span class="math inline">C(z)</span> and <span
+class="math inline">A(z)</span> with the <strong>same degree</strong>
+(in positive powers of <span class="math inline">z</span>);</li>
+<li><strong>coprime</strong> (no common factors);</li>
+<li>all <strong>poles and zeros strictly inside</strong> the unit circle
+(poles: stationarity; zeros: the inverse filter <span
+class="math inline">A/C</span> is stable, so the predictor is
+stable).</li>
+</ol>
+</details>
+
+<p><strong>A5.</strong> How do you move a zero from outside to inside
+the unit circle?</p>
+<details><summary>Answer</summary>
+
+<p>With an <strong>all-pass filter</strong>: replace the factor <span
+class="math inline">(1 + cz^{-1})</span>, <span class="math inline">|c|
+&gt; 1</span>, by <span class="math inline">(1 + \tfrac1cz^{-1})</span>
+and multiply the noise variance by <span class="math inline">c^2</span>.
+Example: <span class="math inline">1 + 2z^{-1}</span> with <span
+class="math inline">\lambda^2</span> → <span class="math inline">1 +
+\tfrac12z^{-1}</span> with <span class="math inline">4\lambda^2</span>.
+The spectrum doesn't change.</p>
+</details>
+
+<p><strong>A6.</strong> Formula of the spectrum of <span
+class="math inline">y(t) = W(z)e(t)</span>.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\Gamma_y(\omega) =
+|W(e^{j\omega})|^2\lambda^2 =
+W(e^{j\omega})W(e^{-j\omega})\lambda^2</span>. It is real, even, <span
+class="math inline">\ge 0</span> and <span
+class="math inline">2\pi</span>-periodic. Draw it on <span
+class="math inline">[0, \pi]</span> (or <span
+class="math inline">[-\pi,\pi]</span>) by computing a few points: <span
+class="math inline">\omega = 0, \pi/2, \pi</span>.</p>
+</details>
+
+<p><strong>A7.</strong> Write the optimal <span
+class="math inline">k</span>-step predictor "from data" for a canonical
+ARMA.</p>
+<details><summary>Answer</summary>
+
+<p>Long division for <span class="math inline">k</span> steps: <span
+class="math inline">\dfrac{C(z)}{A(z)} = E(z) + z^{-k}\dfrac{\tilde
+F(z)}{A(z)}</span>, with <span class="math inline">E(z) = e_0 +
+e_1z^{-1} + \dots + e_{k-1}z^{-(k-1)}</span>.</p>
+<p><span class="math inline">\hat y(t\mid t-k) = \dfrac{\tilde
+F(z)}{C(z)}\,y(t-k)</span>, i.e. <span class="math inline">\hat
+y(t+k\mid t) = \dfrac{\tilde F(z)}{C(z)}\,y(t)</span>.</p>
+<p>Error: <span class="math inline">\varepsilon(t) = E(z)e(t)</span>,
+<span class="math inline">\operatorname{Var}[\varepsilon] =
+\lambda^2(e_0^2 + \dots + e_{k-1}^2)</span>.</p>
+</details>
+
+<p><strong>A8.</strong> Formula of the 1-step predictor. What is its
+error variance?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\hat y(t\mid t-1) = \dfrac{C(z) -
+A(z)}{C(z)}\,y(t)</span>. The error is <span
+class="math inline">\varepsilon(t) = e(t)</span>, so its variance is
+<span class="math inline">\lambda^2</span>.</p>
+</details>
+
+<p><strong>A9.</strong> Properties of <span
+class="math inline">\operatorname{Var}[y(t) - \hat y(t\mid t-k)]</span>
+as a function of <span class="math inline">k</span>.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">0</span> for <span class="math inline">k =
+0</span>; <span class="math inline">\lambda^2</span> for <span
+class="math inline">k = 1</span>; <strong>non-decreasing</strong> in
+<span class="math inline">k</span>; tends to <span
+class="math inline">\operatorname{Var}[y(t)] = \gamma_y(0)</span> for
+<span class="math inline">k\to\infty</span> (the predictor tends to the
+mean).</p>
+</details>
+
+<p><strong>A10.</strong> Define ESR<span class="math inline">(k)</span>
+and its range.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">ESR(k) = \dfrac{\operatorname{Var}[y(t) -
+\hat y(t\mid t-k)]}{\operatorname{Var}[y(t)]}</span>, with <span
+class="math inline">0 \le ESR(k) \le 1</span>. It is non-decreasing in
+<span class="math inline">k</span>; <span class="math inline">ESR \to
+1</span> as <span class="math inline">k\to\infty</span>. A value close
+to 1 already at <span class="math inline">k = 1</span> means the process
+is nearly white (hard to predict).</p>
+</details>
+
+<p><strong>A11.</strong> How do you predict a process with non-zero
+mean?</p>
+<details><summary>Answer</summary>
+
+<p>Remove the mean: <span class="math inline">\tilde y(t) = y(t) -
+\mu_y</span> is zero-mean with the same dynamics. Predict <span
+class="math inline">\tilde y</span>, then add <span
+class="math inline">\mu_y</span> back: <span class="math inline">\hat
+y(t\mid t-k) = \mu_y + \hat{\tilde y}(t\mid t-k)</span>. With <span
+class="math inline">y = \frac{C}{A}e</span>, <span
+class="math inline">e\sim WN(\mu_e, \lambda^2)</span>: <span
+class="math inline">\mu_y = \frac{C(1)}{A(1)}\mu_e</span>.</p>
+</details>
+
+<p><strong>A12.</strong> What are the 4 steps of the parametric
+identification procedure?</p>
+<details><summary>Answer</summary>
+
+<ol type="1">
+<li>Collect data. 2. Choose a model class <span
+class="math inline">\mathcal M(\theta)</span>. 3. Choose a performance
+index <span class="math inline">J_N(\theta)</span> — PEM: <span
+class="math inline">J_N(\theta) =
+\frac1N\sum_t\varepsilon(t;\theta)^2</span>, with <span
+class="math inline">\varepsilon</span> the 1-step prediction error. 4.
+Minimise: <span class="math inline">\hat\theta_N = \arg\min
+J_N(\theta)</span>.</li>
+</ol>
+</details>
+
+<p><strong>A13.</strong> Why is AR identification easy and ARMA
+identification hard?</p>
+<details><summary>Answer</summary>
+
+<p>For AR (and ARX) the predictor is <strong>linear in <span
+class="math inline">\theta</span></strong>, so <span
+class="math inline">J_N(\theta)</span> is quadratic: one minimum,
+explicit least-squares solution <span class="math inline">\hat\theta =
+\big(\sum\varphi\varphi^\top\big)^{-1}\sum\varphi y</span>. For ARMA the
+predictor has <span class="math inline">C(z)</span> in the denominator,
+so <span class="math inline">J_N(\theta)</span> is non-quadratic, with
+possible local minima: iterative methods (Newton, quasi-Newton) and
+multiple restarts.</p>
+</details>
+
+<p><strong>A14.</strong> What does PEM converge to when the true system
+is <strong>not</strong> in the model class?</p>
+<details><summary>Answer</summary>
+
+<p>To the model in the class that minimises the <strong>variance of the
+1-step prediction error</strong> <span class="math inline">\bar
+J(\theta) = E[\varepsilon(t;\theta)^2]</span>. If the system is in the
+class, <span class="math inline">\hat\theta \to \theta^\circ</span> and
+<span class="math inline">\bar J(\theta^\circ) = \lambda^2</span>;
+otherwise the minimum <span class="math inline">\bar J</span> is larger
+than <span class="math inline">\lambda^2</span>.</p>
+</details>
+
+<p><strong>A15.</strong> How do you choose the model order? Name two
+tools.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">J_N</span> always decreases with the order
+(over-fitting). Use <strong>cross-validation</strong>
+(training/validation split: pick the order where the validation cost
+stops decreasing) or order-penalising criteria (FPE, AIC, MDL). Finally
+check the residuals with a <strong>whiteness test</strong> (Anderson
+test on the normalised covariance of <span
+class="math inline">\varepsilon</span>).</p>
+</details>
+
+<p><strong>A16.</strong> ARMAX: write the model and the 1-step
+predictor.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">A(z)y(t) = B(z)u(t-d) +
+C(z)e(t)</span>.</p>
+<p><span class="math inline">\hat y(t\mid t-1) = \dfrac{C(z) -
+A(z)}{C(z)}\,y(t) + \dfrac{B(z)}{C(z)}\,u(t-d)</span>.</p>
+</details>
+
+<hr />
+<h2 id="b-multiple-choice">B. Multiple choice</h2>
+<p><strong>B1.</strong> <span class="math inline">y(t) = 0.5y(t-1) +
+e(t) + 2e(t-1)</span>, <span class="math inline">e\sim WN(0,1)</span>.
+Which is true?</p>
+<p>(a) not stationary (zero outside) (b) stationary, already canonical
+(c) stationary, not canonical (d) not stationary, not canonical</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. The pole <span class="math inline">0.5</span>
+is inside the unit circle ⇒ stationary. The zero <span
+class="math inline">-2</span> is outside ⇒ not canonical.</p>
+</details>
+
+<p><strong>B2.</strong> For any canonical ARMA, the 1-step prediction
+error variance equals</p>
+<p>(a) <span class="math inline">\gamma_y(0)</span> (b) <span
+class="math inline">\lambda^2</span> (c) <span
+class="math inline">0</span> (d) <span class="math inline">\lambda^2(1 +
+c_1^2)</span></p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. <span class="math inline">\varepsilon(t\mid
+t-1) = e(t)</span>.</p>
+</details>
+
+<p><strong>B3.</strong> <span class="math inline">y(t) = e(t) +
+0.5e(t-1)</span>. <span class="math inline">\gamma_y(2)</span>
+equals</p>
+<p>(a) 0.5 (b) 0.25 (c) 0 (d) 1.25</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. For an MA(<span class="math inline">m</span>),
+<span class="math inline">\gamma_y(\tau) = 0</span> for <span
+class="math inline">|\tau| &gt; m</span>.</p>
+</details>
+
+<p><strong>B4.</strong> A process has <span class="math inline">ESR(1) =
+0.95</span>. This means</p>
+<p>(a) the predictor is badly designed (b) the process is almost white
+(c) the model is not canonical (d) the process is not stationary</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. The optimal predictor can only remove 5% of the
+variance: there's very little correlation with the past.</p>
+</details>
+
+<p><strong>B5.</strong> The PEM cost of an AR(<span
+class="math inline">n</span>) model, minimised on the same data, as
+<span class="math inline">n</span> grows</p>
+<p>(a) increases (b) is non-increasing (c) has a minimum at the true
+order (d) is constant</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. The classes are nested: a larger model can
+always reproduce a smaller one. That's why you need validation data or a
+penalised criterion.</p>
+</details>
+
+<p><strong>B6.</strong> <span class="math inline">y(t) =
+\tfrac{1}{1-0.5z^{-1}}e(t)</span>, <span class="math inline">e\sim WN(1,
+0.75)</span>. The mean of <span class="math inline">y</span> is</p>
+<p>(a) 1 (b) 0.5 (c) 2 (d) 0</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. <span class="math inline">\mu_y = W(1)\mu_e =
+\dfrac{1}{1 - 0.5}\cdot1 = 2</span>.</p>
+</details>
+
+<hr />
+<h2 id="c-exam-style-exercises">C. Exam-style exercises</h2>
+<p><strong>C1.</strong> <em>(like 2023-09-07 ex. 1 and 2024-01-16 ex.
+1)</em> <span class="math inline">y(t) = 0.5y(t-1) + e(t) +
+2e(t-1)</span>, <span class="math inline">e\sim WN(0,1)</span>.</p>
+<p>a. Is <span class="math inline">y</span> stationary? b. Write it in
+canonical form. c. Compute and sketch <span
+class="math inline">\Gamma_y(\omega)</span>. d. Find <span
+class="math inline">\hat y(t\mid t-1)</span> and its error variance. e.
+Find <span class="math inline">\hat y(t\mid t-2)</span>, its error
+variance, and <span class="math inline">ESR(1)</span>, <span
+class="math inline">ESR(2)</span>.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">W(z) = \dfrac{1 +
+2z^{-1}}{1 - 0.5z^{-1}}</span>. Pole in <span
+class="math inline">0.5</span>, inside ⇒ asymptotically stable ⇒ <span
+class="math inline">y</span> is stationary.</p>
+<p><strong>b.</strong> The zero <span class="math inline">-2</span> is
+outside. All-pass: <span class="math inline">1 + 2z^{-1} \to 1 +
+0.5z^{-1}</span>, variance <span class="math inline">\times4</span>:
+<span class="math display">y(t) = \frac{1 + 0.5z^{-1}}{1 -
+0.5z^{-1}}\eta(t),\quad \eta\sim WN(0,4)\quad\Longleftrightarrow\quad
+y(t) = 0.5y(t-1) + \eta(t) + 0.5\eta(t-1)</span></p>
+<p><strong>c.</strong> <span class="math inline">\Gamma_y(\omega) =
+\dfrac{|1 + 0.5e^{-j\omega}|^2}{|1 - 0.5e^{-j\omega}|^2}\cdot4 =
+4\,\dfrac{1.25 + \cos\omega}{1.25 - \cos\omega}</span>. <span
+class="math inline">\Gamma_y(0) = 36</span>, <span
+class="math inline">\Gamma_y(\pi/2) = 4</span>, <span
+class="math inline">\Gamma_y(\pi) = 4/9 \approx 0.44</span>. Low-pass
+shape, monotonically decreasing on <span
+class="math inline">[0,\pi]</span>.</p>
+<p><strong>d.</strong> <span class="math inline">\hat y(t\mid t-1) =
+\dfrac{C - A}{C}y(t) = \dfrac{z^{-1}}{1 + 0.5z^{-1}}y(t)</span> ⇒ <span
+class="math display">\hat y(t\mid t-1) = -0.5\,\hat y(t-1\mid t-2) +
+y(t-1)</span> Error variance <span class="math inline">= \lambda_\eta^2
+= 4</span>.</p>
+<p><strong>e.</strong> Long division, 2 steps: <span
+class="math inline">\dfrac{1 + 0.5z^{-1}}{1 - 0.5z^{-1}} = 1 + z^{-1} +
+z^{-2}\dfrac{0.5}{1 - 0.5z^{-1}}</span>. So <span
+class="math inline">E(z) = 1 + z^{-1}</span>, <span
+class="math inline">\tilde F(z) = 0.5</span>. <span
+class="math display">\hat y(t\mid t-2) = \frac{0.5}{1 +
+0.5z^{-1}}y(t-2)\ \Rightarrow\ \hat y(t\mid t-2) = -0.5\,\hat y(t-1\mid
+t-3) + 0.5\,y(t-2)</span> Error variance <span class="math inline">= (1
++ 1^2)\cdot4 = 8</span>. <span class="math inline">\operatorname{Var}[y]
+= \lambda^2\dfrac{1 + c^2 + 2ac}{1 - a^2} = 4\cdot\dfrac{1 + 0.25 +
+0.5}{0.75} = \dfrac{28}{3}\approx 9.33</span>. <span
+class="math inline">ESR(1) = 4/9.33 \approx 0.43</span>, <span
+class="math inline">ESR(2) = 8/9.33 \approx 0.86</span>.</p>
+</details>
+
+<p><strong>C2.</strong> <em>(like 2023-09-07 ex. 2 and 2026-01-21 ex.
+2)</em> True system <span class="math inline">\mathcal S</span>: <span
+class="math inline">y(t) = e(t) + 0.5e(t-1)</span>, <span
+class="math inline">e\sim WN(0,1)</span>. Identify with PEM
+(asymptotically, <span class="math inline">N\to\infty</span>): a. <span
+class="math inline">\mathcal M_1</span>: <span class="math inline">y(t)
+= ay(t-1) + \xi(t)</span>; b. <span class="math inline">\mathcal
+M_2</span>: <span class="math inline">y(t) = a_1y(t-1) + a_2y(t-2) +
+\xi(t)</span>; c. <span class="math inline">\mathcal M_3</span>: <span
+class="math inline">y(t) = \xi(t) + c\,\xi(t-1)</span>. d. Compare the
+three <span class="math inline">\hat\lambda^2</span> and interpret.</p>
+<details><summary>Solution</summary>
+
+<p>Covariances of <span class="math inline">\mathcal S</span>: <span
+class="math inline">\gamma(0) = 1.25</span>, <span
+class="math inline">\gamma(1) = 0.5</span>, <span
+class="math inline">\gamma(\tau) = 0</span> for <span
+class="math inline">\tau\ge2</span>.</p>
+<p><strong>a.</strong> <span class="math inline">\varepsilon(t) = y(t) -
+ay(t-1)</span>, <span class="math inline">\bar J(a) = (1 + a^2)\gamma(0)
+- 2a\gamma(1)</span>. <span class="math inline">\partial\bar J/\partial
+a = 0</span> ⇒ <span class="math inline">\hat a = \gamma(1)/\gamma(0) =
+0.4</span>. <span class="math inline">\hat\lambda_1^2 = \bar J(\hat a) =
+\gamma(0) - \gamma(1)^2/\gamma(0) = 1.25 - 0.2 = 1.05</span>.</p>
+<p><strong>b.</strong> Normal (Yule–Walker) equations: <span
+class="math inline">\begin{bmatrix}1.25 &amp; 0.5\\0.5 &amp;
+1.25\end{bmatrix}\begin{bmatrix}a_1\\a_2\end{bmatrix} =
+\begin{bmatrix}0.5\\0\end{bmatrix}</span> ⇒ <span
+class="math inline">\hat a_1 = \tfrac{10}{21}\approx0.476</span>, <span
+class="math inline">\hat a_2 = -\tfrac{4}{21}\approx-0.190</span>. <span
+class="math inline">\hat\lambda_2^2 = \gamma(0) - \hat a_1\gamma(1) -
+\hat a_2\gamma(2) = \tfrac{85}{84}\approx1.012</span>.</p>
+<p><strong>c.</strong> <span class="math inline">\mathcal S \in \mathcal
+M_3</span> (and <span class="math inline">\mathcal S</span> is
+canonical, zero in <span class="math inline">-0.5</span>), so PEM finds
+the true system: <span class="math inline">\hat c = 0.5</span>, <span
+class="math inline">\hat\lambda_3^2 = 1</span>.</p>
+<p><strong>d.</strong> <span class="math inline">1.05 &gt; 1.012 &gt;
+1</span>. <span class="math inline">\mathcal M_3</span> is the best: it
+contains <span class="math inline">\mathcal S</span> and reaches the
+minimum possible value <span class="math inline">\lambda^2 = 1</span>.
+The AR models are mis-specified: an MA(1) is an AR(<span
+class="math inline">\infty</span>) (<span class="math inline">\frac{1}{1
++ 0.5z^{-1}} = 1 - 0.5z^{-1} + 0.25z^{-2} - \dots</span>), so each extra
+AR term gets closer, but no finite AR reaches <span
+class="math inline">\lambda^2 = 1</span>.</p>
+</details>
+
+<p><strong>C3.</strong> <em>(like 2026-02-11 ex. 3 and 2024-07-17 ex.
+2)</em> <span class="math inline">y(t) = 0.5y(t-1) + e(t)</span>, <span
+class="math inline">e\sim WN(1, 0.75)</span>.</p>
+<p>a. Compute mean and variance of <span class="math inline">y</span>.
+b. Find the optimal 1-step predictor and its error variance. c. A
+realization of <span class="math inline">y</span> stays roughly in the
+band <span class="math inline">2 \pm 3</span>. Is it consistent?</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">\mu_y = \dfrac{\mu_e}{1
+- 0.5} = 2</span>. For <span class="math inline">\tilde y = y -
+2</span>: <span class="math inline">\tilde y(t) = 0.5\tilde y(t-1) +
+\tilde e(t)</span>, <span class="math inline">\tilde e\sim WN(0,
+0.75)</span>. <span class="math inline">\operatorname{Var}[y] =
+\dfrac{0.75}{1 - 0.25} = 1</span>.</p>
+<p><strong>b.</strong> <span class="math inline">\hat{\tilde y}(t\mid
+t-1) = 0.5\tilde y(t-1)</span> ⇒ <span class="math inline">\hat y(t\mid
+t-1) = 2 + 0.5(y(t-1) - 2) = 0.5\,y(t-1) + 1</span> (i.e. <span
+class="math inline">+\mu_e</span>). Error <span class="math inline">=
+\tilde e(t)</span>, variance <span class="math inline">0.75</span>.</p>
+<p><strong>c.</strong> Yes: <span class="math inline">\sigma_y =
+1</span>, so <span class="math inline">\pm3\sigma = \pm3</span> around
+the mean 2 contains almost all the samples.</p>
+</details>
+
+<p><strong>C4.</strong> <em>(like 2024-01-16 ex. 1)</em> <span
+class="math inline">y(t) = 3e(t-1) - e(t-3)</span>, <span
+class="math inline">e\sim WN(0,1)</span>.</p>
+<p>a. Write the canonical form. b. Find <span class="math inline">\hat
+y(t\mid t-1)</span> (recursive form) and the error variance. c. Compute
+<span class="math inline">\operatorname{Var}[y]</span> and <span
+class="math inline">ESR(1)</span>.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">y(t) = z^{-1}(3 -
+z^{-2})e(t) = z^{-1}\,3\,(1 - \tfrac13z^{-2})e(t)</span>. The zeros
+<span class="math inline">z = \pm1/\sqrt3</span> are inside; the pure
+delay doesn't change the process (it's stationary). Canonical form:
+<span class="math display">y(t) = \eta(t) - \tfrac13\eta(t-2),\qquad
+\eta\sim WN(0, 9)</span></p>
+<p><strong>b.</strong> <span class="math inline">C(z) = 1 -
+\tfrac13z^{-2}</span>, <span class="math inline">A(z) = 1</span>: <span
+class="math inline">\hat y(t\mid t-1) = \dfrac{-\tfrac13z^{-2}}{1 -
+\tfrac13z^{-2}}y(t)</span> ⇒ <span class="math display">\hat y(t\mid
+t-1) = \tfrac13\,\hat y(t-2\mid t-3) - \tfrac13\,y(t-2)</span> Error
+variance <span class="math inline">= 9</span>.</p>
+<p><strong>c.</strong> <span class="math inline">\operatorname{Var}[y] =
+9(1 + \tfrac19) = 10</span> (check on the original form: <span
+class="math inline">9 + 1 = 10</span> ✓). <span
+class="math inline">ESR(1) = 9/10 = 0.9</span>.</p>
+</details>
+
+<hr />
+<h2 id="d-theory-questions-asked-in-past-exams">D. Theory questions
+asked in past exams</h2>
+<ol type="1">
+<li><em>(2024-01-16, 2024-07-17)</em> Find (full proof) the optimal
+<strong><span class="math inline">k</span>-step predictor</strong> of an
+ARMAX<span class="math inline">(n, m, p+k)</span> model in canonical
+form. → guide: "Prediction for an ARMAX model" … "Optimal predictor
+(from data) and prediction error"</li>
+<li><em>(2026-02-11, 2025-01-09)</em> Main properties of the
+<strong><span class="math inline">k</span>-step prediction error
+variance</strong> of an ARMA; definition and properties of
+<strong>ESR(<span class="math inline">k</span>)</strong>. → guide:
+"Properties of Var[…]" and "Error-to-Signal Ratio (ESR)"</li>
+<li>Define the <strong>canonical representation</strong> and explain why
+it's needed for prediction. → guide: "Definition: canonical
+representation"</li>
+<li>Explain the <strong>PEM</strong> method; why AR/ARX lead to least
+squares, and ARMA to iterative optimisation. → guide: "Identification:
+the PEM procedure"</li>
+<li>How do you choose the <strong>model order</strong>, and how do you
+validate the model (cross-validation, whiteness test)? → guide: "Model
+order selection and validation"</li>
+</ol>
+</body>
+</html>

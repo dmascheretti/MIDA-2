@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 quiz ��� 04-chapter4</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="quiz--24--software-sensing-with-the-kalman-filter">Quiz · 2.4 —
+Software sensing with the Kalman filter</h1>
+<p>Answer each question on paper first, then open the solution. Section
+C has exercises in the style of past exam questions; the date in
+brackets says which exam each one is modelled on (PDFs in <a
+href="../../exams"><code>exams/</code></a>).</p>
+<p>Guide chapter: <a
+href="../../guide/html/04-chapter4.html"><code>guide/04-chapter4.md</code></a></p>
+<hr />
+<h2 id="a-flashcards">A. Flashcards</h2>
+<p><strong>A1.</strong> Write the basic system for the KF and the
+assumptions on the noises.</p>
+<details><summary>Answer</summary>
+
+<p><span class="math display">
+x(t+1) = Fx(t) + v_1(t),\qquad y(t) = Hx(t) + v_2(t)
+</span> <span class="math inline">v_1\sim WN(0, V_1)</span>, <span
+class="math inline">V_1 \succeq 0</span>; <span
+class="math inline">v_2\sim WN(0, V_2)</span>, <span
+class="math inline">V_2 \succ 0</span>; <span
+class="math inline">E[v_1(t)v_2(t)^\top] = V_{12}</span>
+(cross-covariance only at the same time instant). Initial state: <span
+class="math inline">E[x(1)] = X_0</span>, <span
+class="math inline">\operatorname{Var}[x(1)] = P_0</span>, uncorrelated
+with the noises.</p>
+</details>
+
+<p><strong>A2.</strong> Write the 5 equations of the KF (1-step
+predictor).</p>
+<details><summary>Answer</summary>
+
+<p><span class="math display">
+\begin{aligned}
+\hat x(t+1\mid t) &amp;= F\hat x(t\mid t-1) + K(t)e(t)\\
+\hat y(t\mid t-1) &amp;= H\hat x(t\mid t-1)\\
+e(t) &amp;= y(t) - \hat y(t\mid t-1)\\
+K(t) &amp;= (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}\\
+P(t+1) &amp;= (FP(t)F^\top + V_1) - (FP(t)H^\top + V_{12})(HP(t)H^\top +
+V_2)^{-1}(FP(t)H^\top + V_{12})^\top
+\end{aligned}
+</span> Initial conditions: <span class="math inline">\hat x(1\mid0) =
+X_0</span>, <span class="math inline">P(1) = P_0</span>.</p>
+</details>
+
+<p><strong>A3.</strong> What is <span
+class="math inline">P(t)</span>?</p>
+<details><summary>Answer</summary>
+
+<p>The covariance of the 1-step state prediction error: <span
+class="math inline">P(t) = \operatorname{Var}[x(t) - \hat x(t\mid
+t-1)]</span>. It doesn't depend on the data, so <span
+class="math inline">P(t)</span> and <span
+class="math inline">K(t)</span> can be computed off-line.</p>
+</details>
+
+<p><strong>A4.</strong> Why is the KF time-varying even for an LTI
+system? What do we want instead?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">K(t)</span> depends on <span
+class="math inline">P(t)</span>, which evolves with the DRE. We want the
+<strong>steady-state</strong> (LTI) filter with constant <span
+class="math inline">\bar K</span>, from <span class="math inline">\bar
+P</span> = solution of the <strong>ARE</strong> (an equilibrium of the
+DRE): cheaper to implement and easy to analyse. Then we must check
+existence, convergence <span class="math inline">P(t)\to\bar P</span>,
+and stability of <span class="math inline">F - \bar KH</span>.</p>
+</details>
+
+<p><strong>A5.</strong> State the <strong>first</strong> asymptotic
+theorem.</p>
+<details><summary>Answer</summary>
+
+<p>If <span class="math inline">V_{12} = 0</span> and the system is
+<strong>asymptotically stable</strong> (all eigenvalues of <span
+class="math inline">F</span> inside the unit circle), then: the ARE has
+a unique solution <span class="math inline">\bar P \succeq 0</span>; the
+DRE converges to <span class="math inline">\bar P</span> for any <span
+class="math inline">P_0 \succeq 0</span>; <span class="math inline">F -
+\bar KH</span> is asymptotically stable.</p>
+</details>
+
+<p><strong>A6.</strong> State the <strong>second</strong> asymptotic
+theorem.</p>
+<details><summary>Answer</summary>
+
+<p>If <span class="math inline">V_{12} = 0</span>, <span
+class="math inline">(F, H)</span> is <strong>observable</strong> and
+<span class="math inline">(F, \Gamma)</span> is
+<strong>controllable</strong> (with <span class="math inline">V_1 =
+\Gamma\Gamma^\top</span>), then: the ARE has a unique solution <span
+class="math inline">\bar P \succ 0</span> (positive
+<strong>definite</strong>); the DRE converges to <span
+class="math inline">\bar P</span> for any <span class="math inline">P_0
+\succeq 0</span>; <span class="math inline">F - \bar KH</span> is
+asymptotically stable. Stability of the system is <strong>not</strong>
+required.</p>
+</details>
+
+<p><strong>A7.</strong> How do you get <span
+class="math inline">\Gamma</span> from <span
+class="math inline">V_1</span>?</p>
+<details><summary>Answer</summary>
+
+<p>Any square root with <span class="math inline">\Gamma\Gamma^\top =
+V_1</span>. Diagonal <span class="math inline">V_1 =
+\operatorname{diag}(\lambda_i^2)</span> ⇒ <span
+class="math inline">\Gamma = \operatorname{diag}(\lambda_i)</span>.
+Example: <span class="math inline">V_1 =
+\begin{bmatrix}4&amp;0\\0&amp;1\end{bmatrix}</span> ⇒ <span
+class="math inline">\Gamma =
+\begin{bmatrix}2&amp;0\\0&amp;1\end{bmatrix}</span>. In general, a
+Cholesky factor.</p>
+</details>
+
+<p><strong>A8.</strong> The theorems don't apply. Does that mean the
+steady-state KF doesn't exist?</p>
+<details><summary>Answer</summary>
+
+<p>No. They are only <strong>sufficient</strong> conditions. You must
+study the DRE/ARE directly (e.g. graphically in the scalar case) to
+check existence, convergence and stability.</p>
+</details>
+
+<p><strong>A9.</strong> The state noise is coloured: <span
+class="math inline">v_1(t) = \frac{1}{1 - az^{-1}}\eta(t)</span>. What
+do you do?</p>
+<details><summary>Answer</summary>
+
+<p><strong>State extension</strong>: add a state <span
+class="math inline">x_{n+1}(t) = v_1(t)</span> with <span
+class="math inline">x_{n+1}(t+1) = a\,x_{n+1}(t) + \eta(t+1)</span>. The
+new state noise is white again, and the extended system is in the
+standard KF form. Same trick for a coloured <span
+class="math inline">v_2</span>.</p>
+</details>
+
+<p><strong>A10.</strong> Write the <span
+class="math inline">k</span>-step state predictor and the filter <span
+class="math inline">\hat x(t\mid t)</span>.</p>
+<details><summary>Answer</summary>
+
+<ul>
+<li><span class="math inline">\hat x(t+k\mid t) = F^{k-1}\hat x(t+1\mid
+t)</span>, <span class="math inline">\hat y(t+k\mid t) = H\hat x(t+k\mid
+t)</span>.</li>
+<li>Filter (if <span class="math inline">V_{12} = 0</span>): <span
+class="math inline">\hat x(t\mid t) = F\hat x(t-1\mid t-1) +
+K_0(t)e(t)</span>, with <span class="math inline">K_0(t) =
+P(t)H^\top(HP(t)H^\top + V_2)^{-1}</span>. Equivalently <span
+class="math inline">\hat x(t\mid t) = \hat x(t\mid t-1) +
+K_0(t)e(t)</span>, and <span class="math inline">K(t) =
+FK_0(t)</span>.</li>
+</ul>
+</details>
+
+<p><strong>A11.</strong> How does the KF change with a known input <span
+class="math inline">u(t)</span>? Does <span
+class="math inline">P(t)</span> change?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\hat x(t+1\mid t) = F\hat x(t\mid t-1) +
+Gu(t) + K(t)e(t)</span> (and <span class="math inline">\hat y = H\hat x
++ Du</span> if <span class="math inline">D\ne0</span>). <span
+class="math inline">P(t)</span> and <span
+class="math inline">K(t)</span> are <strong>unchanged</strong>: a known
+input adds no uncertainty.</p>
+</details>
+
+<p><strong>A12.</strong> Describe the EKF algorithm.</p>
+<details><summary>Answer</summary>
+
+<p>System <span class="math inline">x(t+1) = f(x(t), u(t)) +
+v_1(t)</span>, <span class="math inline">y(t) = h(x(t)) + v_2(t)</span>.
+At every step:</p>
+<ol type="1">
+<li>Linearise at the current estimate: <span class="math inline">F(t) =
+\frac{\partial f}{\partial x}\big|_{\hat x(t\mid t-1)}</span>, <span
+class="math inline">H(t) = \frac{\partial h}{\partial x}\big|_{\hat
+x(t\mid t-1)}</span>.</li>
+<li>Compute <span class="math inline">K(t)</span> and <span
+class="math inline">P(t+1)</span> with the DRE, using <span
+class="math inline">F(t)</span>, <span
+class="math inline">H(t)</span>.</li>
+<li>Update the estimate with the <strong>nonlinear</strong> model: <span
+class="math inline">\hat x(t+1\mid t) = f(\hat x(t\mid t-1), u(t)) +
+K(t)\big(y(t) - h(\hat x(t\mid t-1))\big)</span>.</li>
+</ol>
+<p>It's an LTV filter that must be computed on-line (no off-line <span
+class="math inline">K</span>). No guarantee of convergence or
+stability.</p>
+</details>
+
+<p><strong>A13.</strong> How can the KF be used for <strong>grey-box
+identification</strong>?</p>
+<details><summary>Answer</summary>
+
+<p>Model the unknown physical parameter <span
+class="math inline">\theta</span> as an extra state that is (almost)
+constant: <span class="math inline">\theta(t+1) = \theta(t) +
+w(t)</span>, <span class="math inline">w\sim WN(0, V_w)</span> with
+small <span class="math inline">V_w</span> (a random walk lets the
+filter track it). Extend the state <span class="math inline">\tilde x =
+[x;\ \theta]</span>. The extended system is usually
+<strong>nonlinear</strong> (<span class="math inline">\theta</span>
+multiplies states), so use the <strong>EKF</strong>. The estimate <span
+class="math inline">\hat\theta(t\mid t)</span> is the identified
+parameter, obtained on-line. <span class="math inline">V_w</span> trades
+tracking speed against noise on <span
+class="math inline">\hat\theta</span>.</p>
+</details>
+
+<p><strong>A14.</strong> What is the main practical "dark side" of the
+KF?</p>
+<details><summary>Answer</summary>
+
+<p>It needs a reliable model <strong>and</strong> reliable noise
+covariances <span class="math inline">V_1</span>, <span
+class="math inline">V_2</span> (<span
+class="math inline">V_{12}</span>). In practice <span
+class="math inline">V_1, V_2</span> are tuned or estimated from data, so
+some "training" on a dataset is still needed.</p>
+</details>
+
+<hr />
+<h2 id="b-multiple-choice">B. Multiple choice</h2>
+<p><strong>B1.</strong> <span class="math inline">F = 2</span>, <span
+class="math inline">H = 1</span>, <span class="math inline">V_1 =
+1</span>, <span class="math inline">V_2 = 1</span>, <span
+class="math inline">V_{12} = 0</span>. Which theorem applies?</p>
+<p>(a) only theorem 1 (b) only theorem 2 (c) both (d) none</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. <span class="math inline">F = 2</span> is
+unstable (no theorem 1). <span class="math inline">\mathcal O = 1 \ne
+0</span>, <span class="math inline">\mathcal R = \Gamma = 1 \ne 0</span>
+⇒ theorem 2.</p>
+</details>
+
+<p><strong>B2.</strong> In the second theorem, <span
+class="math inline">\bar P</span> is</p>
+<p>(a) positive semidefinite (b) positive definite (c) diagonal (d)
+zero</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. Theorem 2 gives <span class="math inline">\bar
+P \succ 0</span> (stronger than theorem 1's <span
+class="math inline">\bar P \succeq 0</span>).</p>
+</details>
+
+<p><strong>B3.</strong> A state is neither measured (directly or
+indirectly) nor coupled to the others, and evolves as <span
+class="math inline">x_1(t+1) = 0.5x_1(t) + w(t)</span>. In steady
+state</p>
+<p>(a) <span class="math inline">\hat x_1(t+1\mid t) \to 0</span> and
+<span class="math inline">\bar P_{11} = \operatorname{Var}[x_1]</span>
+(b) <span class="math inline">\bar P_{11} = 0</span> (c) the KF diverges
+(d) <span class="math inline">\hat x_1 = y</span></p>
+<details><summary>Answer</summary>
+
+<p><strong>(a)</strong>. The gain on <span
+class="math inline">x_1</span> is zero (the measurement brings no
+information on it). The best prediction is its mean (0), and the error
+variance is the variance of the state itself: <span
+class="math inline">\operatorname{Var}[w]/(1 - 0.25)</span>.</p>
+</details>
+
+<p><strong>B4.</strong> Adding a known input <span
+class="math inline">Gu(t)</span> to the system</p>
+<p>(a) increases <span class="math inline">P(t)</span> (b) changes <span
+class="math inline">K(t)</span> (c) leaves <span
+class="math inline">P</span> and <span class="math inline">K</span>
+unchanged (d) makes the KF nonlinear</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>.</p>
+</details>
+
+<p><strong>B5.</strong> <span class="math inline">V_{12} \ne 0</span>.
+The asymptotic theorems</p>
+<p>(a) still apply (b) cannot be used (c) apply only for stable systems
+(d) apply only if <span class="math inline">V_2 &gt; 0</span></p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. Both theorems assume <span
+class="math inline">V_{12} = 0</span>. Study the DRE directly (e.g.
+graphically).</p>
+</details>
+
+<p><strong>B6.</strong> Which is FALSE about the EKF?</p>
+<p>(a) <span class="math inline">K(t)</span> must be computed on-line
+(b) it uses the nonlinear <span class="math inline">f, h</span> for the
+prediction (c) it has guaranteed stability (d) it linearises at the
+current estimate</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. There are no general convergence or stability
+guarantees.</p>
+</details>
+
+<hr />
+<h2 id="c-exam-style-exercises">C. Exam-style exercises</h2>
+<p><strong>C1.</strong> <em>(like 2024-02-12 ex. 1)</em> <span
+class="math inline">x(t+1) = 2x(t) + v_1(t)</span>, <span
+class="math inline">y(t) = x(t) + v_2(t)</span>, <span
+class="math inline">v_1\sim WN(0,7)</span>, <span
+class="math inline">v_2\sim WN(0,2)</span>, <span
+class="math inline">v_1\perp v_2</span>.</p>
+<p>a. Is the variance of the steady-state 1-step state prediction error
+bounded? Compute it. b. Write the steady-state predictor and the TF from
+<span class="math inline">y(t)</span> to <span class="math inline">\hat
+x(t+1\mid t)</span>. c. Compute the filter gain <span
+class="math inline">\bar K_0</span> and the variance of the filtering
+error. d. Now <span class="math inline">v_1(t) = 0.5v_1(t-1) +
+\eta(t)</span>, <span class="math inline">\eta\sim
+WN(0,\sigma^2)</span>. Find <span class="math inline">\sigma^2</span> so
+that <span class="math inline">\operatorname{Var}[v_1]</span> is
+unchanged, write the new model in KF form and discuss the theorems.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">F = 2</span>: not
+stable, no theorem 1. <span class="math inline">V_{12} = 0</span>, <span
+class="math inline">\mathcal O = H = 1 \ne 0</span>, <span
+class="math inline">\Gamma = \sqrt7</span>, <span
+class="math inline">\mathcal R = \Gamma \ne 0</span> ⇒ theorem 2: unique
+<span class="math inline">\bar P &gt; 0</span>, convergence, stable
+predictor. So the variance is bounded.</p>
+<p>Scalar ARE: <span class="math inline">\bar P = F^2\bar P + V_1 -
+\dfrac{F^2\bar P^2}{\bar P + V_2} = 4\bar P + 7 - \dfrac{4\bar P^2}{\bar
+P + 2}</span>. Multiply by <span class="math inline">(\bar P +
+2)</span>: <span class="math inline">\bar P^2 - 13\bar P - 14 = 0</span>
+⇒ <span class="math inline">\bar P = 14</span> (the root <span
+class="math inline">-1</span> is discarded).</p>
+<p><strong>b.</strong> <span class="math inline">\bar K = \dfrac{F\bar
+P}{\bar P + V_2} = \dfrac{28}{16} = 1.75</span>; <span
+class="math inline">F - \bar KH = 0.25</span> (stable ✓). <span
+class="math display">\hat x(t+1\mid t) = 0.25\,\hat x(t\mid t-1) +
+1.75\,y(t)\quad\Rightarrow\quad \frac{\hat x(t+1\mid t)}{y(t)} =
+\frac{1.75}{1 - 0.25z^{-1}} = \frac{1.75z}{z - 0.25}</span></p>
+<p><strong>c.</strong> <span class="math inline">\bar K_0 = \dfrac{\bar
+P}{\bar P + V_2} = \dfrac{14}{16} = 0.875</span> (and <span
+class="math inline">\bar K = F\bar K_0</span> ✓). Filtering error
+variance: <span class="math inline">\bar P - \dfrac{\bar P^2}{\bar P +
+V_2} = 14 - 12.25 = 1.75</span>, much smaller than 14: using <span
+class="math inline">y(t)</span> helps a lot.</p>
+<p><strong>d.</strong> <span class="math inline">\operatorname{Var}[v_1]
+= \dfrac{\sigma^2}{1 - 0.25} = 7</span> ⇒ <span
+class="math inline">\sigma^2 = 5.25</span>. State extension <span
+class="math inline">x_1 = x</span>, <span class="math inline">x_2 =
+v_1</span>: <span
+class="math display">\begin{bmatrix}x_1\\x_2\end{bmatrix}(t+1) =
+\underbrace{\begin{bmatrix}2&amp;1\\0&amp;0.5\end{bmatrix}}_{F}\begin{bmatrix}x_1\\x_2\end{bmatrix}(t)
++ \begin{bmatrix}0\\\eta(t+1)\end{bmatrix},\qquad y(t) = \underbrace{[1\
+\ 0]}_{H}x(t) + v_2(t)</span> <span class="math inline">V_1 =
+\begin{bmatrix}0&amp;0\\0&amp;5.25\end{bmatrix}</span>, <span
+class="math inline">V_2 = 2</span>, <span class="math inline">V_{12} =
+0</span>, <span class="math inline">\Gamma = [0;\ \sqrt{5.25}]</span>.
+<span class="math inline">\mathcal O =
+\begin{bmatrix}1&amp;0\\2&amp;1\end{bmatrix}</span>, rank 2 ✓. <span
+class="math inline">\mathcal R = [\Gamma\ \ F\Gamma] =
+\sqrt{5.25}\begin{bmatrix}0&amp;1\\1&amp;0.5\end{bmatrix}</span>, rank 2
+✓. Theorem 2 applies again: the error variance stays bounded.</p>
+</details>
+
+<p><strong>C2.</strong> <em>(like 2026-02-11 ex. 1.1 and 2024-01-16 ex.
+2)</em> <span class="math inline">x_1(t+1) = 0.8x_1(t) + w_1(t)</span>,
+<span class="math inline">x_2(t+1) = 0.5x_2(t) + w_2(t)</span>, <span
+class="math inline">y(t) = x_2(t) + r(t)</span>, with <span
+class="math inline">w_1\sim WN(0, 0.36)</span>, <span
+class="math inline">w_2\sim WN(0, 7/8)</span>, <span
+class="math inline">r\sim WN(0,1)</span>, all independent.</p>
+<p>a. Write <span class="math inline">F, H, V_1, V_2, V_{12}</span>. b.
+Which theorem applies? c. Compute <span class="math inline">\bar
+P</span>, <span class="math inline">\bar K</span> and the steady-state
+predictor. Interpret <span class="math inline">\hat x_1</span>.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">F =
+\begin{bmatrix}0.8&amp;0\\0&amp;0.5\end{bmatrix}</span>, <span
+class="math inline">H = [0\ \ 1]</span>, <span class="math inline">V_1 =
+\begin{bmatrix}0.36&amp;0\\0&amp;7/8\end{bmatrix}</span>, <span
+class="math inline">V_2 = 1</span>, <span class="math inline">V_{12} =
+0</span>.</p>
+<p><strong>b.</strong> Theorem 1 (eigenvalues <span
+class="math inline">0.8, 0.5</span> inside the circle, <span
+class="math inline">V_{12} = 0</span>): unique <span
+class="math inline">\bar P\succeq0</span>, convergence, stable
+predictor. Theorem 2 does <strong>not</strong> apply: <span
+class="math inline">\mathcal O =
+\begin{bmatrix}0&amp;1\\0&amp;0.5\end{bmatrix}</span> has rank 1 (<span
+class="math inline">x_1</span> unobservable).</p>
+<p><strong>c.</strong> The two states are decoupled, so <span
+class="math inline">\bar P</span> is diagonal and the ARE splits.</p>
+<ul>
+<li><span class="math inline">x_2</span>: <span class="math inline">\bar
+P_{22} = 0.25\bar P_{22} + \tfrac78 - \dfrac{0.25\bar P_{22}^2}{\bar
+P_{22} + 1}</span> ⇒ <span class="math inline">\bar P_{22} = 1</span>.
+<span class="math inline">\bar K_2 = \dfrac{0.5\cdot1}{1 + 1} =
+0.25</span>.</li>
+<li><span class="math inline">x_1</span>: no gain (<span
+class="math inline">\bar K_1 = 0</span>), <span class="math inline">\bar
+P_{11} = 0.64\bar P_{11} + 0.36</span> ⇒ <span class="math inline">\bar
+P_{11} = 1 = \operatorname{Var}[x_1]</span>.</li>
+</ul>
+<p><span class="math inline">\bar K = [0;\ 0.25]</span>, <span
+class="math inline">F - \bar KH =
+\begin{bmatrix}0.8&amp;0\\0&amp;0.25\end{bmatrix}</span>: <span
+class="math display">\hat x(t+1\mid t) =
+\begin{bmatrix}0.8&amp;0\\0&amp;0.25\end{bmatrix}\hat x(t\mid t-1) +
+\begin{bmatrix}0\\0.25\end{bmatrix}y(t)</span> <span
+class="math inline">\hat x_1(t+1\mid t) = 0.8\,\hat x_1(t\mid t-1) \to
+0</span>: <span class="math inline">y</span> brings no information on
+<span class="math inline">x_1</span>, so the best prediction is its mean
+(0), and the error variance is the whole variance of <span
+class="math inline">x_1</span>.</p>
+</details>
+
+<p><strong>C3.</strong> <em>(like 2026-02-11 ex. 1.2)</em> <span
+class="math inline">F = 2</span>, <span class="math inline">H =
+1</span>, <span class="math inline">V_1 = 0</span>, <span
+class="math inline">V_2 = 1</span>, <span class="math inline">V_{12} =
+0</span>.</p>
+<p>a. Write the DRE and discuss the theorems. b. Discuss graphically the
+convergence of <span class="math inline">P(t)</span>. c. Which
+equilibrium gives a stable predictor?</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">P(t+1) = 4P(t) -
+\dfrac{4P(t)^2}{P(t) + 1} = \dfrac{4P(t)}{P(t) + 1}</span>. Theorem 1:
+no (<span class="math inline">F = 2</span> unstable). Theorem 2: no
+(<span class="math inline">V_1 = 0</span> ⇒ <span
+class="math inline">\Gamma = 0</span>, not controllable). So study the
+DRE directly.</p>
+<p><strong>b.</strong> <span class="math inline">f(P) = \dfrac{4P}{P +
+1}</span>: passes through the origin, vertical asymptote <span
+class="math inline">P = -1</span>, horizontal asymptote <span
+class="math inline">P(t+1) = 4</span>, increasing and concave for <span
+class="math inline">P &gt; -1</span>. Equilibria from <span
+class="math inline">P = f(P)</span>: <span class="math inline">\bar P_1
+= 0</span>, <span class="math inline">\bar P_2 = 3</span>. On the cobweb
+diagram (bisector <span class="math inline">P(t+1) = P(t)</span>): for
+any <span class="math inline">P_0 &gt; 0</span>, <span
+class="math inline">P(t) \to 3</span>; <span class="math inline">\bar
+P_1 = 0</span> is reached only if <span class="math inline">P_0 =
+0</span> exactly. (Slopes: <span class="math inline">f&#39;(0) = 4 &gt;
+1</span>, unstable; <span class="math inline">f&#39;(3) = 4/16 = 0.25
+&lt; 1</span>, stable.)</p>
+<p><strong>c.</strong> <span class="math inline">\bar P_2 = 3</span>:
+<span class="math inline">\bar K = \dfrac{2\cdot3}{3 + 1} = 1.5</span>,
+<span class="math inline">F - \bar KH = 0.5</span>, stable ✓. <span
+class="math inline">\bar P_1 = 0</span>: <span class="math inline">\bar
+K = 0</span>, <span class="math inline">F - \bar KH = 2</span>,
+<strong>unstable</strong>. If you "trust" the initial state completely,
+the filter never corrects it, and any error grows like <span
+class="math inline">2^t</span>.</p>
+</details>
+
+<p><strong>C4.</strong> <em>(like 2024-07-17 ex. 1)</em> <span
+class="math inline">y(t) = 1.2\,y(t-1) + e(t-1)</span>, <span
+class="math inline">e\sim WN(0,4)</span>.</p>
+<p>a. Can you use the "classic" TF-based predictor? b. Write an SS
+representation and the KF matrices. c. Discuss the steady-state KF. d.
+Compute <span class="math inline">\hat y(t+1\mid t)</span> and its error
+variance.</p>
+<details><summary>Solution</summary>
+
+<p><strong>a.</strong> <span class="math inline">y(t) = \dfrac{1}{z -
+1.2}e(t)</span>: pole in <span class="math inline">1.2</span>, outside ⇒
+<strong>not stationary</strong>. The classic predictor assumes a
+stationary process in canonical form, so it can't be used.</p>
+<p><strong>b.</strong> <span class="math inline">x(t+1) = 1.2x(t) +
+e(t)</span>, <span class="math inline">y(t) = x(t)</span>. <span
+class="math inline">F = 1.2</span>, <span class="math inline">G =
+0</span>, <span class="math inline">H = 1</span>, <span
+class="math inline">D = 0</span>, <span class="math inline">\Gamma =
+2</span>, <span class="math inline">V_1 = 4</span>, <span
+class="math inline">V_2 = 0</span>, <span class="math inline">V_{12} =
+0</span>.</p>
+<p><strong>c.</strong> Not stable ⇒ no theorem 1. <span
+class="math inline">V_{12} = 0</span>, <span
+class="math inline">\mathcal O = 1 \ne 0</span>, <span
+class="math inline">\mathcal R = \Gamma = 2 \ne 0</span> ⇒ theorem 2:
+unique <span class="math inline">\bar P &gt; 0</span>, convergence,
+stable predictor.</p>
+<p><strong>d.</strong> ARE: <span class="math inline">\bar P = 1.44\bar
+P + 4 - \dfrac{(1.2\bar P)^2}{\bar P} = 4</span>. <span
+class="math inline">\bar K = \dfrac{1.2\cdot4}{4} = 1.2</span>, <span
+class="math inline">F - \bar KH = 0</span> (stable ✓). <span
+class="math inline">\hat x(t+1\mid t) = 1.2\,y(t)</span> ⇒ <span
+class="math inline">\hat y(t+1\mid t) = 1.2\,y(t)</span>. Error: <span
+class="math inline">y(t+1) - \hat y(t+1\mid t) = e(t)</span> ⇒ variance
+<span class="math inline">= 4</span>.</p>
+</details>
+
+<hr />
+<h2 id="d-theory-questions-asked-in-past-exams">D. Theory questions
+asked in past exams</h2>
+<ol type="1">
+<li><em>(2023-09-07, 2024-06-19)</em> Explain how the <strong>KF can be
+used for grey-box identification</strong>. → flashcard A13; guide:
+"Extended Kalman filter (EKF)"</li>
+<li><em>(2026-01-21)</em> Describe in detail the <strong>EKF</strong>
+algorithm. → guide: "Computing F(t) and H(t); the EKF algorithm"</li>
+<li><em>(2025-02-13)</em> Starting from the basic KF, describe the
+extensions to <strong>multi-step prediction</strong>, <strong>exogenous
+input</strong>, <strong>time-varying</strong> systems. → guide:
+"Extensions of the Kalman filter"</li>
+<li>Write the 5 equations of the KF and explain the meaning of each
+term, <span class="math inline">P(t)</span> included. → guide: "The KF
+solution for the basic problem"</li>
+<li>State and compare the two <strong>asymptotic theorems</strong>. →
+guide: "First / Second asymptotic theorem"</li>
+<li>Explain the <strong>state-extension</strong> trick for coloured
+noise. → guide: "Coloured noise: state extension"</li>
+</ol>
+</body>
+</html>

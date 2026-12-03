@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 quiz ��� 00-intro</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="quiz--introduction">Quiz · Introduction</h1>
+<p>Quick self-check on the course introduction. Answer first, then open
+the solution.</p>
+<p>Guide chapter: <a
+href="../../guide/html/00-intro.html"><code>guide/00-intro.md</code></a></p>
+<hr />
+<h2 id="a-flashcards">A. Flashcards</h2>
+<p><strong>A1.</strong> What are the two main problems of MIDA 2?</p>
+<details><summary>Answer</summary>
+
+<ol type="1">
+<li><strong>System identification</strong>: building a model of a
+dynamic system from measured data (black-box).</li>
+<li><strong>Software (virtual) sensing</strong>: estimating variables
+that aren't measured, from the ones that are (model-based with the KF,
+or black-box).</li>
+</ol>
+</details>
+
+<p><strong>A2.</strong> Define the longitudinal wheel slip. What do
+<span class="math inline">\lambda = 0</span> and <span
+class="math inline">\lambda = 1</span> mean?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\lambda = \dfrac{v - \omega R}{v}</span>
+(braking). <span class="math inline">\lambda = 0</span>: free-rolling
+wheel (<span class="math inline">\omega R = v</span>). <span
+class="math inline">\lambda = 1</span>: locked wheel (<span
+class="math inline">\omega = 0</span>, <span class="math inline">v &gt;
+0</span>).</p>
+</details>
+
+<p><strong>A3.</strong> Why does the ABS control the slip around <span
+class="math inline">\bar\lambda</span>?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">F_x(\lambda)</span> has a peak at <span
+class="math inline">\bar\lambda</span>: maximum braking force. Beyond
+the peak the system is unstable (more slip → less force → the wheel
+locks), and a locked wheel gives less braking force and no steering. The
+ABS keeps <span class="math inline">\lambda</span> near <span
+class="math inline">\bar\lambda</span>.</p>
+</details>
+
+<p><strong>A4.</strong> White-box vs. black-box modelling: one advantage
+and one drawback of each.</p>
+<details><summary>Answer</summary>
+
+<ul>
+<li><strong>White-box</strong> (first principles): physically
+interpretable; but slow to build, many parameters that are hard to
+measure.</li>
+<li><strong>Black-box</strong> (from data): quick, no physics needed;
+but needs an informative experiment and validation, and the parameters
+have no physical meaning.</li>
+<li><strong>Grey-box</strong>: physical structure + some parameters
+estimated from data.</li>
+</ul>
+</details>
+
+<p><strong>A5.</strong> Why can't we simply measure the vehicle speed
+<span class="math inline">v</span> to compute <span
+class="math inline">\lambda</span>?</p>
+<details><summary>Answer</summary>
+
+<p>GPS isn't always available (tunnels, urban canyons) and optical
+ground-speed sensors are expensive and unreliable (dirt, weather). So
+<span class="math inline">v</span> (and therefore <span
+class="math inline">\lambda</span>) must be <strong>estimated</strong>
+from cheap measurements (wheel speeds, accelerations…): a SW-sensing
+problem.</p>
+</details>
+
+<p><strong>A6.</strong> What is "end-to-end AI for control" and what is
+its main risk?</p>
+<details><summary>Answer</summary>
+
+<p>Learn directly the map from sensor measurements <span
+class="math inline">s(t)</span> to the control action <span
+class="math inline">u(t)</span>, imitating a good existing controller.
+Risks: it's only as good as the data/controller it imitates, the data
+must cover all operating conditions, and closed-loop <strong>stability
+guarantees</strong> are hard to get.</p>
+</details>
+
+<hr />
+<h2 id="b-multiple-choice">B. Multiple choice</h2>
+<p><strong>B1.</strong> In the ABS example, input and output of the
+system are</p>
+<p>(a) <span class="math inline">u = \lambda</span>, <span
+class="math inline">y = V</span> (b) <span class="math inline">u =
+V</span> (motor voltage), <span class="math inline">y = \lambda</span>
+(slip) (c) <span class="math inline">u = F_x</span>, <span
+class="math inline">y = v</span> (d) <span class="math inline">u =
+\omega</span>, <span class="math inline">y = v</span></p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>.</p>
+</details>
+
+<p><strong>B2.</strong> Which chapter matches "black-box identification,
+parametric, transfer function, time domain"?</p>
+<p>(a) 2.1 (b) 2.2 (c) 2.3 (d) 2.4</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. 2.1 is non-parametric (SS, 4SID), 2.3 is the
+frequency domain, 2.4 is the Kalman filter.</p>
+</details>
+</body>
+</html>

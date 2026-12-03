@@ -530,7 +530,7 @@ $$
 ### The algorithm is batch and non-parametric; why it was useless for decades
 
 - **Batch**: it uses the whole dataset at once (not recursive). **Non-parametric**: no model structure is chosen beforehand.
-- It needs very little data: $\{\omega(1), \dots, \omega(2n+1)\}$ to build $\mathcal H_{n+1}$. For $n = 4$, that's 9 samples of the I.R.
+- It needs very little data: $\{\omega(0), \omega(1), \dots, \omega(2n+1)\}$. The samples $\omega(1), \dots, \omega(2n+1)$ build $\mathcal H_{n+1}$, and $\omega(0) = D$. For $n = 4$, that's 10 samples of the I.R.
 - **Reason**: the very strong assumption of **noise-free** data.
 - **Important remark**: this noise-free algorithm was known since the '60s (Ho & Kalman, 1966), but it was **useless in practice**. On real (noisy) data it gives wrong results: it is not robust to noise.
 

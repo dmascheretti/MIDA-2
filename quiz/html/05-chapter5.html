@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MIDA 2 quiz ��� 05-chapter5</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="quiz--25--black-box-software-sensing">Quiz · 2.5 — Black-box
+software sensing</h1>
+<p>Answer each question on paper first, then open the solution. In past
+exams this chapter shows up as a <strong>theory question</strong>
+(section C).</p>
+<p>Guide chapter: <a
+href="../../guide/html/05-chapter5.html"><code>guide/05-chapter5.md</code></a></p>
+<hr />
+<h2 id="a-flashcards">A. Flashcards</h2>
+<p><strong>A1.</strong> For an LTI system, what is the structure of a
+black-box SW sensor?</p>
+<details><summary>Answer</summary>
+
+<p><span class="math inline">\hat x(t\mid t) = S_{ux}(z)\,u(t-1) +
+S_{yx}(z)\,y(t)</span>: two transfer functions, from <span
+class="math inline">u</span> and from <span class="math inline">y</span>
+to the state estimate. It is the same structure as the steady-state KF
+in filter form, but the TFs are identified from data (MIMO
+identification, e.g. ARX by least squares).</p>
+</details>
+
+<p><strong>A2.</strong> What must the training dataset contain? What
+about production?</p>
+<details><summary>Answer</summary>
+
+<p><strong>Training</strong>: <span class="math inline">u(t)</span>,
+<span class="math inline">y(t)</span> <strong>and the state <span
+class="math inline">x(t)</span></strong>, measured, e.g. with expensive
+sensors on a prototype (supervised learning).
+<strong>Production</strong>: only <span class="math inline">u</span> and
+<span class="math inline">y</span>; the state sensors are removed.</p>
+</details>
+
+<p><strong>A3.</strong> What is the key limit of black-box SW sensing
+compared with the KF?</p>
+<details><summary>Answer</summary>
+
+<p>It can only estimate variables that can be <strong>measured at least
+during training</strong>. The KF can estimate physically unmeasurable
+states, because it uses a model.</p>
+</details>
+
+<p><strong>A4.</strong> Architecture #1: what is it, and why isn't it
+the most used?</p>
+<details><summary>Answer</summary>
+
+<p>A <strong>recurrent (dynamic) neural network</strong> with inputs
+<span class="math inline">u, y</span> and output <span
+class="math inline">\hat x</span>: each neuron feeds back its own output
+through a delay. Very general, but <strong>training is hard</strong>
+(optimisation / back-propagation through time), and neither convergence
+of training nor <strong>stability</strong> of the trained network is
+guaranteed.</p>
+</details>
+
+<p><strong>A5.</strong> Architecture #2: what is it? Pros and cons?</p>
+<details><summary>Answer</summary>
+
+<p><strong>FIR-like cascade</strong>: a fixed linear dynamic part (delay
+lines <span class="math inline">u(t-1..t-n_u)</span>, <span
+class="math inline">y(t..t-n_y)</span>) followed by a
+<strong>static</strong> nonlinear parametric function <span
+class="math inline">f(\cdot;\theta)</span> (e.g. a feed-forward NN).</p>
+<ul>
+<li>Pros: training only on a static function (easy); <strong>stable by
+construction</strong> (no feedback).</li>
+<li>Cons: the input dimension of <span class="math inline">f</span> is
+large, <span class="math inline">m\,n_u + p\,(n_y + 1)</span>,
+especially for slow dynamics (long delay lines): many parameters, much
+data.</li>
+</ul>
+</details>
+
+<p><strong>A6.</strong> Why is the number of inputs <span
+class="math inline">p\,(n_y + 1)</span> and not <span
+class="math inline">p\,n_y</span>?</p>
+<details><summary>Answer</summary>
+
+<p>Because the <strong>current</strong> measurement <span
+class="math inline">y(t)</span> is used too (<span
+class="math inline">y(t), y(t-1), \dots, y(t-n_y)</span>): the sensor
+estimates <span class="math inline">\hat x(t\mid t)</span>, a filter,
+like the KF in filter form. The input only enters with <span
+class="math inline">u(t-1), \dots, u(t-n_u)</span>.</p>
+</details>
+
+<p><strong>A7.</strong> Architecture #3: what changes from #2? Pros and
+cons?</p>
+<details><summary>Answer</summary>
+
+<p><strong>IIR-like cascade</strong>: <span class="math inline">f</span>
+also receives past states <span class="math inline">x(t-1), \dots,
+x(t-n_x)</span>.</p>
+<ul>
+<li>Training: use the <strong>measured</strong> past states as inputs
+(still a static regression, easy).</li>
+<li>Production: feed back the <strong>estimated</strong> states <span
+class="math inline">\hat x(t-1\mid t-1), \dots</span> (the loop is
+closed).</li>
+<li>Pros: much shorter delay lines ⇒ smaller input dimension than #2;
+training much simpler than #1.</li>
+<li>Cons: the closed loop can be <strong>unstable</strong> (as in #1);
+errors can accumulate.</li>
+</ul>
+</details>
+
+<p><strong>A8.</strong> Linear analogues of the three architectures?</p>
+<details><summary>Answer</summary>
+
+<p>#1 ↔︎ state space / IIR; #2 ↔︎ FIR (NFIR / NARX without output
+feedback); #3 ↔︎ ARX / IIR (NARX with output feedback).</p>
+</details>
+
+<p><strong>A9.</strong> KF vs. black box: give 3 differences.</p>
+<details><summary>Answer</summary>
+
+<ul>
+<li>KF needs a white-box model; black box doesn't.</li>
+<li>Black box needs a training set <strong>including the
+states</strong>; the KF (in principle) doesn't, apart from tuning <span
+class="math inline">V_1, V_2</span>.</li>
+<li>KF is interpretable and easy to re-tune for similar systems (change
+physical parameters); black box must be re-trained with a new
+dataset.</li>
+<li>KF can estimate unmeasurable variables; black box can't.</li>
+<li>Accuracy: black box can be very good if the data are representative;
+KF is as good as its model.</li>
+</ul>
+</details>
+
+<hr />
+<h2 id="b-multiple-choice">B. Multiple choice</h2>
+<p><strong>B1.</strong> Which architecture is stable by
+construction?</p>
+<p>(a) #1 (b) #2 (c) #3 (d) none</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. No feedback: bounded inputs give a bounded
+output (for a bounded/continuous <span
+class="math inline">f</span>).</p>
+</details>
+
+<p><strong>B2.</strong> In architecture #3, during training the past
+states fed to <span class="math inline">f</span> are</p>
+<p>(a) the estimated ones (b) the measured ones (c) zero (d) random</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. The measured states are in the training set, so
+training is a static regression. In production they're replaced by the
+estimates.</p>
+</details>
+
+<p><strong>B3.</strong> <span class="math inline">u\in\mathbb
+R^2</span>, <span class="math inline">y\in\mathbb R^3</span>, <span
+class="math inline">n_u = 4</span>, <span class="math inline">n_y =
+5</span>. In architecture #2 the input dimension of <span
+class="math inline">f</span> is</p>
+<p>(a) 23 (b) 26 (c) 15 (d) 18</p>
+<details><summary>Answer</summary>
+
+<p><strong>(b)</strong>. <span class="math inline">m\,n_u + p\,(n_y + 1)
+= 2\cdot4 + 3\cdot6 = 26</span>.</p>
+</details>
+
+<p><strong>B4.</strong> You must estimate a variable that
+<strong>cannot</strong> be measured even on a test prototype. You
+use</p>
+<p>(a) architecture #2 (b) architecture #3 (c) a Kalman filter (d) a
+recurrent NN</p>
+<details><summary>Answer</summary>
+
+<p><strong>(c)</strong>. All black-box methods need the target variable
+in the training data.</p>
+</details>
+
+<hr />
+<h2 id="c-theory-questions-asked-in-past-exams">C. Theory questions
+asked in past exams</h2>
+<ol type="1">
+<li><em>(2025-01-09, 2026-02-11)</em> Describe the architectures for
+black-box SW sensing that combine a <strong>linear dynamic</strong> part
+with a <strong>static nonlinear</strong> part (architectures #2 and #3).
+Discuss their pros and cons.</li>
+</ol>
+<details><summary>Answer outline</summary>
+
+<ul>
+<li>Draw both block diagrams: delay lines on <span
+class="math inline">u</span> (<span class="math inline">u(t-1)\dots
+u(t-n_u)</span>) and <span class="math inline">y</span> (<span
+class="math inline">y(t)\dots y(t-n_y)</span>) → static <span
+class="math inline">f(\cdot;\theta)</span> → <span
+class="math inline">\hat x(t\mid t)</span>; for #3, add the feedback of
+<span class="math inline">\hat x(t-1)\dots\hat x(t-n_x)</span> through
+delays.</li>
+<li>Say what is fixed (the linear part: just delays) and what is trained
+(<span class="math inline">\theta</span> of the static function), and
+that the dataset must contain the state.</li>
+<li>#2: easy training, stable by construction, but high input dimension
+<span class="math inline">m\,n_u + p\,(n_y+1)</span> (critical for slow
+dynamics).</li>
+<li>#3: shorter delay lines (memory carried by the fed-back states),
+training still static (measured states as inputs), but possible
+instability in production, when the loop is closed on the
+estimates.</li>
+<li>Conclude: no absolute best; compare with #1 (recurrent NN: general
+but hard to train, no stability guarantee).</li>
+</ul>
+</details>
+
+<ol start="2" type="1">
+<li>Compare model-based (KF) and black-box SW sensing. → guide: "Final
+comparison: model-based (KF) vs. black-box sensing"</li>
+</ol>
+</body>
+</html>
