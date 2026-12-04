@@ -415,7 +415,7 @@ class="math inline">C(z) = c_0 + c_1z^{-1} + \dots + c_mz^{-m}</span>
 class="math inline">A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}</span> (its
 roots are the <strong>poles</strong>). With positive powers (multiply by
 <span class="math inline">z^n</span>, assuming <span
-class="math inline">n\ge m</span>; if <span class="math inline">m &gt;
+class="math inline">n\ge m</span>; if <span class="math inline">m \gt
 n</span> multiply by <span class="math inline">z^m</span>, adding <span
 class="math inline">m-n</span> poles at <span class="math inline">z =
 0</span>): <span class="math display">y(t) = \frac{c_0z^n + c_1z^{n-1} +
@@ -474,11 +474,11 @@ class="math inline">y(t)(1 - \tfrac12z^{-1}) = e(t) \Rightarrow y(t) =
 \dfrac{1}{1-\tfrac12z^{-1}}e(t) = \dfrac{z}{z - \tfrac12}e(t)</span>:
 zero at <span class="math inline">z = 0</span>, pole at <span
 class="math inline">z = \tfrac12</span>. Since <span
-class="math inline">|\tfrac12| &lt; 1</span>, the process is
+class="math inline">|\tfrac12| \lt 1</span>, the process is
 stationary.</p>
 <p><strong>Useful exam facts for AR(1)</strong> <span
 class="math inline">y(t) = a\,y(t-1) + e(t)</span>, <span
-class="math inline">|a| &lt; 1</span>: <span
+class="math inline">|a| \lt 1</span>: <span
 class="math inline">\gamma_y(0) = \dfrac{\lambda^2}{1 - a^2}</span>,
 <span class="math inline">\gamma_y(\tau) = a^{|\tau|}\gamma_y(0)</span>.
 Here: <span class="math inline">\gamma(0) = \tfrac{1}{1 - 1/4} =
@@ -555,7 +555,7 @@ real, even, and <span class="math inline">2\pi</span>-periodic, you only
 need to plot it on <span class="math inline">[0,\pi]</span>. Example for
 AR(1): <span class="math inline">\Gamma_y(\omega) = \dfrac{\lambda^2}{|1
 - ae^{-j\omega}|^2} = \dfrac{\lambda^2}{1 + a^2 - 2a\cos\omega}</span>.
-For <span class="math inline">a &gt; 0</span> it is low-pass (maximum at
+For <span class="math inline">a \gt 0</span> it is low-pass (maximum at
 <span class="math inline">\omega = 0</span>).</p>
 <h3 id="frequency-response-and-related-plots">Frequency response and
 related plots</h3>
@@ -681,7 +681,7 @@ class="math inline">z = -1/a</span>) are in <strong>reciprocal
 positions</strong>. Example: <span class="math inline">T(z) =
 \frac13\frac{z + 3}{z + \frac13}</span>.</p>
 <p>Reciprocal positions mean: if the zero is outside the unit circle
-(<span class="math inline">|a| &gt; 1</span>), the pole is inside, and
+(<span class="math inline">|a| \gt 1</span>), the pole is inside, and
 vice versa. That is exactly what we need to <strong>move a zero (or
 pole) from outside to inside the unit circle without changing the
 spectrum</strong>.</p>
@@ -1282,7 +1282,7 @@ performance index <span class="math inline">J(\theta)\ge0</span></h3>
 gives a quantitative assessment of the <strong>quality</strong> of a
 model. <span class="math inline">\mathcal M(\theta_1)</span> is
 <strong>better</strong> than <span class="math inline">\mathcal
-M(\theta_2)</span> if <span class="math inline">J(\theta_1) &lt;
+M(\theta_2)</span> if <span class="math inline">J(\theta_1) \lt
 J(\theta_2)</span>. So <span class="math inline">J</span> lets us
 <strong>rank</strong> models.</p>
 <h3 id="our-choice-the-prediction-error-method-pem">Our choice: the
@@ -1432,7 +1432,7 @@ complete estimation exercise</h3>
 <p><span class="math inline">y(t) = \dfrac{1}{1 - az^{-1}}e(t)</span>,
 <span class="math inline">e\sim WN(0,\lambda^2)</span>, <span
 class="math inline">\theta = [a]</span>, with <span
-class="math inline">|a| &lt; 1</span> for the canonical form. <span
+class="math inline">|a| \lt 1</span> for the canonical form. <span
 class="math inline">\hat y(t\mid t-1;a) = a\,y(t-1)</span>: no
 auto-regression on <span class="math inline">\hat y</span>, linear in
 <span class="math inline">a</span>.</p>

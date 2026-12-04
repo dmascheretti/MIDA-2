@@ -92,12 +92,10 @@ All the dynamics come from feeding in delayed signals. The function itself has n
 ### Transfer-function representation of $`\text{ARMA}(n,m)`$
 
 ```math
-\big(1 - a_1z^{-1} - \dots - a_nz^{-n}\big)y(t) = \big(c_0 + c_1z^{-1} + \dots + c_mz^{-m}\big)e(t)
-\;\Rightarrow\;
-y(t) = \frac{C(z)}{A(z)}e(t)
+\big(1 - a_1z^{-1} - \dots - a_nz^{-n}\big)y(t) = \big(c_0 + c_1z^{-1} + \dots + c_mz^{-m}\big)e(t) \;\Rightarrow\; y(t) = \frac{C(z)}{A(z)}e(t)
 ```
 $`C(z) = c_0 + c_1z^{-1} + \dots + c_mz^{-m}`$ (its roots are the **zeros**); $`A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}`$ (its roots are the **poles**).
-With positive powers (multiply by $`z^n`$, assuming $`n\ge m`$; if $`m > n`$ multiply by $`z^m`$, adding $`m-n`$ poles at $`z = 0`$):
+With positive powers (multiply by $`z^n`$, assuming $`n\ge m`$; if $`m \gt n`$ multiply by $`z^m`$, adding $`m-n`$ poles at $`z = 0`$):
 ```math
 y(t) = \frac{c_0z^n + c_1z^{n-1} + \dots + c_mz^{n-m}}{z^n - a_1z^{n-1} - \dots - a_n}\,e(t)
 ```
@@ -132,10 +130,10 @@ $`\gamma_y(0) = (1 + c^2)\lambda^2`$, $`\gamma_y(\pm1) = c\lambda^2`$, $`\gamma_
 ### Example: AR(1)
 
 $`y(t) = \tfrac12y(t-1) + e(t)`$, $`e\sim WN(0,1)`$.
-$`y(t)(1 - \tfrac12z^{-1}) = e(t) \Rightarrow y(t) = \dfrac{1}{1-\tfrac12z^{-1}}e(t) = \dfrac{z}{z - \tfrac12}e(t)`$: zero at $`z = 0`$, pole at $`z = \tfrac12`$. Since $`|\tfrac12| < 1`$, the process is stationary.
+$`y(t)(1 - \tfrac12z^{-1}) = e(t) \Rightarrow y(t) = \dfrac{1}{1-\tfrac12z^{-1}}e(t) = \dfrac{z}{z - \tfrac12}e(t)`$: zero at $`z = 0`$, pole at $`z = \tfrac12`$. Since $`|\tfrac12| \lt 1`$, the process is stationary.
 
 **Useful exam facts for AR(1)**
- $`y(t) = a\,y(t-1) + e(t)`$, $`|a| < 1`$:
+ $`y(t) = a\,y(t-1) + e(t)`$, $`|a| \lt 1`$:
 $`\gamma_y(0) = \dfrac{\lambda^2}{1 - a^2}`$, $`\gamma_y(\tau) = a^{|\tau|}\gamma_y(0)`$. Here: $`\gamma(0) = \tfrac{1}{1 - 1/4} = \tfrac43`$, $`\gamma(1) = \tfrac23`$, ...
 Derivation: square both sides and take expectations. Since $`e(t)`$ is uncorrelated with $`y(t-1)`$: $`\gamma(0) = a^2\gamma(0) + \lambda^2`$.
 
@@ -158,7 +156,7 @@ Definition: $`\Gamma_y(\omega) = \displaystyle\sum_{\tau=-\infty}^{+\infty}\gamm
 ```
 For ARMA: $`v = e\sim WN(0,\lambda^2)`$, so $`\Gamma_v(\omega) = \lambda^2`$ and $`\Gamma_y(\omega) = \left|\dfrac{C(e^{j\omega})}{A(e^{j\omega})}\right|^2\lambda^2`$.
 
-This is the **fundamental theorem of spectral analysis**. Because $`\Gamma`$ is real, even, and $`2\pi`$-periodic, you only need to plot it on $`[0,\pi]`$. Example for AR(1): $`\Gamma_y(\omega) = \dfrac{\lambda^2}{|1 - ae^{-j\omega}|^2} = \dfrac{\lambda^2}{1 + a^2 - 2a\cos\omega}`$. For $`a > 0`$ it is low-pass (maximum at $`\omega = 0`$).
+This is the **fundamental theorem of spectral analysis**. Because $`\Gamma`$ is real, even, and $`2\pi`$-periodic, you only need to plot it on $`[0,\pi]`$. Example for AR(1): $`\Gamma_y(\omega) = \dfrac{\lambda^2}{|1 - ae^{-j\omega}|^2} = \dfrac{\lambda^2}{1 + a^2 - 2a\cos\omega}`$. For $`a \gt 0`$ it is low-pass (maximum at $`\omega = 0`$).
 
 ### Frequency response and related plots
 
@@ -213,13 +211,12 @@ T(z) = \frac1a\cdot\frac{z + a}{z + \frac1a},\qquad a\in\mathbb R,\ a\neq0
 ```
 Defined by one real number $`a`$. The zero ($`z = -a`$) and the pole ($`z = -1/a`$) are in **reciprocal positions**. Example: $`T(z) = \frac13\frac{z + 3}{z + \frac13}`$.
 
-Reciprocal positions mean: if the zero is outside the unit circle ($`|a| > 1`$), the pole is inside, and vice versa. That is exactly what we need to **move a zero (or pole) from outside to inside the unit circle without changing the spectrum**.
+Reciprocal positions mean: if the zero is outside the unit circle ($`|a| \gt 1`$), the pole is inside, and vice versa. That is exactly what we need to **move a zero (or pole) from outside to inside the unit circle without changing the spectrum**.
 
 ### Main property: $`|T(e^{j\omega})| = 1`$
 
 ```math
-|T(e^{j\omega})|^2 = T(e^{j\omega})T(e^{-j\omega}) = \frac1{a^2}\frac{(e^{j\omega} + a)(e^{-j\omega} + a)}{(e^{j\omega} + \frac1a)(e^{-j\omega} + \frac1a)}
-= \frac1{a^2}\frac{1 + a^2 + 2a\cos\omega}{1 + \frac1{a^2} + \frac2a\cos\omega} = \frac{1 + a^2 + 2a\cos\omega}{a^2 + 1 + 2a\cos\omega} = 1
+|T(e^{j\omega})|^2 = T(e^{j\omega})T(e^{-j\omega}) = \frac1{a^2}\frac{(e^{j\omega} + a)(e^{-j\omega} + a)}{(e^{j\omega} + \frac1a)(e^{-j\omega} + \frac1a)} = \frac1{a^2}\frac{1 + a^2 + 2a\cos\omega}{1 + \frac1{a^2} + \frac2a\cos\omega} = \frac{1 + a^2 + 2a\cos\omega}{a^2 + 1 + 2a\cos\omega} = 1
 ```
 for every $`a\ne0`$ and every $`\omega`$ (using $`e^{j\omega} + e^{-j\omega} = 2\cos\omega`$).
 
@@ -258,9 +255,7 @@ Why each condition:
 ### Example: ARMA(1,3) — is it canonical?
 
 ```math
-y(t) = \frac{1 + 3z^{-1}}{2 + z^{-1}}\,e(t-2),\quad e\sim WN(0,1)
-\;\Longleftrightarrow\;
-y(t) = -\tfrac12y(t-1) + \tfrac12e(t-2) + \tfrac32e(t-3)\quad\text{(ARMA(1,3))}
+y(t) = \frac{1 + 3z^{-1}}{2 + z^{-1}}\,e(t-2),\quad e\sim WN(0,1) \;\Longleftrightarrow\; y(t) = -\tfrac12y(t-1) + \tfrac12e(t-2) + \tfrac32e(t-3)\quad\text{(ARMA(1,3))}
 ```
 Written as $`y(t) = \frac{z^{-2} + 3z^{-3}}{2 + z^{-1}}e(t)`$:
 - ❌ $`C`$ and $`A`$ do not have the same degree (there's a 2-step delay);
@@ -289,9 +284,7 @@ Multiplying by $`T(z)`$ gives a **different** TF that is only **spectrally equiv
 ### Example (continued): result
 
 ```math
-y(t) = \frac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t),\quad \eta\sim WN(0,\tfrac94)
-\quad\Longleftrightarrow\quad
-y(t) = -\tfrac12y(t-1) + \eta(t) + \tfrac13\eta(t-1)\quad\textbf{ARMA(1,1)}
+y(t) = \frac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t),\quad \eta\sim WN(0,\tfrac94) \quad\Longleftrightarrow\quad y(t) = -\tfrac12y(t-1) + \eta(t) + \tfrac13\eta(t-1)\quad\textbf{ARMA(1,1)}
 ```
 All four conditions hold, so this is the **canonical representation**, which is also the minimal-order one.
 
@@ -376,11 +369,7 @@ But it is **useless in practice**: it needs $`e(t)`$, which can't be measured.
 
 From the canonical form, the inverse filter is stable: $`e(t) = \dfrac{A(z)}{C(z)}y(t)`$. Substitute it into the predictor from noise:
 ```math
-\hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}z^{-k}\frac{A(z)}{C(z)}y(t)
-\;\Longrightarrow\;
-\boxed{\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}\,y(t-k)}
-\quad\Longleftrightarrow\quad
-\hat y(t+k\mid t) = \frac{\tilde R(z)}{C(z)}\,y(t)
+\hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}z^{-k}\frac{A(z)}{C(z)}y(t) \;\Longrightarrow\; \boxed{\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}\,y(t-k)} \quad\Longleftrightarrow\quad \hat y(t+k\mid t) = \frac{\tilde R(z)}{C(z)}\,y(t)
 ```
 
 **This is the formula to know by heart.** Recipe for exercises:
@@ -524,9 +513,7 @@ $`\hat y(6\mid5) = \tfrac12\cdot(-\tfrac12) + \tfrac14\cdot0 = -\tfrac14`$.
 
 $`y(t) = (1 + \tfrac12z^{-1})e(t)`$: MA(1), canonical (zero at $`-\tfrac12`$).
 ```math
-\hat y(t\mid t-1) = \frac{C - A}{C}y(t) = \frac{\frac12z^{-1}}{1 + \frac12z^{-1}}y(t)
-\;\Longleftrightarrow\;
-\hat y(t\mid t-1) = -\tfrac12\hat y(t-1\mid t-2) + \tfrac12y(t-1)
+\hat y(t\mid t-1) = \frac{C - A}{C}y(t) = \frac{\frac12z^{-1}}{1 + \frac12z^{-1}}y(t) \;\Longleftrightarrow\; \hat y(t\mid t-1) = -\tfrac12\hat y(t-1\mid t-2) + \tfrac12y(t-1)
 ```
 This is **recursive**: we need past predictions. $`\hat y(6\mid5) = -\tfrac12\hat y(5\mid4) + \tfrac12y(5)`$, so we need $`\hat y(5\mid4)`$.
 
@@ -566,7 +553,7 @@ $`\lambda^2`$ is not in $`\theta`$: it is estimated afterwards as the minimum va
 ### Step 3: choose a performance index $`J(\theta)\ge0`$
 
 $`J:\mathbb R^{n_\theta}\to\mathbb R^+`$ gives a quantitative assessment of the **quality** of a model.
-$`\mathcal M(\theta_1)`$ is **better** than $`\mathcal M(\theta_2)`$ if $`J(\theta_1) < J(\theta_2)`$. So $`J`$ lets us **rank** models.
+$`\mathcal M(\theta_1)`$ is **better** than $`\mathcal M(\theta_2)`$ if $`J(\theta_1) \lt J(\theta_2)`$. So $`J`$ lets us **rank** models.
 
 ### Our choice: the Prediction Error Method (PEM)
 
@@ -618,18 +605,14 @@ $`C(z) = 1`$, so $`\hat y(t\mid t-1;\theta) = \frac{C - A}{C}y(t) = [1 - A(z)]y(
 ### Regression form; quadratic index
 
 ```math
-\varphi(t) = \begin{bmatrix}-y(t-1)\\-y(t-2)\\\vdots\\-y(t-n)\end{bmatrix}\in\mathbb R^n,\qquad
-\hat y(t\mid t-1;\theta) = \varphi^\top(t)\theta,\qquad
-J_N(\theta) = \frac1N\sum_{t=1}^N\big[y(t) - \varphi^\top(t)\theta\big]^2
+\varphi(t) = \begin{bmatrix}-y(t-1)\\-y(t-2)\\\vdots\\-y(t-n)\end{bmatrix}\in\mathbb R^n,\qquad \hat y(t\mid t-1;\theta) = \varphi^\top(t)\theta,\qquad J_N(\theta) = \frac1N\sum_{t=1}^N\big[y(t) - \varphi^\top(t)\theta\big]^2
 ```
 Quadratic in $`\theta`$ (the regressor is known from the data). Minimise with $`\nabla_\theta J_N\big|_{\hat\theta_N} = 0`$: a **linear least-squares problem**.
 
 ### From the gradient to the normal equations
 
 ```math
-\nabla_\theta J_N(\theta) = -\frac2N\sum_{t=1}^N\varphi(t)\big[y(t) - \varphi^\top(t)\theta\big] = 0
-\;\Longrightarrow\;
-\Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]\theta = \sum_{t=1}^N\varphi(t)y(t)
+\nabla_\theta J_N(\theta) = -\frac2N\sum_{t=1}^N\varphi(t)\big[y(t) - \varphi^\top(t)\theta\big] = 0 \;\Longrightarrow\; \Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]\theta = \sum_{t=1}^N\varphi(t)y(t)
 ```
 These are the **normal equations**: a square linear system in $`n`$ unknowns.
 
@@ -659,15 +642,14 @@ Five zero-mean samples of an SSP: $`y(1) = \tfrac12,\ y(2) = 0,\ y(3) = -1,\ y(4
 
 ### Model class AR(1)
 
-$`y(t) = \dfrac{1}{1 - az^{-1}}e(t)`$, $`e\sim WN(0,\lambda^2)`$, $`\theta = [a]`$, with $`|a| < 1`$ for the canonical form.
+$`y(t) = \dfrac{1}{1 - az^{-1}}e(t)`$, $`e\sim WN(0,\lambda^2)`$, $`\theta = [a]`$, with $`|a| \lt 1`$ for the canonical form.
 $`\hat y(t\mid t-1;a) = a\,y(t-1)`$: no auto-regression on $`\hat y`$, linear in $`a`$.
 
 ### Compute the performance index
 
 The sum starts at $`t = 2`$ ($`y(0)`$ is not available), so there are **4** terms:
 ```math
-J(a) = \frac14\sum_{t=2}^5\big(y(t) - a\,y(t-1)\big)^2 = \frac14\Big[\big(0 - \tfrac a2\big)^2 + (-1 - 0)^2 + \big(-\tfrac12 + a\big)^2 + \big(\tfrac14 + \tfrac a2\big)^2\Big]
-= \frac14\Big(\tfrac32a^2 - \tfrac34a + \tfrac{21}{16}\Big)
+J(a) = \frac14\sum_{t=2}^5\big(y(t) - a\,y(t-1)\big)^2 = \frac14\Big[\big(0 - \tfrac a2\big)^2 + (-1 - 0)^2 + \big(-\tfrac12 + a\big)^2 + \big(\tfrac14 + \tfrac a2\big)^2\Big] = \frac14\Big(\tfrac32a^2 - \tfrac34a + \tfrac{21}{16}\Big)
 ```
 Quadratic in $`a`$, minimised in closed form.
 
@@ -713,9 +695,7 @@ Or **cross-validation**: compute $`J`$ on data not used for training.
 ### ARMA one-step predictor and PEM
 
 ```math
-\hat y(t\mid t-1;\theta) = \frac{C(z;\theta) - A(z;\theta)}{C(z;\theta)}y(t),\qquad
-\varepsilon(t;\theta) = \frac{A(z;\theta)}{C(z;\theta)}y(t),\qquad
-J_N(\theta) = \frac1N\sum_{t=1}^N\Big[\frac{A(z;\theta)}{C(z;\theta)}y(t)\Big]^2
+\hat y(t\mid t-1;\theta) = \frac{C(z;\theta) - A(z;\theta)}{C(z;\theta)}y(t),\qquad \varepsilon(t;\theta) = \frac{A(z;\theta)}{C(z;\theta)}y(t),\qquad J_N(\theta) = \frac1N\sum_{t=1}^N\Big[\frac{A(z;\theta)}{C(z;\theta)}y(t)\Big]^2
 ```
 $`A/C`$ is the model-dependent **whitening filter**. Since $`C(z;\theta)`$ appears in the **denominator**, $`J_N(\theta)`$ is in general **not quadratic** in $`\theta`$: no one-shot LS formula.
 
@@ -872,8 +852,7 @@ y(t) = \underbrace{\frac{B}{A}u(t-k)}_{\text{known at } t-k} + \underbrace{E(z)e
 
 From the model, $`e(t) = \frac{A}{C}y(t) - \frac{B}{C}u(t-k)`$. Substitute (with $`R(z) = \tilde R(z)z^{-k}`$):
 ```math
-\hat y(t\mid t-k) = \frac BAu(t-k) + \frac RA\Big[\frac ACy(t) - \frac BCu(t-k)\Big]
-= \frac{B(C - R)}{AC}u(t-k) + \frac RCy(t)
+\hat y(t\mid t-k) = \frac BAu(t-k) + \frac RA\Big[\frac ACy(t) - \frac BCu(t-k)\Big] = \frac{B(C - R)}{AC}u(t-k) + \frac RCy(t)
 ```
 Using $`C - R = AE`$:
 ```math
@@ -902,8 +881,7 @@ $`k = 1\Rightarrow E(z) = 1\Rightarrow\varepsilon(t) = e(t)`$:
 
 Dataset $`\{u(1..N)\}, \{y(1..N)\}`$. Model class:
 ```math
-y(t) = \frac{B(z)}{A(z)}u(t-1) + \frac{C(z)}{A(z)}e(t),\quad
-\theta = [a_1..a_n,\ b_0..b_p,\ c_1..c_m]^\top,\ n_\theta = n + m + p + 1
+y(t) = \frac{B(z)}{A(z)}u(t-1) + \frac{C(z)}{A(z)}e(t),\quad \theta = [a_1..a_n,\ b_0..b_p,\ c_1..c_m]^\top,\ n_\theta = n + m + p + 1
 ```
 (noise part assumed canonical). Generic model: **$`\text{ARMAX}(n, m, p+1)`$**.
 

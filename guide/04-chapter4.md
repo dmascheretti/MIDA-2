@@ -126,13 +126,7 @@ These are technical assumptions that guarantee the theoretical **optimality** of
 ### The KF solution for the basic problem (no proof)
 
 ```math
-\begin{aligned}
-\hat x(t+1\mid t) &= F\hat x(t\mid t-1) + K(t)\,e(t) &&\text{state eq. with correction}\\
-\hat y(t\mid t-1) &= H\hat x(t\mid t-1) &&\text{output eq.}\\
-e(t) &= y(t) - \hat y(t\mid t-1) &&\text{innovation (output error)}\\
-K(t) &= \big(FP(t)H^\top + V_{12}\big)\big(HP(t)H^\top + V_2\big)^{-1} &&\text{KF gain}\\
-P(t+1) &= \big(FP(t)F^\top + V_1\big) - \big(FP(t)H^\top + V_{12}\big)\big(HP(t)H^\top + V_2\big)^{-1}\big(FP(t)H^\top + V_{12}\big)^\top &&\text{Difference Riccati Equation (DRE)}
-\end{aligned}
+\begin{aligned} \hat x(t+1\mid t) &= F\hat x(t\mid t-1) + K(t)\,e(t) &&\text{state eq. with correction}\\ \hat y(t\mid t-1) &= H\hat x(t\mid t-1) &&\text{output eq.}\\ e(t) &= y(t) - \hat y(t\mid t-1) &&\text{innovation (output error)}\\ K(t) &= \big(FP(t)H^\top + V_{12}\big)\big(HP(t)H^\top + V_2\big)^{-1} &&\text{KF gain}\\ P(t+1) &= \big(FP(t)F^\top + V_1\big) - \big(FP(t)H^\top + V_{12}\big)\big(HP(t)H^\top + V_2\big)^{-1}\big(FP(t)H^\top + V_{12}\big)^\top &&\text{Difference Riccati Equation (DRE)} \end{aligned}
 ```
 Two dynamic equations, each needing an initial condition: $`\hat x(1\mid0) = E[x(1)] = X_0`$, $`P(1) = \operatorname{var}[x(1)] = P_0`$.
 
@@ -220,8 +214,7 @@ If $`P(t)\to\bar P`$ as $`t\to\infty`$, then $`K(t)\to\bar K`$. Using this **fix
 ### Assume the steady-state KF exists; check its stability
 
 ```math
-\hat x(t+1\mid t) = F\hat x(t\mid t-1) + \bar K\big(y(t) - H\hat x(t\mid t-1)\big)
-= \underbrace{(F - \bar KH)}_{\text{state matrix of the KF}}\hat x(t\mid t-1) + \bar K\,y(t)
+\hat x(t+1\mid t) = F\hat x(t\mid t-1) + \bar K\big(y(t) - H\hat x(t\mid t-1)\big) = \underbrace{(F - \bar KH)}_{\text{state matrix of the KF}}\hat x(t\mid t-1) + \bar K\,y(t)
 ```
 The KF is stable if and only if all the eigenvalues of $`F - \bar KH`$ are strictly inside the unit circle. **This is different from the stability of the system**, which depends on $`\operatorname{eig}(F)`$.
 
@@ -299,8 +292,7 @@ Both need $`V_{12} = 0`$. Both are only **sufficient**: if neither applies, the 
 The KF formulas assume $`v_1`$ and $`v_2`$ are **white**. If they aren't, we **include the noise dynamics in the system** (an **extended** system).
 Example:
 ```math
-\mathcal S:\ \begin{cases}x(t+1) = a\,x(t) + \eta(t)\\ y(t) = b\,x(t) + v_2(t)\end{cases},\quad v_2\sim WN(0,1),\quad
-\eta(t) = \frac{1}{1 - cz^{-1}}e(t)\ \text{(AR(1), coloured)},\ e\sim WN(0,1),\ e\perp v_2
+\mathcal S:\ \begin{cases}x(t+1) = a\,x(t) + \eta(t)\\ y(t) = b\,x(t) + v_2(t)\end{cases},\quad v_2\sim WN(0,1),\quad \eta(t) = \frac{1}{1 - cz^{-1}}e(t)\ \text{(AR(1), coloured)},\ e\sim WN(0,1),\ e\perp v_2
 ```
 The KF formulas can't be used as they are.
 
@@ -315,16 +307,13 @@ Extended state: $`x_1(t) = x(t)`$, $`x_2(t) = \eta(t)`$, $`X(t) = [x_1(t),\ x_2(
 ### Extended system in standard form
 
 ```math
-\begin{cases}x_1(t+1) = a\,x_1(t) + x_2(t)\\ x_2(t+1) = c\,x_2(t) + \nu(t)\\ y(t) = b\,x_1(t) + v_2(t)\end{cases}
-\qquad
-F = \begin{bmatrix}a & 1\\ 0 & c\end{bmatrix},\quad H = \begin{bmatrix}b & 0\end{bmatrix},\quad
-V_1 = \begin{bmatrix}0&0\\0&1\end{bmatrix},\quad V_2 = 1,\quad V_{12} = 0
+\begin{cases}x_1(t+1) = a\,x_1(t) + x_2(t)\\ x_2(t+1) = c\,x_2(t) + \nu(t)\\ y(t) = b\,x_1(t) + v_2(t)\end{cases} \qquad F = \begin{bmatrix}a & 1\\ 0 & c\end{bmatrix},\quad H = \begin{bmatrix}b & 0\end{bmatrix},\quad V_1 = \begin{bmatrix}0&0\\0&1\end{bmatrix},\quad V_2 = 1,\quad V_{12} = 0
 ```
 Now the system is in the standard form for the KF ($`n = 2`$): the noise dynamics have become part of the system dynamics. In practice this problem typically shows up on $`v_2`$ (a sensor with non-white measurement noise), and it's solved the same way.
 
-Check the theorems: eigenvalues of $`F`$ are $`a`$ and $`c`$. If $`|a|, |c| < 1`$, theorem 1 applies. Otherwise check theorem 2: $`\mathcal O = \begin{bmatrix}b & 0\\ ab & b\end{bmatrix}`$ has full rank if $`b\neq0`$; with $`\Gamma = [0\ \ 1]^\top`$, $`\mathcal R = \begin{bmatrix}0 & 1\\ 1 & c\end{bmatrix}`$ always has full rank.
+Check the theorems: eigenvalues of $`F`$ are $`a`$ and $`c`$. If $`|a|, |c| \lt 1`$, theorem 1 applies. Otherwise check theorem 2: $`\mathcal O = \begin{bmatrix}b & 0\\ ab & b\end{bmatrix}`$ has full rank if $`b\neq0`$; with $`\Gamma = [0\ \ 1]^\top`$, $`\mathcal R = \begin{bmatrix}0 & 1\\ 1 & c\end{bmatrix}`$ always has full rank.
 
-**Coloured *measurement* noise** $`v_2(t) = \frac1{1 - dz^{-1}}e_2(t)`$: add the state $`x_3 = v_2`$ with $`x_3(t+1) = d\,x_3(t) + e_2(t+1)`$, and $`y = Hx + x_3`$. The new output noise is then **zero**, so $`V_2 = 0`$, which breaks the assumption $`V_2\succ0`$. In practice you add a small fictitious $`V_2 > 0`$ (or use the more advanced "measurement differencing" approach).
+**Coloured *measurement* noise** $`v_2(t) = \frac1{1 - dz^{-1}}e_2(t)`$: add the state $`x_3 = v_2`$ with $`x_3(t+1) = d\,x_3(t) + e_2(t+1)`$, and $`y = Hx + x_3`$. The new output noise is then **zero**, so $`V_2 = 0`$, which breaks the assumption $`V_2\succ0`$. In practice you add a small fictitious $`V_2 \gt 0`$ (or use the more advanced "measurement differencing" approach).
 
 ## Extensions of the Kalman filter
 
@@ -350,11 +339,7 @@ If $`V_{12} = 0`$ (and no input), then $`\hat x(t+1\mid t) = F\hat x(t\mid t)`$,
 ### KF in "filter" form (valid if $`V_{12} = 0`$)
 
 ```math
-\begin{cases}
-\hat x(t\mid t) = F\hat x(t-1\mid t-1) + K_0(t)\,e(t)\\
-\hat y(t\mid t-1) = H\hat x(t\mid t-1),\qquad \hat x(t\mid t-1) = F\hat x(t-1\mid t-1)\\
-e(t) = y(t) - \hat y(t\mid t-1)\quad\text{(the error is still in prediction form)}
-\end{cases}
+\begin{cases} \hat x(t\mid t) = F\hat x(t-1\mid t-1) + K_0(t)\,e(t)\\ \hat y(t\mid t-1) = H\hat x(t\mid t-1),\qquad \hat x(t\mid t-1) = F\hat x(t-1\mid t-1)\\ e(t) = y(t) - \hat y(t\mid t-1)\quad\text{(the error is still in prediction form)} \end{cases}
 ```
 **Filter gain**: $`K_0(t) = P(t)H^\top\big(HP(t)H^\top + V_2\big)^{-1}`$.
 **DRE**: the same as in prediction form. **Predictor gain** (if $`V_{12} = 0`$): $`K(t) = FP(t)H^\top\big(HP(t)H^\top + V_2\big)^{-1} = F\,K_0(t)`$.
@@ -399,15 +384,13 @@ The EKF replicates the **nonlinear** system ($`g(\cdot)`$, $`f(\cdot)`$, $`h(\cd
 
 Approximate a **time-invariant nonlinear** system with a **linear time-varying** one, then use the standard KF formulas for LTV systems (extension #4):
 ```math
-K(t) = \big(F(t)P(t)H(t)^\top + V_{12}\big)\big(H(t)P(t)H(t)^\top + V_2\big)^{-1},\qquad
-P(t+1) = \big(F(t)P(t)F(t)^\top + V_1\big) - (\cdots)(\cdots)^{-1}(\cdots)^\top
+K(t) = \big(F(t)P(t)H(t)^\top + V_{12}\big)\big(H(t)P(t)H(t)^\top + V_2\big)^{-1},\qquad P(t+1) = \big(F(t)P(t)F(t)^\top + V_1\big) - (\cdots)(\cdots)^{-1}(\cdots)^\top
 ```
 
 ### Computing $`F(t)`$ and $`H(t)`$; the EKF algorithm
 
 ```math
-F(t) = \left.\frac{\partial f(x)}{\partial x}\right|_{x = \hat x(t\mid t-1)},\qquad
-H(t) = \left.\frac{\partial h(x)}{\partial x}\right|_{x = \hat x(t\mid t-1)}
+F(t) = \left.\frac{\partial f(x)}{\partial x}\right|_{x = \hat x(t\mid t-1)},\qquad H(t) = \left.\frac{\partial h(x)}{\partial x}\right|_{x = \hat x(t\mid t-1)}
 ```
 (Jacobian matrices, evaluated at each sampling time around the last prediction.)
 **EKF algorithm, at each step:**
@@ -453,8 +436,7 @@ Careful: here $`K`$ (spring stiffness) and $`C`$ (damping) are physical paramete
 
 We need to add the 2nd-order dynamics from $`\ddot z_d`$ (measured) to $`z_d`$, so overall we get a **4th-order** system:
 ```math
-X(t) = \begin{bmatrix}z\\ \dot z\\ z_d\\ \dot z_d\end{bmatrix} = \begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}\quad(\text{we need to estimate } x_2 = \dot z),
-\qquad u(t) = \ddot z_d(t),\qquad y(t) = z - z_d.
+X(t) = \begin{bmatrix}z\\ \dot z\\ z_d\\ \dot z_d\end{bmatrix} = \begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}\quad(\text{we need to estimate } x_2 = \dot z), \qquad u(t) = \ddot z_d(t),\qquad y(t) = z - z_d.
 ```
 
 ### Block diagram and the CT state-space form
@@ -464,17 +446,7 @@ Input $`u = \ddot z_d`$; output $`y = z - z_d`$; plus unmeasurable disturbances.
 ### Continuous-time state-space model
 
 ```math
-\begin{cases}
-\dot x_1 = x_2\\
-\dot x_2 = -\frac CM(x_2 - x_4) - \frac KM(x_1 - x_3)\\
-\dot x_3 = x_4\\
-\dot x_4 = u\\
-y = x_1 - x_3
-\end{cases}
-\qquad
-A = \begin{bmatrix}0&1&0&0\\ -\frac KM & -\frac CM & \frac KM & \frac CM\\ 0&0&0&1\\0&0&0&0\end{bmatrix},\
-B = \begin{bmatrix}0\\0\\0\\1\end{bmatrix},\
-C_{out} = \begin{bmatrix}1&0&-1&0\end{bmatrix},\ D = 0
+\begin{cases} \dot x_1 = x_2\\ \dot x_2 = -\frac CM(x_2 - x_4) - \frac KM(x_1 - x_3)\\ \dot x_3 = x_4\\ \dot x_4 = u\\ y = x_1 - x_3 \end{cases} \qquad A = \begin{bmatrix}0&1&0&0\\ -\frac KM & -\frac CM & \frac KM & \frac CM\\ 0&0&0&1\\0&0&0&0\end{bmatrix},\ B = \begin{bmatrix}0\\0\\0\\1\end{bmatrix},\ C_{out} = \begin{bmatrix}1&0&-1&0\end{bmatrix},\ D = 0
 ```
 LTI, 4th order, SISO.
 
@@ -488,8 +460,7 @@ In general, forward Euler gives $`F = I + \Delta A`$, $`G = \Delta B`$. It's sim
 ### Discrete-time state-space representation
 
 ```math
-F = I + \Delta A = \begin{bmatrix}1&\Delta&0&0\\ -\frac{K\Delta}M & 1 - \frac{C\Delta}M & \frac{K\Delta}M & \frac{C\Delta}M\\ 0&0&1&\Delta\\0&0&0&1\end{bmatrix},\quad
-G = \begin{bmatrix}0\\0\\0\\\Delta\end{bmatrix},\quad H = \begin{bmatrix}1&0&-1&0\end{bmatrix},\quad D = 0
+F = I + \Delta A = \begin{bmatrix}1&\Delta&0&0\\ -\frac{K\Delta}M & 1 - \frac{C\Delta}M & \frac{K\Delta}M & \frac{C\Delta}M\\ 0&0&1&\Delta\\0&0&0&1\end{bmatrix},\quad G = \begin{bmatrix}0\\0\\0\\\Delta\end{bmatrix},\quad H = \begin{bmatrix}1&0&-1&0\end{bmatrix},\quad D = 0
 ```
 With the noises: $`x(t+1) = Fx(t) + Gu(t) + v_1(t)`$, $`y(t) = Hx(t) + v_2(t)`$, where $`v_1 = [v_{1,1}, v_{1,2}, v_{1,3}, v_{1,4}]^\top`$.
 
@@ -508,7 +479,7 @@ V_1 = \operatorname{diag}\big(\lambda_{1,1}^2,\ \lambda_{1,2}^2,\ \lambda_{1,3}^
 With the noises added, the system is in the standard form for the Kalman filter. The plan would be: solve the ARE → find $`\bar P`$ → find $`\bar K`$ (steady-state filter). But first check which asymptotic theorem applies:
 - **Theorem 1 does not apply as is.** $`F`$ is block upper-triangular with diagonal blocks $`\begin{bmatrix}1&\Delta\\-\frac{K\Delta}M&1-\frac{C\Delta}M\end{bmatrix}`$ and $`\begin{bmatrix}1&\Delta\\0&1\end{bmatrix}`$. The second block has a **double eigenvalue at $`z = 1`$** (the double integrator $`\ddot z_d\to\dot z_d\to z_d`$), so the system is **not** asymptotically stable.
 - **Theorem 2 does not apply either**: $`(F, H)`$ is **not observable**. Adding the same constant to $`x_1 = z`$ and $`x_3 = z_d`$ changes neither the output $`y = x_1 - x_3`$ nor the dynamics: absolute heights can't be seen from relative measurements (the same holds for a common offset on $`\dot z`$ and $`\dot z_d`$).
-- **Practical fix**: model the cabin motion as a **stationary** process, e.g. a "leaky" double integrator $`x_4(t+1) = (1-\alpha)x_4(t) + \Delta u(t)`$, $`x_3(t+1) = (1-\beta)x_3(t) + \Delta x_4(t)`$ with small $`\alpha,\beta > 0`$ (physically, $`z_d`$ and $`\dot z_d`$ have zero mean: the tractor doesn't fly away). Then $`F`$ is asymptotically stable and **Theorem 1 applies**: solve the ARE → $`\bar P`$ → $`\bar K`$. This is why the example is only "almost" real.
+- **Practical fix**: model the cabin motion as a **stationary** process, e.g. a "leaky" double integrator $`x_4(t+1) = (1-\alpha)x_4(t) + \Delta u(t)`$, $`x_3(t+1) = (1-\beta)x_3(t) + \Delta x_4(t)`$ with small $`\alpha,\beta \gt 0`$ (physically, $`z_d`$ and $`\dot z_d`$ have zero mean: the tractor doesn't fly away). Then $`F`$ is asymptotically stable and **Theorem 1 applies**: solve the ARE → $`\bar P`$ → $`\bar K`$. This is why the example is only "almost" real.
 
 ## Exam theory questions
 

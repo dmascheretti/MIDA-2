@@ -833,7 +833,7 @@ on <span class="math inline">v_2</span> (a sensor with non-white
 measurement noise), and it's solved the same way.</p>
 <p>Check the theorems: eigenvalues of <span class="math inline">F</span>
 are <span class="math inline">a</span> and <span
-class="math inline">c</span>. If <span class="math inline">|a|, |c| &lt;
+class="math inline">c</span>. If <span class="math inline">|a|, |c| \lt
 1</span>, theorem 1 applies. Otherwise check theorem 2: <span
 class="math inline">\mathcal O = \begin{bmatrix}b &amp; 0\\ ab &amp;
 b\end{bmatrix}</span> has full rank if <span
@@ -848,8 +848,8 @@ class="math inline">x_3(t+1) = d\,x_3(t) + e_2(t+1)</span>, and <span
 class="math inline">y = Hx + x_3</span>. The new output noise is then
 <strong>zero</strong>, so <span class="math inline">V_2 = 0</span>,
 which breaks the assumption <span class="math inline">V_2\succ0</span>.
-In practice you add a small fictitious <span class="math inline">V_2
-&gt; 0</span> (or use the more advanced "measurement differencing"
+In practice you add a small fictitious <span class="math inline">V_2 \gt
+0</span> (or use the more advanced "measurement differencing"
 approach).</p>
 <h2 id="extensions-of-the-kalman-filter">Extensions of the Kalman
 filter</h2>
@@ -1132,13 +1132,12 @@ holds for a common offset on <span class="math inline">\dot z</span> and
 <span class="math inline">x_4(t+1) = (1-\alpha)x_4(t) + \Delta
 u(t)</span>, <span class="math inline">x_3(t+1) = (1-\beta)x_3(t) +
 \Delta x_4(t)</span> with small <span class="math inline">\alpha,\beta
-&gt; 0</span> (physically, <span class="math inline">z_d</span> and
-<span class="math inline">\dot z_d</span> have zero mean: the tractor
-doesn't fly away). Then <span class="math inline">F</span> is
-asymptotically stable and <strong>Theorem 1 applies</strong>: solve the
-ARE → <span class="math inline">\bar P</span> → <span
-class="math inline">\bar K</span>. This is why the example is only
-"almost" real.</li>
+\gt 0</span> (physically, <span class="math inline">z_d</span> and <span
+class="math inline">\dot z_d</span> have zero mean: the tractor doesn't
+fly away). Then <span class="math inline">F</span> is asymptotically
+stable and <strong>Theorem 1 applies</strong>: solve the ARE → <span
+class="math inline">\bar P</span> → <span class="math inline">\bar
+K</span>. This is why the example is only "almost" real.</li>
 </ul>
 <h2 id="exam-theory-questions">Exam theory questions</h2>
 <ol type="1">

@@ -5,13 +5,7 @@
 - *Chapter 2.1 — Black-box system identification: non-parametric methods*, done with a **state-space** representation in the **time domain**.
 - Pipeline in the picture: measured data $`u(t), y(t)`$ → impulse response → **Hankel matrix**
 ```math
-\mathcal H_{qd} =
-\begin{bmatrix}
-\omega(1) & \omega(2) & \cdots & \omega(d)\\
-\omega(2) & \omega(3) & \cdots & \omega(d+1)\\
-\vdots & \vdots & \ddots & \vdots\\
-\omega(q) & \omega(q+1) & \cdots & \omega(q+d-1)
-\end{bmatrix}
+\mathcal H_{qd} = \begin{bmatrix} \omega(1) & \omega(2) & \cdots & \omega(d)\\ \omega(2) & \omega(3) & \cdots & \omega(d+1)\\ \vdots & \vdots & \ddots & \vdots\\ \omega(q) & \omega(q+1) & \cdots & \omega(q+d-1) \end{bmatrix}
 ```
 → **state-space model** $`\;x(t+1) = Fx(t) + Gu(t),\quad y(t) = Hx(t)`$.
 
@@ -32,10 +26,7 @@ We study **discrete-time, dynamic, linear** systems, $`u(t) \to \boxed{\text{Sys
 ### State-space representation of an LTI system
 
 ```math
-\begin{cases}
-x(t+1) = F\,x(t) + G\,u(t) & \text{state equation (dynamic)}\\
-y(t) = H\,x(t) + D\,u(t) & \text{output equation (static)}
-\end{cases}
+\begin{cases} x(t+1) = F\,x(t) + G\,u(t) & \text{state equation (dynamic)}\\ y(t) = H\,x(t) + D\,u(t) & \text{output equation (static)} \end{cases}
 ```
 | Object | Dimension |
 |---|---|
@@ -58,25 +49,16 @@ SISO case ($`m = p = 1`$): $`F`$ is $`n\times n`$, $`G`$ is $`n\times 1`$, $`H`$
 | | Continuous time | Discrete time |
 |---|---|---|
 | Model | $`\dot x = Ax + Bu,\ y = Cx + Du`$ | $`x(t+1) = Fx(t) + Gu(t),\ y = Hx + Du`$ |
-| Asymptotic stability | all eigenvalues of $`A`$ have $`\operatorname{Re}(\lambda) < 0`$ (open left half-plane) | all eigenvalues of $`F`$ have $`\lvert\lambda\rvert < 1`$ (strictly inside the unit circle) |
+| Asymptotic stability | all eigenvalues of $`A`$ have $`\operatorname{Re}(\lambda) \lt 0`$ (open left half-plane) | all eigenvalues of $`F`$ have $`\lvert\lambda\rvert \lt 1`$ (strictly inside the unit circle) |
 
-In discrete time, the free motion is $`x(t) = F^t x(0)`$. Each mode behaves like $`\lambda^t`$, which goes to 0 if and only if $`|\lambda| < 1`$. The map $`z = e^{s\Delta}`$ (sampling with period $`\Delta`$) sends the left half-plane into the unit disc. That is why the two conditions correspond.
+In discrete time, the free motion is $`x(t) = F^t x(0)`$. Each mode behaves like $`\lambda^t`$, which goes to 0 if and only if $`|\lambda| \lt 1`$. The map $`z = e^{s\Delta}`$ (sampling with period $`\Delta`$) sends the left half-plane into the unit disc. That is why the two conditions correspond.
 
 ### Example: SISO system of order $`n = 2`$; non-uniqueness of the SS representation
 
 ```math
-\begin{cases}
-x_1(t+1) = \tfrac12 x_1(t) + 2u(t)\\
-x_2(t+1) = x_1(t) + 2x_2(t) + u(t)\\
-y(t) = \tfrac14 x_1(t) + \tfrac12 x_2(t)
-\end{cases}
-\quad\Rightarrow\quad
-F = \begin{bmatrix}\tfrac12 & 0\\ 1 & 2\end{bmatrix},\
-G = \begin{bmatrix}2\\1\end{bmatrix},\
-H = \begin{bmatrix}\tfrac14 & \tfrac12\end{bmatrix},\
-D = 0
+\begin{cases} x_1(t+1) = \tfrac12 x_1(t) + 2u(t)\\ x_2(t+1) = x_1(t) + 2x_2(t) + u(t)\\ y(t) = \tfrac14 x_1(t) + \tfrac12 x_2(t) \end{cases} \quad\Rightarrow\quad F = \begin{bmatrix}\tfrac12 & 0\\ 1 & 2\end{bmatrix},\ G = \begin{bmatrix}2\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 & \tfrac12\end{bmatrix},\ D = 0
 ```
-$`F`$ is lower triangular, so its eigenvalues are $`\tfrac12`$ and $`2`$. Since $`|2| > 1`$, the system is **unstable**.
+$`F`$ is lower triangular, so its eigenvalues are $`\tfrac12`$ and $`2`$. Since $`|2| \gt 1`$, the system is **unstable**.
 
 **Remark: the state-space representation is not unique.** For any invertible $`T\in\mathbb R^{n\times n}`$, the change of state $`x' = Tx`$ gives
 ```math
@@ -122,9 +104,7 @@ Recipe: (1) collect all $`y`$ terms on the left; (2) replace $`y(t-k)`$ with $`z
 ### Transfer function from input to output
 
 ```math
-y(t) = \frac{\big(\tfrac12 + \tfrac14 z^{-1}\big)\,z^{-1}}{1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}}\,u(t)
-\qquad
-W(z) = \frac{B(z)\,z^{-1}}{A(z)},\quad B(z) = \tfrac12 + \tfrac14 z^{-1},\ A(z) = 1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}
+y(t) = \frac{\big(\tfrac12 + \tfrac14 z^{-1}\big)\,z^{-1}}{1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}}\,u(t) \qquad W(z) = \frac{B(z)\,z^{-1}}{A(z)},\quad B(z) = \tfrac12 + \tfrac14 z^{-1},\ A(z) = 1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}
 ```
 With **positive powers of $`z`$** (multiply numerator and denominator by $`z^2`$):
 ```math
@@ -207,13 +187,7 @@ Since $`(zI - F)^{-1} = \dfrac{\operatorname{adj}(zI - F)}{\det(zI - F)}`$, the 
 ### Example: compute the TF (SISO, $`n = 2`$)
 
 ```math
-\begin{cases}
-x_1(t+1) = x_1(t) + u(t)\\
-x_2(t+1) = \tfrac12 x_1(t) + 2x_2(t) + u(t)\\
-y(t) = x_1(t)
-\end{cases}
-\qquad
-F = \begin{bmatrix}1 & 0\\ \tfrac12 & 2\end{bmatrix},\ G = \begin{bmatrix}1\\1\end{bmatrix},\ H = \begin{bmatrix}1 & 0\end{bmatrix},\ D = 0
+\begin{cases} x_1(t+1) = x_1(t) + u(t)\\ x_2(t+1) = \tfrac12 x_1(t) + 2x_2(t) + u(t)\\ y(t) = x_1(t) \end{cases} \qquad F = \begin{bmatrix}1 & 0\\ \tfrac12 & 2\end{bmatrix},\ G = \begin{bmatrix}1\\1\end{bmatrix},\ H = \begin{bmatrix}1 & 0\end{bmatrix},\ D = 0
 ```
 Eigenvalues of $`F`$ (triangular): $`1`$ and $`2`$. Neither is strictly inside the unit circle: $`z = 2`$ is unstable, and $`z = 1`$ is on the unit circle (not asymptotically stable).
 
@@ -223,12 +197,11 @@ $`(zI-F)^{-1} = \dfrac{1}{(z-1)(z-2)}\begin{bmatrix} z-2 & 0\\ \tfrac12 & z-1\en
 
 **Step 2.**
 ```math
-W(z) = \begin{bmatrix}1&0\end{bmatrix}\frac{1}{(z-1)(z-2)}\begin{bmatrix} z-2 & 0\\ \tfrac12 & z-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}
-= \frac{z-2}{(z-1)(z-2)} = \frac{1}{z-1}
+W(z) = \begin{bmatrix}1&0\end{bmatrix}\frac{1}{(z-1)(z-2)}\begin{bmatrix} z-2 & 0\\ \tfrac12 & z-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix} = \frac{z-2}{(z-1)(z-2)} = \frac{1}{z-1}
 ```
 A single pole at $`z = 1`$: not asymptotically stable.
 
-The factor $`(z - 2)`$ **cancels**. The unstable eigenvalue $`2`$ doesn't show up in the TF. Here's why: $`y = x_1`$, and $`x_1`$ evolves on its own ($`x_1(t+1) = x_1(t) + u(t)`$) without ever being influenced by $`x_2`$. So $`x_2`$, and its mode $`2^t`$, never reaches the output: it is **unobservable**. You can check with the observability matrix $`O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}1&0\\1&0\end{bmatrix}`$, which has rank $`1 < 2`$. The reachability matrix $`R = [G\ \ FG] = \begin{bmatrix}1&1\\1&\tfrac52\end{bmatrix}`$ has $`\det = \tfrac32 \neq 0`$, so the system *is* fully reachable.
+The factor $`(z - 2)`$ **cancels**. The unstable eigenvalue $`2`$ doesn't show up in the TF. Here's why: $`y = x_1`$, and $`x_1`$ evolves on its own ($`x_1(t+1) = x_1(t) + u(t)`$) without ever being influenced by $`x_2`$. So $`x_2`$, and its mode $`2^t`$, never reaches the output: it is **unobservable**. You can check with the observability matrix $`O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}1&0\\1&0\end{bmatrix}`$, which has rank $`1 \lt 2`$. The reachability matrix $`R = [G\ \ FG] = \begin{bmatrix}1&1\\1&\tfrac52\end{bmatrix}`$ has $`\det = \tfrac32 \neq 0`$, so the system *is* fully reachable.
 
 ### Internal vs. external representations
 
@@ -248,17 +221,9 @@ Problem: the realization is **not unique**; there are infinitely many equivalent
 ```math
 W(z) = \frac{b_1 z^{n-1} + b_2 z^{n-2} + \dots + b_n}{z^n + a_1 z^{n-1} + \dots + a_n}
 ```
-(order $`n`$ = denominator degree; the leading coefficient of the denominator can always be made 1; strictly proper ⇒ numerator degree $`< n`$):
+(order $`n`$ = denominator degree; the leading coefficient of the denominator can always be made 1; strictly proper ⇒ numerator degree $`\lt n`$):
 ```math
-F = \begin{bmatrix}
-0 & 1 & 0 & \cdots & 0\\
-0 & 0 & 1 & \cdots & 0\\
-\vdots & & & \ddots & \vdots\\
-0 & 0 & \cdots & 0 & 1\\
--a_n & -a_{n-1} & \cdots & -a_2 & -a_1
-\end{bmatrix},\quad
-G = \begin{bmatrix}0\\0\\\vdots\\0\\1\end{bmatrix},\quad
-H = \begin{bmatrix} b_n & b_{n-1} & \cdots & b_1\end{bmatrix},\quad D = 0
+F = \begin{bmatrix} 0 & 1 & 0 & \cdots & 0\\ 0 & 0 & 1 & \cdots & 0\\ \vdots & & & \ddots & \vdots\\ 0 & 0 & \cdots & 0 & 1\\ -a_n & -a_{n-1} & \cdots & -a_2 & -a_1 \end{bmatrix},\quad G = \begin{bmatrix}0\\0\\\vdots\\0\\1\end{bmatrix},\quad H = \begin{bmatrix} b_n & b_{n-1} & \cdots & b_1\end{bmatrix},\quad D = 0
 ```
 
 How to remember it: the **last row of $`F`$** holds the denominator coefficients, *negated and in reverse order*. $`H`$ holds the numerator coefficients in reverse order. $`G`$ is the last unit vector. The form is always reachable by construction. It is observable if and only if numerator and denominator have no common roots.
@@ -266,13 +231,10 @@ How to remember it: the **last row of $`F`$** holds the denominator coefficients
 ### Example: realization of a strictly proper TF ($`n = 3`$)
 
 ```math
-W(z) = \frac{2z^2 + \tfrac12 z + \tfrac14}{z^3 + \tfrac14 z^2 + \tfrac13 z + \tfrac15}
-\quad\Rightarrow\quad a_1 = \tfrac14,\ a_2 = \tfrac13,\ a_3 = \tfrac15;\quad b_1 = 2,\ b_2 = \tfrac12,\ b_3 = \tfrac14
+W(z) = \frac{2z^2 + \tfrac12 z + \tfrac14}{z^3 + \tfrac14 z^2 + \tfrac13 z + \tfrac15} \quad\Rightarrow\quad a_1 = \tfrac14,\ a_2 = \tfrac13,\ a_3 = \tfrac15;\quad b_1 = 2,\ b_2 = \tfrac12,\ b_3 = \tfrac14
 ```
 ```math
-F = \begin{bmatrix} 0&1&0\\0&0&1\\ -\tfrac15 & -\tfrac13 & -\tfrac14\end{bmatrix},\quad
-G = \begin{bmatrix}0\\0\\1\end{bmatrix},\quad
-H = \begin{bmatrix}\tfrac14 & \tfrac12 & 2\end{bmatrix},\quad D = 0
+F = \begin{bmatrix} 0&1&0\\0&0&1\\ -\tfrac15 & -\tfrac13 & -\tfrac14\end{bmatrix},\quad G = \begin{bmatrix}0\\0\\1\end{bmatrix},\quad H = \begin{bmatrix}\tfrac14 & \tfrac12 & 2\end{bmatrix},\quad D = 0
 ```
 Order $`n = 3`$; strictly proper (numerator degree 2 < 3). This is *one* possible realization.
 
@@ -295,13 +257,11 @@ Write $`W(z) = \sum_{t\ge0}\omega(t)z^{-t}`$. The coefficients of the division *
 W(z) = \frac{z^{-1}}{1 - \tfrac12 z^{-1}} = 0 + 1\,z^{-1} + \tfrac12 z^{-2} + \tfrac14 z^{-3} + \tfrac18 z^{-4} + \tfrac1{16}z^{-5} + \dots
 ```
 ```math
-y(t) = 0\cdot u(t) + 1\cdot u(t-1) + \tfrac12 u(t-2) + \tfrac14 u(t-3) + \dots,\qquad
-\text{I.R.} = \{0,\ 1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\ \tfrac1{16},\ \dots\}
+y(t) = 0\cdot u(t) + 1\cdot u(t-1) + \tfrac12 u(t-2) + \tfrac14 u(t-3) + \dots,\qquad \text{I.R.} = \{0,\ 1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\ \tfrac1{16},\ \dots\}
 ```
-More elegant: use the geometric series $`\sum_{k=0}^\infty a^k = \dfrac{1}{1-a}`$ (for $`|a| < 1`$):
+More elegant: use the geometric series $`\sum_{k=0}^\infty a^k = \dfrac{1}{1-a}`$ (for $`|a| \lt 1`$):
 ```math
-W(z) = z^{-1}\cdot\frac{1}{1 - \tfrac12 z^{-1}} = z^{-1}\sum_{k=0}^\infty\big(\tfrac12 z^{-1}\big)^k
-\;\Rightarrow\; \omega(t) = \big(\tfrac12\big)^{t-1}\ (t\ge1),\quad \omega(0) = 0
+W(z) = z^{-1}\cdot\frac{1}{1 - \tfrac12 z^{-1}} = z^{-1}\sum_{k=0}^\infty\big(\tfrac12 z^{-1}\big)^k \;\Rightarrow\; \omega(t) = \big(\tfrac12\big)^{t-1}\ (t\ge1),\quad \omega(0) = 0
 ```
 
 In general, for a first-order system $`W(z) = \dfrac{b\,z^{-1}}{1 - a z^{-1}}`$ you get $`\omega(t) = b\,a^{t-1}`$ for $`t\ge1`$. Check with the SS formula: $`F = a, G = 1, H = b`$ gives $`HF^{t-1}G = b\,a^{t-1}`$ ✓.
@@ -317,7 +277,7 @@ FIR = moving average (MA) of the input; IIR = has an autoregressive (AR) part. A
 
 ### #3 (IR) → #2 (TF)
 
-Definition: for a discrete-time signal $`s(t)`$ with $`s(t) = 0`$ for $`t < 0`$, the **Z-transform** is
+Definition: for a discrete-time signal $`s(t)`$ with $`s(t) = 0`$ for $`t \lt 0`$, the **Z-transform** is
 ```math
 \mathcal Z\big(s(t)\big) = \sum_{t=0}^{+\infty} s(t)\,z^{-t}
 ```
@@ -335,18 +295,14 @@ This is why IR → TF/SS is "the hard direction". A *measured* I.R. is finite an
 
 With $`D = 0`$ and zero initial conditions $`x(0) = 0`$, simulate:
 ```math
-\begin{aligned}
-x(1) &= Gu(0) & y(1) &= HGu(0)\\
-x(2) &= FGu(0) + Gu(1) & y(2) &= HFGu(0) + HGu(1)\\
-x(3) &= F^2Gu(0) + FGu(1) + Gu(2) & y(3) &= HF^2Gu(0) + HFGu(1) + HGu(2)
-\end{aligned}
+\begin{aligned} x(1) &= Gu(0) & y(1) &= HGu(0)\\ x(2) &= FGu(0) + Gu(1) & y(2) &= HFGu(0) + HGu(1)\\ x(3) &= F^2Gu(0) + FGu(1) + Gu(2) & y(3) &= HF^2Gu(0) + HFGu(1) + HGu(2) \end{aligned}
 ```
 Generalising:
 ```math
 y(t) = 0\cdot u(t) + \underbrace{HG}_{\omega(1)}u(t-1) + \underbrace{HFG}_{\omega(2)}u(t-2) + \underbrace{HF^2G}_{\omega(3)}u(t-3) + \dots
 ```
 ```math
-\boxed{\omega(t) = \begin{cases} 0 & t \le 0\\ HF^{t-1}G & t > 0\end{cases}}
+\boxed{\omega(t) = \begin{cases} 0 & t \le 0\\ HF^{t-1}G & t \gt 0\end{cases}}
 ```
 
 **Learn this derivation by heart**: it is a classic theory question. The numbers $`\omega(t) = HF^{t-1}G`$ are called the **Markov parameters** of the system. They don't depend on the choice of state coordinates: $`H T^{-1}(TFT^{-1})^{t-1}TG = HF^{t-1}G`$.
@@ -394,11 +350,10 @@ From $`x(0) = 0`$: $`x(n) = F^{n-1}Gu(0) + \dots + FGu(n-2) + Gu(n-1) = \mathcal
 ### Example: two-state system (not observable)
 
 ```math
-\begin{cases} x_1(t+1) = \tfrac12 x_1(t)\\ x_2(t+1) = \tfrac13 x_2(t) + u(t)\\ y(t) = \tfrac14 x_1(t)\end{cases}
-\qquad F = \begin{bmatrix}\tfrac12&0\\0&\tfrac13\end{bmatrix},\ G = \begin{bmatrix}0\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 & 0\end{bmatrix},\ D = 0
+\begin{cases} x_1(t+1) = \tfrac12 x_1(t)\\ x_2(t+1) = \tfrac13 x_2(t) + u(t)\\ y(t) = \tfrac14 x_1(t)\end{cases} \qquad F = \begin{bmatrix}\tfrac12&0\\0&\tfrac13\end{bmatrix},\ G = \begin{bmatrix}0\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 & 0\end{bmatrix},\ D = 0
 ```
 ```math
-\mathcal O = \begin{bmatrix} H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 & 0\\ \tfrac18 & 0\end{bmatrix},\quad \operatorname{rank}(\mathcal O) = 1 < 2 \Rightarrow \text{NOT observable.}
+\mathcal O = \begin{bmatrix} H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 & 0\\ \tfrac18 & 0\end{bmatrix},\quad \operatorname{rank}(\mathcal O) = 1 \lt 2 \Rightarrow \text{NOT observable.}
 ```
 Block diagram: $`u`$ only drives $`x_2`$, the output only reads $`x_1`$, and the two blocks are not connected.
 
@@ -408,8 +363,7 @@ The TF is $`W(z) = H(zI-F)^{-1}G = 0`$: the input has no effect on the output at
 
 Second system: $`x_1(t+1) = \tfrac12 x_1(t) + \tfrac16 x_2(t)`$, everything else unchanged, so
 ```math
-F = \begin{bmatrix}\tfrac12 & \tfrac16\\ 0 & \tfrac13\end{bmatrix},\quad
-\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 & 0\\ \tfrac18 & \tfrac1{24}\end{bmatrix},\quad \operatorname{rank} = 2 = n \Rightarrow \text{fully observable.}
+F = \begin{bmatrix}\tfrac12 & \tfrac16\\ 0 & \tfrac13\end{bmatrix},\quad \mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 & 0\\ \tfrac18 & \tfrac1{24}\end{bmatrix},\quad \operatorname{rank} = 2 = n \Rightarrow \text{fully observable.}
 ```
 
 ### Same example: controllability
@@ -417,7 +371,7 @@ F = \begin{bmatrix}\tfrac12 & \tfrac16\\ 0 & \tfrac13\end{bmatrix},\quad
 | | First system ($`F = \operatorname{diag}(\tfrac12, \tfrac13)`$) | Second system ($`F = \begin{bmatrix}\tfrac12&\tfrac16\\0&\tfrac13\end{bmatrix}`$) |
 |---|---|---|
 | $`\mathcal R = [G\ \ FG]`$ | $`\begin{bmatrix}0&0\\1&\tfrac13\end{bmatrix}`$ | $`\begin{bmatrix}0&\tfrac16\\1&\tfrac13\end{bmatrix}`$ |
-| rank | $`1 < 2`$: **NOT fully controllable** | $`2 = n`$: **fully controllable** |
+| rank | $`1 \lt 2`$: **NOT fully controllable** | $`2 = n`$: **fully controllable** |
 
 One coupling term ($`x_2 \to x_1`$) makes the second system both reachable and observable, i.e. **minimal**. Its TF has order 2:
 $`W(z) = H(zI-F)^{-1}G = \dfrac{\tfrac14\cdot\tfrac16}{(z-\tfrac12)(z-\tfrac13)} = \dfrac{1/24}{(z-\tfrac12)(z-\tfrac13)}`$.
@@ -442,12 +396,7 @@ That is why the TF (and the impulse response, and any input/output data) can onl
 
 Built from the I.R. $`\{\omega(1), \omega(2), \dots\}`$ (without $`\omega(0)`$), the **Hankel matrix of order $`n`$** is
 ```math
-\mathcal H_n = \begin{bmatrix}
-\omega(1) & \omega(2) & \omega(3) & \cdots & \omega(n)\\
-\omega(2) & \omega(3) & \omega(4) & \cdots & \omega(n+1)\\
-\vdots & & & \ddots & \vdots\\
-\omega(n) & \omega(n+1) & \omega(n+2) & \cdots & \omega(2n-1)
-\end{bmatrix}\qquad(n\times n)
+\mathcal H_n = \begin{bmatrix} \omega(1) & \omega(2) & \omega(3) & \cdots & \omega(n)\\ \omega(2) & \omega(3) & \omega(4) & \cdots & \omega(n+1)\\ \vdots & & & \ddots & \vdots\\ \omega(n) & \omega(n+1) & \omega(n+2) & \cdots & \omega(2n-1) \end{bmatrix}\qquad(n\times n)
 ```
 It is **constant along the anti-diagonals**: entry $`(i,j)`$ is $`\omega(i+j-1)`$. The last element is $`\omega(2n-1)`$.
 
@@ -455,9 +404,7 @@ It is **constant along the anti-diagonals**: entry $`(i,j)`$ is $`\omega(i+j-1)`
 
 Since $`\omega(i+j-1) = HF^{i+j-2}G = (HF^{i-1})(F^{j-1}G)`$,
 ```math
-\boxed{\mathcal H_n = \mathcal O\cdot\mathcal R},\qquad
-\mathcal O = \begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix}\ (n \text{ block rows}),\quad
-\mathcal R = \begin{bmatrix}G & FG & \cdots & F^{n-1}G\end{bmatrix}\ (n \text{ block columns}).
+\boxed{\mathcal H_n = \mathcal O\cdot\mathcal R},\qquad \mathcal O = \begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix}\ (n \text{ block rows}),\quad \mathcal R = \begin{bmatrix}G & FG & \cdots & F^{n-1}G\end{bmatrix}\ (n \text{ block columns}).
 ```
 **This factorisation is the key step exploited by subspace identification (4SID).**
 
@@ -481,7 +428,7 @@ Build $`\mathcal H_1, \mathcal H_2, \mathcal H_3, \dots`$ with increasing size a
 ```math
 \mathcal H_1 = [\omega(1)],\quad \mathcal H_2 = \begin{bmatrix}\omega(1)&\omega(2)\\\omega(2)&\omega(3)\end{bmatrix},\quad \mathcal H_3 = \dots
 ```
-As long as $`\operatorname{rank}(\mathcal H_k) = k`$ (full rank), keep going. **The first time $`\mathcal H_{n+1}`$ is NOT full rank** ($`\operatorname{rank}(\mathcal H_{n+1}) = n < n+1`$), **STOP: the order of the system is $`n`$.**
+As long as $`\operatorname{rank}(\mathcal H_k) = k`$ (full rank), keep going. **The first time $`\mathcal H_{n+1}`$ is NOT full rank** ($`\operatorname{rank}(\mathcal H_{n+1}) = n \lt n+1`$), **STOP: the order of the system is $`n`$.**
 
 This follows from consequence 1 of the Hankel factorisation: $`\operatorname{rank}\mathcal H_k \le \min(k, n)`$, with equality $`= n`$ for every $`k \ge n`$. If $`\omega(1) = 0`$ (e.g. a system with an extra delay), $`\mathcal H_1`$ already has rank 0. In practice you look at $`\operatorname{rank}\mathcal H_k`$ for large $`k`$ rather than stopping at the first drop.
 
@@ -491,9 +438,7 @@ This follows from consequence 1 of the Hankel factorisation: $`\operatorname{ran
 
 $`\mathcal H_{n+1}`$ is $`(n+1)\times(n+1)`$ with rank $`n`$. Factorise it as
 ```math
-\mathcal H_{n+1} = \mathcal O_{n+1}\,\mathcal R_{n+1},\qquad
-\mathcal O_{n+1} = \begin{bmatrix}H\\HF\\\vdots\\HF^{n}\end{bmatrix}\ \big((n+1)\times n\big),\quad
-\mathcal R_{n+1} = \begin{bmatrix}G & FG & \cdots & F^nG\end{bmatrix}\ \big(n\times(n+1)\big).
+\mathcal H_{n+1} = \mathcal O_{n+1}\,\mathcal R_{n+1},\qquad \mathcal O_{n+1} = \begin{bmatrix}H\\HF\\\vdots\\HF^{n}\end{bmatrix}\ \big((n+1)\times n\big),\quad \mathcal R_{n+1} = \begin{bmatrix}G & FG & \cdots & F^nG\end{bmatrix}\ \big(n\times(n+1)\big).
 ```
 $`\mathcal O_{n+1}`$ and $`\mathcal R_{n+1}`$ are the *extended* observability and controllability matrices (one block more than $`n`$).
 
@@ -511,8 +456,7 @@ Directly from the structure: the first block row of $`\mathcal O`$ is $`H`$, the
 
 Define
 ```math
-\mathcal O_1 = \mathcal O_{n+1}(1\!:\!n,\ :) = \begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix},\qquad
-\mathcal O_2 = \mathcal O_{n+1}(2\!:\!n+1,\ :) = \begin{bmatrix}HF\\HF^2\\\vdots\\HF^{n}\end{bmatrix}.
+\mathcal O_1 = \mathcal O_{n+1}(1\!:\!n,\ :) = \begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix},\qquad \mathcal O_2 = \mathcal O_{n+1}(2\!:\!n+1,\ :) = \begin{bmatrix}HF\\HF^2\\\vdots\\HF^{n}\end{bmatrix}.
 ```
 **Shift-invariance property**: $`\mathcal O_2 = \mathcal O_1\,F`$. Since $`\mathcal O_1`$ is $`n\times n`$ and invertible (the system is observable):
 ```math
@@ -554,12 +498,7 @@ $`\tilde y(t)`$: measured signal; $`\omega(t)`$: clean (true) I.R.; $`\eta(t)`$:
 ### Step 1 (noisy case): build "one shot" the Hankel matrix with ALL the data
 
 ```math
-\tilde{\mathcal H}_{qd} = \begin{bmatrix}
-\tilde y(1) & \tilde y(2) & \cdots & \tilde y(d)\\
-\tilde y(2) & \tilde y(3) & \cdots & \tilde y(d+1)\\
-\vdots & & \ddots & \vdots\\
-\tilde y(q) & \tilde y(q+1) & \cdots & \tilde y(q+d-1)
-\end{bmatrix}\in\mathbb R^{q\times d}
+\tilde{\mathcal H}_{qd} = \begin{bmatrix} \tilde y(1) & \tilde y(2) & \cdots & \tilde y(d)\\ \tilde y(2) & \tilde y(3) & \cdots & \tilde y(d+1)\\ \vdots & & \ddots & \vdots\\ \tilde y(q) & \tilde y(q+1) & \cdots & \tilde y(q+d-1) \end{bmatrix}\in\mathbb R^{q\times d}
 ```
 **Choice of $`q`$ and $`d`$**
 - The last sample used is $`\tilde y(q+d-1)`$. To use all the data: $`q + d - 1 = N \Rightarrow d = N - q + 1`$.
@@ -580,11 +519,7 @@ This is the key difference from the noise-free case: instead of the *smallest* H
 ### SVD of the Hankel matrix: singular values
 
 ```math
-\tilde\Sigma = \begin{bmatrix}
-\sigma_1 & & & 0 & \cdots & 0\\
-& \ddots & & \vdots & & \vdots\\
-& & \sigma_q & 0 & \cdots & 0
-\end{bmatrix}\quad(q < d)
+\tilde\Sigma = \begin{bmatrix} \sigma_1 & & & 0 & \cdots & 0\\ & \ddots & & \vdots & & \vdots\\ & & \sigma_q & 0 & \cdots & 0 \end{bmatrix}\quad(q \lt d)
 ```
 - The singular values are real, non-negative, and sorted in decreasing order.
 - **Interpretation**: the SVD is a form of "diagonalisation" for rectangular matrices.
@@ -628,22 +563,21 @@ Splitting $`\hat S`$ evenly between the two factors is a common, "balanced" choi
 ### Step 5: extract $`\hat H`$, $`\hat G`$, $`\hat F`$ from $`\hat{\mathcal O}`$ and $`\hat{\mathcal R}`$
 
 ```math
-\hat{\mathcal O} = \begin{bmatrix}\hat H\\ \hat H\hat F\\ \vdots\\ \hat H\hat F^{q-1}\end{bmatrix}\in\mathbb R^{q\times n},\qquad
-\hat{\mathcal R} = \begin{bmatrix}\hat G & \hat F\hat G & \cdots & \hat F^{d-1}\hat G\end{bmatrix}\in\mathbb R^{n\times d}
+\hat{\mathcal O} = \begin{bmatrix}\hat H\\ \hat H\hat F\\ \vdots\\ \hat H\hat F^{q-1}\end{bmatrix}\in\mathbb R^{q\times n},\qquad \hat{\mathcal R} = \begin{bmatrix}\hat G & \hat F\hat G & \cdots & \hat F^{d-1}\hat G\end{bmatrix}\in\mathbb R^{n\times d}
 ```
 - $`\hat H = \hat{\mathcal O}(1,:)`$ (first row); $`\hat G = \hat{\mathcal R}(:,1)`$ (first column).
 - $`\hat{\mathcal O}_1 = \hat{\mathcal O}(1\!:\!q-1,\ :)`$, $`\hat{\mathcal O}_2 = \hat{\mathcal O}(2\!:\!q,\ :)`$, both $`(q-1)\times n`$.
-- **Shift invariance**: $`\hat{\mathcal O}_1\hat F = \hat{\mathcal O}_2`$. But $`\hat{\mathcal O}_1`$ is now **rectangular** ($`(q-1)\times n`$ with $`q-1 > n`$), so it has no ordinary inverse. → We need to solve an *overdetermined* linear system (least squares, below).
+- **Shift invariance**: $`\hat{\mathcal O}_1\hat F = \hat{\mathcal O}_2`$. But $`\hat{\mathcal O}_1`$ is now **rectangular** ($`(q-1)\times n`$ with $`q-1 \gt n`$), so it has no ordinary inverse. → We need to solve an *overdetermined* linear system (least squares, below).
 
 ### Remark: solutions of $`Ax = b`$ (cases 1 and 2)
 
 $`A\in\mathbb R^{h\times n}`$, $`x\in\mathbb R^n`$, $`b\in\mathbb R^h`$.
-1. **Underdetermined** ($`h < n`$): more unknowns than equations. If $`A`$ has full row rank, there are **infinitely many** solutions (for every $`b`$).
+1. **Underdetermined** ($`h \lt n`$): more unknowns than equations. If $`A`$ has full row rank, there are **infinitely many** solutions (for every $`b`$).
 2. **Square** ($`h = n`$): if $`\det A \ne 0`$, there is a **unique** solution $`x = A^{-1}b`$.
 
 ### Case 3: overdetermined system → least squares
 
-3. **Overdetermined** ($`h > n`$, typically $`h\gg n`$): more equations than unknowns, and in general **no exact solution**.
+3. **Overdetermined** ($`h \gt n`$, typically $`h\gg n`$): more equations than unknowns, and in general **no exact solution**.
 
 Approximate solution by **least squares**: $`\min_x \|Ax - b\|_2^2`$. Setting the gradient to zero gives the **normal equations**
 ```math
@@ -657,9 +591,7 @@ Derivation: $`J(x) = (Ax - b)^\top(Ax - b)`$, $`\nabla J = 2A^\top(Ax - b) = 0`$
 
 Multiply on the left by $`\hat{\mathcal O}_1^\top`$ (this makes the matrix in front of $`F`$ square, $`n\times n`$):
 ```math
-\hat{\mathcal O}_1^\top\hat{\mathcal O}_1\,F = \hat{\mathcal O}_1^\top\hat{\mathcal O}_2
-\quad\Longrightarrow\quad
-\boxed{\hat F = \big(\hat{\mathcal O}_1^\top\hat{\mathcal O}_1\big)^{-1}\hat{\mathcal O}_1^\top\,\hat{\mathcal O}_2}
+\hat{\mathcal O}_1^\top\hat{\mathcal O}_1\,F = \hat{\mathcal O}_1^\top\hat{\mathcal O}_2 \quad\Longrightarrow\quad \boxed{\hat F = \big(\hat{\mathcal O}_1^\top\hat{\mathcal O}_1\big)^{-1}\hat{\mathcal O}_1^\top\,\hat{\mathcal O}_2}
 ```
 
 This is the least-squares solution of $`\hat{\mathcal O}_1 F \approx \hat{\mathcal O}_2`$, column by column: we pick the $`F`$ that minimises $`\|\hat{\mathcal O}_1F - \hat{\mathcal O}_2\|_F^2`$. In MATLAB, `F = O1 \ O2` or `F = pinv(O1)*O2`. When $`q - 1 = n`$ it reduces to $`\hat F = \hat{\mathcal O}_1^{-1}\hat{\mathcal O}_2`$ (noise-free case).
@@ -667,9 +599,7 @@ This is the least-squares solution of $`\hat{\mathcal O}_1 F \approx \hat{\mathc
 ### Result: a black-box state-space model estimated from a noisy I.R.
 
 ```math
-\begin{cases}x(t+1) = \hat F x(t) + \hat G u(t)\\ y(t) = \hat H x(t)\end{cases}
-\quad\Longrightarrow\quad
-\hat W(z) = \hat H(zI - \hat F)^{-1}\hat G
+\begin{cases}x(t+1) = \hat F x(t) + \hat G u(t)\\ y(t) = \hat H x(t)\end{cases} \quad\Longrightarrow\quad \hat W(z) = \hat H(zI - \hat F)^{-1}\hat G
 ```
 - This is the **basic 4SID algorithm**, which requires an impulse-response experiment.
 - 4SID can be extended to **any type of experiment** (inputs: step, white noise, PRBS, ...).
@@ -689,9 +619,7 @@ This is the least-squares solution of $`\hat{\mathcal O}_1 F \approx \hat{\mathc
 
 In general a rank reduction can be done in many ways. Example:
 ```math
-\underbrace{\begin{bmatrix}2&5&3&6&5\\5&3&6&5&7\\3&6&5&7&1\end{bmatrix}}_{\text{rank } 3}
-= \underbrace{\begin{bmatrix}1&0&0&0&0\\0&1&0&0&0\\0&0&0&0&0\end{bmatrix}}_{\text{rank } 2}
-+ \underbrace{\begin{bmatrix}1&5&3&6&5\\5&2&6&5&7\\3&6&5&7&1\end{bmatrix}}_{\text{residual}}
+\underbrace{\begin{bmatrix}2&5&3&6&5\\5&3&6&5&7\\3&6&5&7&1\end{bmatrix}}_{\text{rank } 3} = \underbrace{\begin{bmatrix}1&0&0&0&0\\0&1&0&0&0\\0&0&0&0&0\end{bmatrix}}_{\text{rank } 2} + \underbrace{\begin{bmatrix}1&5&3&6&5\\5&2&6&5&7\\3&6&5&7&1\end{bmatrix}}_{\text{residual}}
 ```
 This *is* a rank-2 reduction, but **not an optimal one**: the residual is huge.
 
@@ -732,13 +660,11 @@ Block scheme: $`u \to [x_1`$ loop with gain $`\tfrac12] \to x_1 \to [x_2`$ loop 
 
 By visual inspection both look fine. Formal check:
 ```math
-\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}0&1\\1&\tfrac14\end{bmatrix}\ (\text{rank } 2 \Rightarrow \text{fully observable}),\qquad
-\mathcal R = [G\ \ FG] = \begin{bmatrix}1&\tfrac12\\0&1\end{bmatrix}\ (\text{rank } 2 \Rightarrow \text{fully controllable})
+\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}0&1\\1&\tfrac14\end{bmatrix}\ (\text{rank } 2 \Rightarrow \text{fully observable}),\qquad \mathcal R = [G\ \ FG] = \begin{bmatrix}1&\tfrac12\\0&1\end{bmatrix}\ (\text{rank } 2 \Rightarrow \text{fully controllable})
 ```
 Extended matrices with 3 blocks:
 ```math
-\mathcal O_3 = \begin{bmatrix}H\\HF\\HF^2\end{bmatrix} = \begin{bmatrix}0&1\\1&\tfrac14\\ \tfrac34 & \tfrac1{16}\end{bmatrix},\qquad
-\mathcal R_3 = [G\ \ FG\ \ F^2G] = \begin{bmatrix}1&\tfrac12&\tfrac14\\0&1&\tfrac34\end{bmatrix}
+\mathcal O_3 = \begin{bmatrix}H\\HF\\HF^2\end{bmatrix} = \begin{bmatrix}0&1\\1&\tfrac14\\ \tfrac34 & \tfrac1{16}\end{bmatrix},\qquad \mathcal R_3 = [G\ \ FG\ \ F^2G] = \begin{bmatrix}1&\tfrac12&\tfrac14\\0&1&\tfrac34\end{bmatrix}
 ```
 
 ### Transfer function from $`u`$ to $`y`$
@@ -770,9 +696,7 @@ Strictly proper with relative degree 2: a **two-step delay**, so the first nonze
 ### Hankel matrices of increasing size → system order
 
 ```math
-\mathcal H_1 = [0]\ (\text{rank } 0),\quad
-\mathcal H_2 = \begin{bmatrix}0&1\\1&\tfrac34\end{bmatrix}\ (\det = -1,\ \text{rank } 2),\quad
-\mathcal H_3 = \begin{bmatrix}0&1&\tfrac34\\1&\tfrac34&\tfrac7{16}\\\tfrac34&\tfrac7{16}&\tfrac{15}{64}\end{bmatrix}\ (\text{rank } 2 < 3)
+\mathcal H_1 = [0]\ (\text{rank } 0),\quad \mathcal H_2 = \begin{bmatrix}0&1\\1&\tfrac34\end{bmatrix}\ (\det = -1,\ \text{rank } 2),\quad \mathcal H_3 = \begin{bmatrix}0&1&\tfrac34\\1&\tfrac34&\tfrac7{16}\\\tfrac34&\tfrac7{16}&\tfrac{15}{64}\end{bmatrix}\ (\text{rank } 2 \lt 3)
 ```
 The rank reaches 2 and **stays at 2** when the size grows: **$`n = 2`$**. Factorisation: $`\mathcal H_3 = \mathcal O_3\mathcal R_3`$.
 

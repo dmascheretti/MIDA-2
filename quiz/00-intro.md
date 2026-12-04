@@ -21,7 +21,7 @@ Guide chapter: [`guide/00-intro.md`](../guide/00-intro.md)
 
 <details><summary>Answer</summary>
 
-$`\lambda = \dfrac{v - \omega R}{v}`$ (braking). $`\lambda = 0`$: free-rolling wheel ($`\omega R = v`$). $`\lambda = 1`$: locked wheel ($`\omega = 0`$, $`v > 0`$).
+$`\lambda = \dfrac{v - \omega R}{v}`$ (braking). $`\lambda = 0`$: free-rolling wheel ($`\omega R = v`$). $`\lambda = 1`$: locked wheel ($`\omega = 0`$, $`v \gt 0`$).
 
 </details>
 

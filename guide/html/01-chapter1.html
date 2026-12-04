@@ -332,10 +332,10 @@ Du</span></td>
 <tr class="even">
 <td>Asymptotic stability</td>
 <td>all eigenvalues of <span class="math inline">A</span> have <span
-class="math inline">\operatorname{Re}(\lambda) &lt; 0</span> (open left
+class="math inline">\operatorname{Re}(\lambda) \lt 0</span> (open left
 half-plane)</td>
 <td>all eigenvalues of <span class="math inline">F</span> have <span
-class="math inline">\lvert\lambda\rvert &lt; 1</span> (strictly inside
+class="math inline">\lvert\lambda\rvert \lt 1</span> (strictly inside
 the unit circle)</td>
 </tr>
 </tbody>
@@ -343,7 +343,7 @@ the unit circle)</td>
 <p>In discrete time, the free motion is <span class="math inline">x(t) =
 F^t x(0)</span>. Each mode behaves like <span
 class="math inline">\lambda^t</span>, which goes to 0 if and only if
-<span class="math inline">|\lambda| &lt; 1</span>. The map <span
+<span class="math inline">|\lambda| \lt 1</span>. The map <span
 class="math inline">z = e^{s\Delta}</span> (sampling with period <span
 class="math inline">\Delta</span>) sends the left half-plane into the
 unit disc. That is why the two conditions correspond.</p>
@@ -359,7 +359,7 @@ non-uniqueness of the SS representation</h3>
 \tfrac12\end{bmatrix},\ D = 0</span> <span class="math inline">F</span>
 is lower triangular, so its eigenvalues are <span
 class="math inline">\tfrac12</span> and <span
-class="math inline">2</span>. Since <span class="math inline">|2| &gt;
+class="math inline">2</span>. Since <span class="math inline">|2| \gt
 1</span>, the system is <strong>unstable</strong>.</p>
 <p><strong>Remark: the state-space representation is not
 unique.</strong> For any invertible <span
@@ -608,7 +608,7 @@ class="math inline">2^t</span>, never reaches the output: it is
 <strong>unobservable</strong>. You can check with the observability
 matrix <span class="math inline">O = \begin{bmatrix}H\\HF\end{bmatrix} =
 \begin{bmatrix}1&amp;0\\1&amp;0\end{bmatrix}</span>, which has rank
-<span class="math inline">1 &lt; 2</span>. The reachability matrix <span
+<span class="math inline">1 \lt 2</span>. The reachability matrix <span
 class="math inline">R = [G\ \ FG] =
 \begin{bmatrix}1&amp;1\\1&amp;\tfrac52\end{bmatrix}</span> has <span
 class="math inline">\det = \tfrac32 \neq 0</span>, so the system
@@ -646,7 +646,7 @@ strictly proper SISO TF <span class="math display">W(z) = \frac{b_1
 z^{n-1} + b_2 z^{n-2} + \dots + b_n}{z^n + a_1 z^{n-1} + \dots +
 a_n}</span> (order <span class="math inline">n</span> = denominator
 degree; the leading coefficient of the denominator can always be made 1;
-strictly proper ⇒ numerator degree <span class="math inline">&lt;
+strictly proper ⇒ numerator degree <span class="math inline">\lt
 n</span>): <span class="math display">F = \begin{bmatrix} 0 &amp; 1
 &amp; 0 &amp; \cdots &amp; 0\\ 0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0\\
 \vdots &amp; &amp; &amp; \ddots &amp; \vdots\\ 0 &amp; 0 &amp; \cdots
@@ -709,7 +709,7 @@ class="math inline">z^{-1}</span>).</p>
 \dots,\qquad \text{I.R.} = \{0,\ 1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\
 \tfrac1{16},\ \dots\}</span> More elegant: use the geometric series
 <span class="math inline">\sum_{k=0}^\infty a^k = \dfrac{1}{1-a}</span>
-(for <span class="math inline">|a| &lt; 1</span>): <span
+(for <span class="math inline">|a| \lt 1</span>): <span
 class="math display">W(z) = z^{-1}\cdot\frac{1}{1 - \tfrac12 z^{-1}} =
 z^{-1}\sum_{k=0}^\infty\big(\tfrac12 z^{-1}\big)^k \;\Rightarrow\;
 \omega(t) = \big(\tfrac12\big)^{t-1}\ (t\ge1),\quad \omega(0) =
@@ -748,7 +748,7 @@ is a "truncated impulse response" model. This idea comes back in chapter
 <h3 id="3-ir--2-tf">#3 (IR) → #2 (TF)</h3>
 <p>Definition: for a discrete-time signal <span
 class="math inline">s(t)</span> with <span class="math inline">s(t) =
-0</span> for <span class="math inline">t &lt; 0</span>, the
+0</span> for <span class="math inline">t \lt 0</span>, the
 <strong>Z-transform</strong> is <span class="math display">\mathcal
 Z\big(s(t)\big) = \sum_{t=0}^{+\infty} s(t)\,z^{-t}</span> (it is a
 function of <span class="math inline">z</span>, not of <span
@@ -776,7 +776,7 @@ class="math display">y(t) = 0\cdot u(t) +
 \underbrace{HG}_{\omega(1)}u(t-1) + \underbrace{HFG}_{\omega(2)}u(t-2) +
 \underbrace{HF^2G}_{\omega(3)}u(t-3) + \dots</span> <span
 class="math display">\boxed{\omega(t) = \begin{cases} 0 &amp; t \le 0\\
-HF^{t-1}G &amp; t &gt; 0\end{cases}}</span></p>
+HF^{t-1}G &amp; t \gt 0\end{cases}}</span></p>
 <p><strong>Learn this derivation by heart</strong>: it is a classic
 theory question. The numbers <span class="math inline">\omega(t) =
 HF^{t-1}G</span> are called the <strong>Markov parameters</strong> of
@@ -869,7 +869,7 @@ G = \begin{bmatrix}0\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 &amp;
 0\end{bmatrix},\ D = 0</span> <span class="math display">\mathcal O =
 \begin{bmatrix} H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 &amp; 0\\
 \tfrac18 &amp; 0\end{bmatrix},\quad \operatorname{rank}(\mathcal O) = 1
-&lt; 2 \Rightarrow \text{NOT observable.}</span> Block diagram: <span
+\lt 2 \Rightarrow \text{NOT observable.}</span> Block diagram: <span
 class="math inline">u</span> only drives <span
 class="math inline">x_2</span>, the output only reads <span
 class="math inline">x_1</span>, and the two blocks are not
@@ -911,7 +911,7 @@ class="math inline">\begin{bmatrix}0&amp;\tfrac16\\1&amp;\tfrac13\end{bmatrix}</
 </tr>
 <tr class="even">
 <td>rank</td>
-<td><span class="math inline">1 &lt; 2</span>: <strong>NOT fully
+<td><span class="math inline">1 \lt 2</span>: <strong>NOT fully
 controllable</strong></td>
 <td><span class="math inline">2 = n</span>: <strong>fully
 controllable</strong></td>
@@ -1008,8 +1008,8 @@ class="math display">\mathcal H_1 = [\omega(1)],\quad \mathcal H_2 =
 class="math inline">\operatorname{rank}(\mathcal H_k) = k</span> (full
 rank), keep going. <strong>The first time <span
 class="math inline">\mathcal H_{n+1}</span> is NOT full rank</strong>
-(<span class="math inline">\operatorname{rank}(\mathcal H_{n+1}) = n
-&lt; n+1</span>), <strong>STOP: the order of the system is <span
+(<span class="math inline">\operatorname{rank}(\mathcal H_{n+1}) = n \lt
+n+1</span>), <strong>STOP: the order of the system is <span
 class="math inline">n</span>.</strong></p>
 <p>This follows from consequence 1 of the Hankel factorisation: <span
 class="math inline">\operatorname{rank}\mathcal H_k \le \min(k,
@@ -1201,7 +1201,7 @@ matrix: singular values</h3>
 <p><span class="math display">\tilde\Sigma = \begin{bmatrix} \sigma_1
 &amp; &amp; &amp; 0 &amp; \cdots &amp; 0\\ &amp; \ddots &amp; &amp;
 \vdots &amp; &amp; \vdots\\ &amp; &amp; \sigma_q &amp; 0 &amp; \cdots
-&amp; 0 \end{bmatrix}\quad(q &lt; d)</span></p>
+&amp; 0 \end{bmatrix}\quad(q \lt d)</span></p>
 <ul>
 <li>The singular values are real, non-negative, and sorted in decreasing
 order.</li>
@@ -1312,7 +1312,7 @@ class="math inline">(q-1)\times n</span>.</li>
 class="math inline">\hat{\mathcal O}_1\hat F = \hat{\mathcal
 O}_2</span>. But <span class="math inline">\hat{\mathcal O}_1</span> is
 now <strong>rectangular</strong> (<span class="math inline">(q-1)\times
-n</span> with <span class="math inline">q-1 &gt; n</span>), so it has no
+n</span> with <span class="math inline">q-1 \gt n</span>), so it has no
 ordinary inverse. → We need to solve an <em>overdetermined</em> linear
 system (least squares, below).</li>
 </ul>
@@ -1322,7 +1322,7 @@ system (least squares, below).</li>
 class="math inline">x\in\mathbb R^n</span>, <span
 class="math inline">b\in\mathbb R^h</span>.</p>
 <ol type="1">
-<li><strong>Underdetermined</strong> (<span class="math inline">h &lt;
+<li><strong>Underdetermined</strong> (<span class="math inline">h \lt
 n</span>): more unknowns than equations. If <span
 class="math inline">A</span> has full row rank, there are
 <strong>infinitely many</strong> solutions (for every <span
@@ -1335,7 +1335,7 @@ A^{-1}b</span>.</li>
 <h3 id="case-3-overdetermined-system--least-squares">Case 3:
 overdetermined system → least squares</h3>
 <ol start="3" type="1">
-<li><strong>Overdetermined</strong> (<span class="math inline">h &gt;
+<li><strong>Overdetermined</strong> (<span class="math inline">h \gt
 n</span>, typically <span class="math inline">h\gg n</span>): more
 equations than unknowns, and in general <strong>no exact
 solution</strong>.</li>
@@ -1532,7 +1532,7 @@ matrices of increasing size → system order</h3>
 \mathcal H_2 = \begin{bmatrix}0&amp;1\\1&amp;\tfrac34\end{bmatrix}\
 (\det = -1,\ \text{rank } 2),\quad \mathcal H_3 =
 \begin{bmatrix}0&amp;1&amp;\tfrac34\\1&amp;\tfrac34&amp;\tfrac7{16}\\\tfrac34&amp;\tfrac7{16}&amp;\tfrac{15}{64}\end{bmatrix}\
-(\text{rank } 2 &lt; 3)</span> The rank reaches 2 and <strong>stays at
+(\text{rank } 2 \lt 3)</span> The rank reaches 2 and <strong>stays at
 2</strong> when the size grows: <strong><span class="math inline">n =
 2</span></strong>. Factorisation: <span class="math inline">\mathcal H_3
 = \mathcal O_3\mathcal R_3</span>.</p>

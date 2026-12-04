@@ -270,7 +270,7 @@ the unit circle?</p>
 
 <p>With an <strong>all-pass filter</strong>: replace the factor <span
 class="math inline">(1 + cz^{-1})</span>, <span class="math inline">|c|
-&gt; 1</span>, by <span class="math inline">(1 + \tfrac1cz^{-1})</span>
+\gt 1</span>, by <span class="math inline">(1 + \tfrac1cz^{-1})</span>
 and multiply the noise variance by <span class="math inline">c^2</span>.
 Example: <span class="math inline">1 + 2z^{-1}</span> with <span
 class="math inline">\lambda^2</span> → <span class="math inline">1 +
@@ -461,7 +461,7 @@ equals</p>
 
 <p><strong>(c)</strong>. For an MA(<span class="math inline">m</span>),
 <span class="math inline">\gamma_y(\tau) = 0</span> for <span
-class="math inline">|\tau| &gt; m</span>.</p>
+class="math inline">|\tau| \gt m</span>.</p>
 </details>
 
 <p><strong>B4.</strong> A process has <span class="math inline">ESR(1) =
@@ -516,8 +516,8 @@ class="math inline">0.5</span>, inside ⇒ asymptotically stable ⇒ <span
 class="math inline">y</span> is stationary.</p>
 <p><strong>b.</strong> The zero <span class="math inline">-2</span> is
 outside. All-pass: <span class="math inline">1 + 2z^{-1} \to 1 +
-0.5z^{-1}</span>, variance <span class="math inline">\times4</span>:
-<span class="math display">y(t) = \frac{1 + 0.5z^{-1}}{1 -
+0.5z^{-1}</span>, variance <span class="math inline">\times4</span>:</p>
+<p><span class="math display">y(t) = \frac{1 + 0.5z^{-1}}{1 -
 0.5z^{-1}}\eta(t),\quad \eta\sim WN(0,4)\quad\Longleftrightarrow\quad
 y(t) = 0.5y(t-1) + \eta(t) + 0.5\eta(t-1)</span></p>
 <p><strong>c.</strong> <span class="math inline">\Gamma_y(\omega) =
@@ -529,20 +529,22 @@ class="math inline">\Gamma_y(\pi) = 4/9 \approx 0.44</span>. Low-pass
 shape, monotonically decreasing on <span
 class="math inline">[0,\pi]</span>.</p>
 <p><strong>d.</strong> <span class="math inline">\hat y(t\mid t-1) =
-\dfrac{C - A}{C}y(t) = \dfrac{z^{-1}}{1 + 0.5z^{-1}}y(t)</span> ⇒ <span
-class="math display">\hat y(t\mid t-1) = -0.5\,\hat y(t-1\mid t-2) +
-y(t-1)</span> Error variance <span class="math inline">= \lambda_\eta^2
-= 4</span>.</p>
+\dfrac{C - A}{C}y(t) = \dfrac{z^{-1}}{1 + 0.5z^{-1}}y(t)</span> ⇒</p>
+<p><span class="math display">\hat y(t\mid t-1) = -0.5\,\hat y(t-1\mid
+t-2) + y(t-1)</span></p>
+<p>Error variance <span class="math inline">= \lambda_\eta^2 =
+4</span>.</p>
 <p><strong>e.</strong> Long division, 2 steps: <span
 class="math inline">\dfrac{1 + 0.5z^{-1}}{1 - 0.5z^{-1}} = 1 + z^{-1} +
 z^{-2}\dfrac{0.5}{1 - 0.5z^{-1}}</span>. So <span
 class="math inline">E(z) = 1 + z^{-1}</span>, <span
-class="math inline">\tilde F(z) = 0.5</span>. <span
-class="math display">\hat y(t\mid t-2) = \frac{0.5}{1 +
+class="math inline">\tilde F(z) = 0.5</span>.</p>
+<p><span class="math display">\hat y(t\mid t-2) = \frac{0.5}{1 +
 0.5z^{-1}}y(t-2)\ \Rightarrow\ \hat y(t\mid t-2) = -0.5\,\hat y(t-1\mid
-t-3) + 0.5\,y(t-2)</span> Error variance <span class="math inline">= (1
-+ 1^2)\cdot4 = 8</span>. <span class="math inline">\operatorname{Var}[y]
-= \lambda^2\dfrac{1 + c^2 + 2ac}{1 - a^2} = 4\cdot\dfrac{1 + 0.25 +
+t-3) + 0.5\,y(t-2)</span></p>
+<p>Error variance <span class="math inline">= (1 + 1^2)\cdot4 =
+8</span>. <span class="math inline">\operatorname{Var}[y] =
+\lambda^2\dfrac{1 + c^2 + 2ac}{1 - a^2} = 4\cdot\dfrac{1 + 0.25 +
 0.5}{0.75} = \dfrac{28}{3}\approx 9.33</span>. <span
 class="math inline">ESR(1) = 4/9.33 \approx 0.43</span>, <span
 class="math inline">ESR(2) = 8/9.33 \approx 0.86</span>.</p>
@@ -585,7 +587,7 @@ M_3</span> (and <span class="math inline">\mathcal S</span> is
 canonical, zero in <span class="math inline">-0.5</span>), so PEM finds
 the true system: <span class="math inline">\hat c = 0.5</span>, <span
 class="math inline">\hat\lambda_3^2 = 1</span>.</p>
-<p><strong>d.</strong> <span class="math inline">1.05 &gt; 1.012 &gt;
+<p><strong>d.</strong> <span class="math inline">1.05 \gt 1.012 \gt
 1</span>. <span class="math inline">\mathcal M_3</span> is the best: it
 contains <span class="math inline">\mathcal S</span> and reaches the
 minimum possible value <span class="math inline">\lambda^2 = 1</span>.
@@ -633,15 +635,16 @@ class="math inline">ESR(1)</span>.</p>
 <p><strong>a.</strong> <span class="math inline">y(t) = z^{-1}(3 -
 z^{-2})e(t) = z^{-1}\,3\,(1 - \tfrac13z^{-2})e(t)</span>. The zeros
 <span class="math inline">z = \pm1/\sqrt3</span> are inside; the pure
-delay doesn't change the process (it's stationary). Canonical form:
-<span class="math display">y(t) = \eta(t) - \tfrac13\eta(t-2),\qquad
+delay doesn't change the process (it's stationary). Canonical form:</p>
+<p><span class="math display">y(t) = \eta(t) - \tfrac13\eta(t-2),\qquad
 \eta\sim WN(0, 9)</span></p>
 <p><strong>b.</strong> <span class="math inline">C(z) = 1 -
 \tfrac13z^{-2}</span>, <span class="math inline">A(z) = 1</span>: <span
 class="math inline">\hat y(t\mid t-1) = \dfrac{-\tfrac13z^{-2}}{1 -
-\tfrac13z^{-2}}y(t)</span> ⇒ <span class="math display">\hat y(t\mid
-t-1) = \tfrac13\,\hat y(t-2\mid t-3) - \tfrac13\,y(t-2)</span> Error
-variance <span class="math inline">= 9</span>.</p>
+\tfrac13z^{-2}}y(t)</span> ⇒</p>
+<p><span class="math display">\hat y(t\mid t-1) = \tfrac13\,\hat
+y(t-2\mid t-3) - \tfrac13\,y(t-2)</span></p>
+<p>Error variance <span class="math inline">= 9</span>.</p>
 <p><strong>c.</strong> <span class="math inline">\operatorname{Var}[y] =
 9(1 + \tfrac19) = 10</span> (check on the original form: <span
 class="math inline">9 + 1 = 10</span> ✓). <span

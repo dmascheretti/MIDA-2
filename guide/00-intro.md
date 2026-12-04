@@ -44,15 +44,15 @@ The ABS (Anti-lock Braking System) is the running example of the course. The thi
 ```
 - $`v(t)`$: longitudinal speed of the vehicle (wheel centre); $`\omega(t)`$: angular speed of the wheel; $`R`$: wheel radius.
 - $`F_x(t)`$: longitudinal friction force between tyre and ground, which brakes the car.
-- $`\lambda`$ is **dimensionless**: $`\lambda = 0`$ means the wheel is **free-rolling** ($`\omega R = v`$); $`\lambda = 1`$ means the wheel is **locked** ($`\omega = 0`$ while $`v > 0`$).
+- $`\lambda`$ is **dimensionless**: $`\lambda = 0`$ means the wheel is **free-rolling** ($`\omega R = v`$); $`\lambda = 1`$ means the wheel is **locked** ($`\omega = 0`$ while $`v \gt 0`$).
 
-$`\omega R`$ is the speed of the tyre's contact point relative to the wheel centre. If it equals the vehicle speed, there is no sliding. When you brake, the wheel slows down more than the car, so $`\omega R < v`$ and the slip grows. The definition above is the **braking** slip. In braking, $`0 \le \omega R \le v`$, which is why $`\lambda \in [0,1]`$.
+$`\omega R`$ is the speed of the tyre's contact point relative to the wheel centre. If it equals the vehicle speed, there is no sliding. When you brake, the wheel slows down more than the car, so $`\omega R \lt v`$ and the slip grows. The definition above is the **braking** slip. In braking, $`0 \le \omega R \le v`$, which is why $`\lambda \in [0,1]`$.
 
 ### Longitudinal tyre force vs. slip
 
 - The curve $`F_x(\lambda)`$ grows from 0, reaches a **peak** at $`\lambda = \bar\lambda`$, then decreases towards $`\lambda = 1`$.
-- **Stable region** $`0 \le \lambda < \bar\lambda`$: more slip gives more braking force.
-- **Unstable region** $`\bar\lambda < \lambda \le 1`$: more slip gives *less* braking force, so the wheel tends to lock.
+- **Stable region** $`0 \le \lambda \lt \bar\lambda`$: more slip gives more braking force.
+- **Unstable region** $`\bar\lambda \lt \lambda \le 1`$: more slip gives *less* braking force, so the wheel tends to lock.
 - $`\bar\lambda`$ is the **best performance point**: maximum braking force, on the boundary between stability and instability.
 
 This is why ABS exists. Beyond the peak there is positive feedback: more brake torque → more slip → less friction force → the wheel decelerates even faster → it locks. A locked wheel gives less braking force *and* no lateral force, so the car can't be steered. Typical $`\bar\lambda`$ on dry asphalt is about 0.1–0.2.
@@ -91,11 +91,7 @@ Writing a first-principles model for every block is possible, but slow. It needs
 
 **1. White-box modeling**: the model comes from first principles, e.g.
 ```math
-\begin{cases}
-m\,\dot v = \sum F = -F_x \quad &\text{(vehicle longitudinal dynamics, Newton)}\\
-J\,\dot\omega = R\,F_x - T_b \quad &\text{(wheel rotational dynamics, } T_b \text{ = brake torque)}\\
-\ \vdots & \text{(motor, hydraulics, ...)}
-\end{cases}
+\begin{cases} m\,\dot v = \sum F = -F_x \quad &\text{(vehicle longitudinal dynamics, Newton)}\\ J\,\dot\omega = R\,F_x - T_b \quad &\text{(wheel rotational dynamics, } T_b \text{ = brake torque)}\\ \ \vdots & \text{(motor, hydraulics, ...)} \end{cases}
 ```
 
 **2. Black-box modeling**: run an **experiment** → collect **data** → **learn** the model from the data.

@@ -49,7 +49,7 @@ When $`W(z)`$ is **asymptotically stable**: all poles (roots of $`A(z)`$, in pos
 
 <details><summary>Answer</summary>
 
-With an **all-pass filter**: replace the factor $`(1 + cz^{-1})`$, $`|c| > 1`$, by $`(1 + \tfrac1cz^{-1})`$ and multiply the noise variance by $`c^2`$. Example: $`1 + 2z^{-1}`$ with $`\lambda^2`$ → $`1 + \tfrac12z^{-1}`$ with $`4\lambda^2`$. The spectrum doesn't change.
+With an **all-pass filter**: replace the factor $`(1 + cz^{-1})`$, $`|c| \gt 1`$, by $`(1 + \tfrac1cz^{-1})`$ and multiply the noise variance by $`c^2`$. Example: $`1 + 2z^{-1}`$ with $`\lambda^2`$ → $`1 + \tfrac12z^{-1}`$ with $`4\lambda^2`$. The spectrum doesn't change.
 
 </details>
 
@@ -177,7 +177,7 @@ $`\hat y(t\mid t-1) = \dfrac{C(z) - A(z)}{C(z)}\,y(t) + \dfrac{B(z)}{C(z)}\,u(t-
 
 <details><summary>Answer</summary>
 
-**(c)**. For an MA($`m`$), $`\gamma_y(\tau) = 0`$ for $`|\tau| > m`$.
+**(c)**. For an MA($`m`$), $`\gamma_y(\tau) = 0`$ for $`|\tau| \gt m`$.
 
 </details>
 
@@ -224,23 +224,22 @@ a. Is $`y`$ stationary? b. Write it in canonical form. c. Compute and sketch $`\
 **a.** $`W(z) = \dfrac{1 + 2z^{-1}}{1 - 0.5z^{-1}}`$. Pole in $`0.5`$, inside ⇒ asymptotically stable ⇒ $`y`$ is stationary.
 
 **b.** The zero $`-2`$ is outside. All-pass: $`1 + 2z^{-1} \to 1 + 0.5z^{-1}`$, variance $`\times4`$:
-```math
-y(t) = \frac{1 + 0.5z^{-1}}{1 - 0.5z^{-1}}\eta(t),\quad \eta\sim WN(0,4)\quad\Longleftrightarrow\quad y(t) = 0.5y(t-1) + \eta(t) + 0.5\eta(t-1)
-```
+
+$`\displaystyle y(t) = \frac{1 + 0.5z^{-1}}{1 - 0.5z^{-1}}\eta(t),\quad \eta\sim WN(0,4)\quad\Longleftrightarrow\quad y(t) = 0.5y(t-1) + \eta(t) + 0.5\eta(t-1)`$
 
 **c.** $`\Gamma_y(\omega) = \dfrac{|1 + 0.5e^{-j\omega}|^2}{|1 - 0.5e^{-j\omega}|^2}\cdot4 = 4\,\dfrac{1.25 + \cos\omega}{1.25 - \cos\omega}`$.
 $`\Gamma_y(0) = 36`$, $`\Gamma_y(\pi/2) = 4`$, $`\Gamma_y(\pi) = 4/9 \approx 0.44`$. Low-pass shape, monotonically decreasing on $`[0,\pi]`$.
 
 **d.** $`\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) = \dfrac{z^{-1}}{1 + 0.5z^{-1}}y(t)`$ ⇒
-```math
-\hat y(t\mid t-1) = -0.5\,\hat y(t-1\mid t-2) + y(t-1)
-```
+
+$`\displaystyle \hat y(t\mid t-1) = -0.5\,\hat y(t-1\mid t-2) + y(t-1)`$
+
 Error variance $`= \lambda_\eta^2 = 4`$.
 
 **e.** Long division, 2 steps: $`\dfrac{1 + 0.5z^{-1}}{1 - 0.5z^{-1}} = 1 + z^{-1} + z^{-2}\dfrac{0.5}{1 - 0.5z^{-1}}`$. So $`E(z) = 1 + z^{-1}`$, $`\tilde F(z) = 0.5`$.
-```math
-\hat y(t\mid t-2) = \frac{0.5}{1 + 0.5z^{-1}}y(t-2)\ \Rightarrow\ \hat y(t\mid t-2) = -0.5\,\hat y(t-1\mid t-3) + 0.5\,y(t-2)
-```
+
+$`\displaystyle \hat y(t\mid t-2) = \frac{0.5}{1 + 0.5z^{-1}}y(t-2)\ \Rightarrow\ \hat y(t\mid t-2) = -0.5\,\hat y(t-1\mid t-3) + 0.5\,y(t-2)`$
+
 Error variance $`= (1 + 1^2)\cdot4 = 8`$.
 $`\operatorname{Var}[y] = \lambda^2\dfrac{1 + c^2 + 2ac}{1 - a^2} = 4\cdot\dfrac{1 + 0.25 + 0.5}{0.75} = \dfrac{28}{3}\approx 9.33`$.
 $`ESR(1) = 4/9.33 \approx 0.43`$, $`ESR(2) = 8/9.33 \approx 0.86`$.
@@ -264,7 +263,7 @@ $`\hat\lambda_2^2 = \gamma(0) - \hat a_1\gamma(1) - \hat a_2\gamma(2) = \tfrac{8
 
 **c.** $`\mathcal S \in \mathcal M_3`$ (and $`\mathcal S`$ is canonical, zero in $`-0.5`$), so PEM finds the true system: $`\hat c = 0.5`$, $`\hat\lambda_3^2 = 1`$.
 
-**d.** $`1.05 > 1.012 > 1`$. $`\mathcal M_3`$ is the best: it contains $`\mathcal S`$ and reaches the minimum possible value $`\lambda^2 = 1`$. The AR models are mis-specified: an MA(1) is an AR($`\infty`$) ($`\frac{1}{1 + 0.5z^{-1}} = 1 - 0.5z^{-1} + 0.25z^{-2} - \dots`$), so each extra AR term gets closer, but no finite AR reaches $`\lambda^2 = 1`$.
+**d.** $`1.05 \gt 1.012 \gt 1`$. $`\mathcal M_3`$ is the best: it contains $`\mathcal S`$ and reaches the minimum possible value $`\lambda^2 = 1`$. The AR models are mis-specified: an MA(1) is an AR($`\infty`$) ($`\frac{1}{1 + 0.5z^{-1}} = 1 - 0.5z^{-1} + 0.25z^{-2} - \dots`$), so each extra AR term gets closer, but no finite AR reaches $`\lambda^2 = 1`$.
 
 </details>
 
@@ -289,14 +288,13 @@ a. Write the canonical form. b. Find $`\hat y(t\mid t-1)`$ (recursive form) and 
 <details><summary>Solution</summary>
 
 **a.** $`y(t) = z^{-1}(3 - z^{-2})e(t) = z^{-1}\,3\,(1 - \tfrac13z^{-2})e(t)`$. The zeros $`z = \pm1/\sqrt3`$ are inside; the pure delay doesn't change the process (it's stationary). Canonical form:
-```math
-y(t) = \eta(t) - \tfrac13\eta(t-2),\qquad \eta\sim WN(0, 9)
-```
+
+$`\displaystyle y(t) = \eta(t) - \tfrac13\eta(t-2),\qquad \eta\sim WN(0, 9)`$
 
 **b.** $`C(z) = 1 - \tfrac13z^{-2}`$, $`A(z) = 1`$: $`\hat y(t\mid t-1) = \dfrac{-\tfrac13z^{-2}}{1 - \tfrac13z^{-2}}y(t)`$ ⇒
-```math
-\hat y(t\mid t-1) = \tfrac13\,\hat y(t-2\mid t-3) - \tfrac13\,y(t-2)
-```
+
+$`\displaystyle \hat y(t\mid t-1) = \tfrac13\,\hat y(t-2\mid t-3) - \tfrac13\,y(t-2)`$
+
 Error variance $`= 9`$.
 
 **c.** $`\operatorname{Var}[y] = 9(1 + \tfrac19) = 10`$ (check on the original form: $`9 + 1 = 10`$ ✓). $`ESR(1) = 9/10 = 0.9`$.

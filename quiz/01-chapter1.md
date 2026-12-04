@@ -65,14 +65,8 @@ The state space splits into 4 parts: reachable/observable, reachable/unobservabl
 
 <details><summary>Answer</summary>
 
-```math
-\mathcal H_k = \begin{bmatrix}
-\omega(1) & \omega(2) & \cdots & \omega(k)\\
-\omega(2) & \omega(3) & \cdots & \omega(k+1)\\
-\vdots & & & \vdots\\
-\omega(k) & \omega(k+1) & \cdots & \omega(2k-1)
-\end{bmatrix}
-```
+$`\displaystyle \mathcal H_k = \begin{bmatrix} \omega(1) & \omega(2) & \cdots & \omega(k)\\ \omega(2) & \omega(3) & \cdots & \omega(k+1)\\ \vdots & & & \vdots\\ \omega(k) & \omega(k+1) & \cdots & \omega(2k-1) \end{bmatrix}`$
+
 It uses $`\omega(1),\dots,\omega(2k-1)`$ (not $`\omega(0)`$). It is constant along the anti-diagonals.
 
 </details>
@@ -117,7 +111,7 @@ It assumes **noise-free** data. With noise, $`\mathcal H_k`$ is always full rank
 
 <details><summary>Answer</summary>
 
-$`\hat{\mathcal O}`$ is tall ($`q\times n`$ with $`q > n`$), so $`\hat{\mathcal O}_1 F = \hat{\mathcal O}_2`$ is an **overdetermined** system with no exact solution. Use least squares: $`\hat F = (\hat{\mathcal O}_1^\top\hat{\mathcal O}_1)^{-1}\hat{\mathcal O}_1^\top\hat{\mathcal O}_2`$ (pseudo-inverse).
+$`\hat{\mathcal O}`$ is tall ($`q\times n`$ with $`q \gt n`$), so $`\hat{\mathcal O}_1 F = \hat{\mathcal O}_2`$ is an **overdetermined** system with no exact solution. Use least squares: $`\hat F = (\hat{\mathcal O}_1^\top\hat{\mathcal O}_1)^{-1}\hat{\mathcal O}_1^\top\hat{\mathcal O}_2`$ (pseudo-inverse).
 
 </details>
 
@@ -216,9 +210,9 @@ Factorise $`\mathcal H_3 = \mathcal O_3\mathcal R_3`$. A simple choice: $`\mathc
 Check: $`HG = 2`$, $`HFG = 1`$, $`HF^2G = 0`$ ✓. (Any other factorisation gives an equivalent realization.)
 
 **b.** $`W(z) = 2z^{-1} + z^{-2}`$, so $`y(t) = 2u(t-1) + u(t-2) = z^{-1}(2 + z^{-1})u(t)`$. The delay doesn't change a stationary process, and $`2 + z^{-1} = 2(1 + \tfrac12z^{-1})`$ has its zero in $`-\tfrac12`$, inside the unit circle. Canonical form:
-```math
-y(t) = \eta(t) + \tfrac12\eta(t-1),\qquad \eta\sim WN(0, 4\lambda^2)
-```
+
+$`\displaystyle y(t) = \eta(t) + \tfrac12\eta(t-1),\qquad \eta\sim WN(0, 4\lambda^2)`$
+
 An **MA(1)** process.
 
 </details>

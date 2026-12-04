@@ -12,9 +12,8 @@ Guide chapter: [`guide/04-chapter4.md`](../guide/04-chapter4.md)
 
 <details><summary>Answer</summary>
 
-```math
-x(t+1) = Fx(t) + v_1(t),\qquad y(t) = Hx(t) + v_2(t)
-```
+$`\displaystyle x(t+1) = Fx(t) + v_1(t),\qquad y(t) = Hx(t) + v_2(t)`$
+
 $`v_1\sim WN(0, V_1)`$, $`V_1 \succeq 0`$; $`v_2\sim WN(0, V_2)`$, $`V_2 \succ 0`$; $`E[v_1(t)v_2(t)^\top] = V_{12}`$ (cross-covariance only at the same time instant). Initial state: $`E[x(1)] = X_0`$, $`\operatorname{Var}[x(1)] = P_0`$, uncorrelated with the noises.
 
 </details>
@@ -23,15 +22,8 @@ $`v_1\sim WN(0, V_1)`$, $`V_1 \succeq 0`$; $`v_2\sim WN(0, V_2)`$, $`V_2 \succ 0
 
 <details><summary>Answer</summary>
 
-```math
-\begin{aligned}
-\hat x(t+1\mid t) &= F\hat x(t\mid t-1) + K(t)e(t)\\
-\hat y(t\mid t-1) &= H\hat x(t\mid t-1)\\
-e(t) &= y(t) - \hat y(t\mid t-1)\\
-K(t) &= (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}\\
-P(t+1) &= (FP(t)F^\top + V_1) - (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}(FP(t)H^\top + V_{12})^\top
-\end{aligned}
-```
+$`\displaystyle \begin{aligned} \hat x(t+1\mid t) &= F\hat x(t\mid t-1) + K(t)e(t)\\ \hat y(t\mid t-1) &= H\hat x(t\mid t-1)\\ e(t) &= y(t) - \hat y(t\mid t-1)\\ K(t) &= (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}\\ P(t+1) &= (FP(t)F^\top + V_1) - (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}(FP(t)H^\top + V_{12})^\top \end{aligned}`$
+
 Initial conditions: $`\hat x(1\mid0) = X_0`$, $`P(1) = P_0`$.
 
 </details>
@@ -184,7 +176,7 @@ It needs a reliable model **and** reliable noise covariances $`V_1`$, $`V_2`$ ($
 
 **B5.** $`V_{12} \ne 0`$. The asymptotic theorems
 
-(a) still apply (b) cannot be used (c) apply only for stable systems (d) apply only if $`V_2 > 0`$
+(a) still apply (b) cannot be used (c) apply only for stable systems (d) apply only if $`V_2 \gt 0`$
 
 <details><summary>Answer</summary>
 
@@ -215,24 +207,23 @@ d. Now $`v_1(t) = 0.5v_1(t-1) + \eta(t)`$, $`\eta\sim WN(0,\sigma^2)`$. Find $`\
 
 <details><summary>Solution</summary>
 
-**a.** $`F = 2`$: not stable, no theorem 1. $`V_{12} = 0`$, $`\mathcal O = H = 1 \ne 0`$, $`\Gamma = \sqrt7`$, $`\mathcal R = \Gamma \ne 0`$ ⇒ theorem 2: unique $`\bar P > 0`$, convergence, stable predictor. So the variance is bounded.
+**a.** $`F = 2`$: not stable, no theorem 1. $`V_{12} = 0`$, $`\mathcal O = H = 1 \ne 0`$, $`\Gamma = \sqrt7`$, $`\mathcal R = \Gamma \ne 0`$ ⇒ theorem 2: unique $`\bar P \gt 0`$, convergence, stable predictor. So the variance is bounded.
 
 Scalar ARE: $`\bar P = F^2\bar P + V_1 - \dfrac{F^2\bar P^2}{\bar P + V_2} = 4\bar P + 7 - \dfrac{4\bar P^2}{\bar P + 2}`$.
 Multiply by $`(\bar P + 2)`$: $`\bar P^2 - 13\bar P - 14 = 0`$ ⇒ $`\bar P = 14`$ (the root $`-1`$ is discarded).
 
 **b.** $`\bar K = \dfrac{F\bar P}{\bar P + V_2} = \dfrac{28}{16} = 1.75`$; $`F - \bar KH = 0.25`$ (stable ✓).
-```math
-\hat x(t+1\mid t) = 0.25\,\hat x(t\mid t-1) + 1.75\,y(t)\quad\Rightarrow\quad \frac{\hat x(t+1\mid t)}{y(t)} = \frac{1.75}{1 - 0.25z^{-1}} = \frac{1.75z}{z - 0.25}
-```
+
+$`\displaystyle \hat x(t+1\mid t) = 0.25\,\hat x(t\mid t-1) + 1.75\,y(t)\quad\Rightarrow\quad \frac{\hat x(t+1\mid t)}{y(t)} = \frac{1.75}{1 - 0.25z^{-1}} = \frac{1.75z}{z - 0.25}`$
 
 **c.** $`\bar K_0 = \dfrac{\bar P}{\bar P + V_2} = \dfrac{14}{16} = 0.875`$ (and $`\bar K = F\bar K_0`$ ✓).
 Filtering error variance: $`\bar P - \dfrac{\bar P^2}{\bar P + V_2} = 14 - 12.25 = 1.75`$, much smaller than 14: using $`y(t)`$ helps a lot.
 
 **d.** $`\operatorname{Var}[v_1] = \dfrac{\sigma^2}{1 - 0.25} = 7`$ ⇒ $`\sigma^2 = 5.25`$.
 State extension $`x_1 = x`$, $`x_2 = v_1`$:
-```math
-\begin{bmatrix}x_1\\x_2\end{bmatrix}(t+1) = \underbrace{\begin{bmatrix}2&1\\0&0.5\end{bmatrix}}_{F}\begin{bmatrix}x_1\\x_2\end{bmatrix}(t) + \begin{bmatrix}0\\\eta(t+1)\end{bmatrix},\qquad y(t) = \underbrace{[1\ \ 0]}_{H}x(t) + v_2(t)
-```
+
+$`\displaystyle \begin{bmatrix}x_1\\x_2\end{bmatrix}(t+1) = \underbrace{\begin{bmatrix}2&1\\0&0.5\end{bmatrix}}_{F}\begin{bmatrix}x_1\\x_2\end{bmatrix}(t) + \begin{bmatrix}0\\\eta(t+1)\end{bmatrix},\qquad y(t) = \underbrace{[1\ \ 0]}_{H}x(t) + v_2(t)`$
+
 $`V_1 = \begin{bmatrix}0&0\\0&5.25\end{bmatrix}`$, $`V_2 = 2`$, $`V_{12} = 0`$, $`\Gamma = [0;\ \sqrt{5.25}]`$.
 $`\mathcal O = \begin{bmatrix}1&0\\2&1\end{bmatrix}`$, rank 2 ✓. $`\mathcal R = [\Gamma\ \ F\Gamma] = \sqrt{5.25}\begin{bmatrix}0&1\\1&0.5\end{bmatrix}`$, rank 2 ✓. Theorem 2 applies again: the error variance stays bounded.
 
@@ -254,9 +245,9 @@ a. Write $`F, H, V_1, V_2, V_{12}`$. b. Which theorem applies? c. Compute $`\bar
 - $`x_1`$: no gain ($`\bar K_1 = 0`$), $`\bar P_{11} = 0.64\bar P_{11} + 0.36`$ ⇒ $`\bar P_{11} = 1 = \operatorname{Var}[x_1]`$.
 
 $`\bar K = [0;\ 0.25]`$, $`F - \bar KH = \begin{bmatrix}0.8&0\\0&0.25\end{bmatrix}`$:
-```math
-\hat x(t+1\mid t) = \begin{bmatrix}0.8&0\\0&0.25\end{bmatrix}\hat x(t\mid t-1) + \begin{bmatrix}0\\0.25\end{bmatrix}y(t)
-```
+
+$`\displaystyle \hat x(t+1\mid t) = \begin{bmatrix}0.8&0\\0&0.25\end{bmatrix}\hat x(t\mid t-1) + \begin{bmatrix}0\\0.25\end{bmatrix}y(t)`$
+
 $`\hat x_1(t+1\mid t) = 0.8\,\hat x_1(t\mid t-1) \to 0`$: $`y`$ brings no information on $`x_1`$, so the best prediction is its mean (0), and the error variance is the whole variance of $`x_1`$.
 
 </details>
@@ -270,8 +261,8 @@ a. Write the DRE and discuss the theorems. b. Discuss graphically the convergenc
 **a.** $`P(t+1) = 4P(t) - \dfrac{4P(t)^2}{P(t) + 1} = \dfrac{4P(t)}{P(t) + 1}`$.
 Theorem 1: no ($`F = 2`$ unstable). Theorem 2: no ($`V_1 = 0`$ ⇒ $`\Gamma = 0`$, not controllable). So study the DRE directly.
 
-**b.** $`f(P) = \dfrac{4P}{P + 1}`$: passes through the origin, vertical asymptote $`P = -1`$, horizontal asymptote $`P(t+1) = 4`$, increasing and concave for $`P > -1`$. Equilibria from $`P = f(P)`$: $`\bar P_1 = 0`$, $`\bar P_2 = 3`$.
-On the cobweb diagram (bisector $`P(t+1) = P(t)`$): for any $`P_0 > 0`$, $`P(t) \to 3`$; $`\bar P_1 = 0`$ is reached only if $`P_0 = 0`$ exactly. (Slopes: $`f'(0) = 4 > 1`$, unstable; $`f'(3) = 4/16 = 0.25 < 1`$, stable.)
+**b.** $`f(P) = \dfrac{4P}{P + 1}`$: passes through the origin, vertical asymptote $`P = -1`$, horizontal asymptote $`P(t+1) = 4`$, increasing and concave for $`P \gt -1`$. Equilibria from $`P = f(P)`$: $`\bar P_1 = 0`$, $`\bar P_2 = 3`$.
+On the cobweb diagram (bisector $`P(t+1) = P(t)`$): for any $`P_0 \gt 0`$, $`P(t) \to 3`$; $`\bar P_1 = 0`$ is reached only if $`P_0 = 0`$ exactly. (Slopes: $`f'(0) = 4 \gt 1`$, unstable; $`f'(3) = 4/16 = 0.25 \lt 1`$, stable.)
 
 **c.** $`\bar P_2 = 3`$: $`\bar K = \dfrac{2\cdot3}{3 + 1} = 1.5`$, $`F - \bar KH = 0.5`$, stable ✓.
 $`\bar P_1 = 0`$: $`\bar K = 0`$, $`F - \bar KH = 2`$, **unstable**. If you "trust" the initial state completely, the filter never corrects it, and any error grows like $`2^t`$.
@@ -288,7 +279,7 @@ a. Can you use the "classic" TF-based predictor? b. Write an SS representation a
 
 **b.** $`x(t+1) = 1.2x(t) + e(t)`$, $`y(t) = x(t)`$. $`F = 1.2`$, $`G = 0`$, $`H = 1`$, $`D = 0`$, $`\Gamma = 2`$, $`V_1 = 4`$, $`V_2 = 0`$, $`V_{12} = 0`$.
 
-**c.** Not stable ⇒ no theorem 1. $`V_{12} = 0`$, $`\mathcal O = 1 \ne 0`$, $`\mathcal R = \Gamma = 2 \ne 0`$ ⇒ theorem 2: unique $`\bar P > 0`$, convergence, stable predictor.
+**c.** Not stable ⇒ no theorem 1. $`V_{12} = 0`$, $`\mathcal O = 1 \ne 0`$, $`\mathcal R = \Gamma = 2 \ne 0`$ ⇒ theorem 2: unique $`\bar P \gt 0`$, convergence, stable predictor.
 
 **d.** ARE: $`\bar P = 1.44\bar P + 4 - \dfrac{(1.2\bar P)^2}{\bar P} = 4`$. $`\bar K = \dfrac{1.2\cdot4}{4} = 1.2`$, $`F - \bar KH = 0`$ (stable ✓).
 $`\hat x(t+1\mid t) = 1.2\,y(t)`$ ⇒ $`\hat y(t+1\mid t) = 1.2\,y(t)`$.

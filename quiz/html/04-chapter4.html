@@ -213,8 +213,9 @@ assumptions on the noises.</p>
 <details><summary>Answer</summary>
 
 <p><span class="math display">x(t+1) = Fx(t) + v_1(t),\qquad y(t) =
-Hx(t) + v_2(t)</span> <span class="math inline">v_1\sim WN(0,
-V_1)</span>, <span class="math inline">V_1 \succeq 0</span>; <span
+Hx(t) + v_2(t)</span></p>
+<p><span class="math inline">v_1\sim WN(0, V_1)</span>, <span
+class="math inline">V_1 \succeq 0</span>; <span
 class="math inline">v_2\sim WN(0, V_2)</span>, <span
 class="math inline">V_2 \succ 0</span>; <span
 class="math inline">E[v_1(t)v_2(t)^\top] = V_{12}</span>
@@ -233,9 +234,9 @@ F\hat x(t\mid t-1) + K(t)e(t)\\ \hat y(t\mid t-1) &amp;= H\hat x(t\mid
 t-1)\\ e(t) &amp;= y(t) - \hat y(t\mid t-1)\\ K(t) &amp;= (FP(t)H^\top +
 V_{12})(HP(t)H^\top + V_2)^{-1}\\ P(t+1) &amp;= (FP(t)F^\top + V_1) -
 (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}(FP(t)H^\top +
-V_{12})^\top \end{aligned}</span> Initial conditions: <span
-class="math inline">\hat x(1\mid0) = X_0</span>, <span
-class="math inline">P(1) = P_0</span>.</p>
+V_{12})^\top \end{aligned}</span></p>
+<p>Initial conditions: <span class="math inline">\hat x(1\mid0) =
+X_0</span>, <span class="math inline">P(1) = P_0</span>.</p>
 </details>
 
 <p><strong>A3.</strong> What is <span
@@ -475,7 +476,7 @@ unchanged (d) makes the KF nonlinear</p>
 <p><strong>B5.</strong> <span class="math inline">V_{12} \ne 0</span>.
 The asymptotic theorems</p>
 <p>(a) still apply (b) cannot be used (c) apply only for stable systems
-(d) apply only if <span class="math inline">V_2 &gt; 0</span></p>
+(d) apply only if <span class="math inline">V_2 \gt 0</span></p>
 <details><summary>Answer</summary>
 
 <p><strong>(b)</strong>. Both theorems assume <span
@@ -519,7 +520,7 @@ stable, no theorem 1. <span class="math inline">V_{12} = 0</span>, <span
 class="math inline">\mathcal O = H = 1 \ne 0</span>, <span
 class="math inline">\Gamma = \sqrt7</span>, <span
 class="math inline">\mathcal R = \Gamma \ne 0</span> ⇒ theorem 2: unique
-<span class="math inline">\bar P &gt; 0</span>, convergence, stable
+<span class="math inline">\bar P \gt 0</span>, convergence, stable
 predictor. So the variance is bounded.</p>
 <p>Scalar ARE: <span class="math inline">\bar P = F^2\bar P + V_1 -
 \dfrac{F^2\bar P^2}{\bar P + V_2} = 4\bar P + 7 - \dfrac{4\bar P^2}{\bar
@@ -529,9 +530,9 @@ P + 2}</span>. Multiply by <span class="math inline">(\bar P +
 class="math inline">-1</span> is discarded).</p>
 <p><strong>b.</strong> <span class="math inline">\bar K = \dfrac{F\bar
 P}{\bar P + V_2} = \dfrac{28}{16} = 1.75</span>; <span
-class="math inline">F - \bar KH = 0.25</span> (stable ✓). <span
-class="math display">\hat x(t+1\mid t) = 0.25\,\hat x(t\mid t-1) +
-1.75\,y(t)\quad\Rightarrow\quad \frac{\hat x(t+1\mid t)}{y(t)} =
+class="math inline">F - \bar KH = 0.25</span> (stable ✓).</p>
+<p><span class="math display">\hat x(t+1\mid t) = 0.25\,\hat x(t\mid
+t-1) + 1.75\,y(t)\quad\Rightarrow\quad \frac{\hat x(t+1\mid t)}{y(t)} =
 \frac{1.75}{1 - 0.25z^{-1}} = \frac{1.75z}{z - 0.25}</span></p>
 <p><strong>c.</strong> <span class="math inline">\bar K_0 = \dfrac{\bar
 P}{\bar P + V_2} = \dfrac{14}{16} = 0.875</span> (and <span
@@ -543,11 +544,13 @@ class="math inline">y(t)</span> helps a lot.</p>
 = \dfrac{\sigma^2}{1 - 0.25} = 7</span> ⇒ <span
 class="math inline">\sigma^2 = 5.25</span>. State extension <span
 class="math inline">x_1 = x</span>, <span class="math inline">x_2 =
-v_1</span>: <span
-class="math display">\begin{bmatrix}x_1\\x_2\end{bmatrix}(t+1) =
+v_1</span>:</p>
+<p><span class="math display">\begin{bmatrix}x_1\\x_2\end{bmatrix}(t+1)
+=
 \underbrace{\begin{bmatrix}2&amp;1\\0&amp;0.5\end{bmatrix}}_{F}\begin{bmatrix}x_1\\x_2\end{bmatrix}(t)
 + \begin{bmatrix}0\\\eta(t+1)\end{bmatrix},\qquad y(t) = \underbrace{[1\
-\ 0]}_{H}x(t) + v_2(t)</span> <span class="math inline">V_1 =
+\ 0]}_{H}x(t) + v_2(t)</span></p>
+<p><span class="math inline">V_1 =
 \begin{bmatrix}0&amp;0\\0&amp;5.25\end{bmatrix}</span>, <span
 class="math inline">V_2 = 2</span>, <span class="math inline">V_{12} =
 0</span>, <span class="math inline">\Gamma = [0;\ \sqrt{5.25}]</span>.
@@ -600,15 +603,15 @@ P_{11} = 1 = \operatorname{Var}[x_1]</span>.</li>
 </ul>
 <p><span class="math inline">\bar K = [0;\ 0.25]</span>, <span
 class="math inline">F - \bar KH =
-\begin{bmatrix}0.8&amp;0\\0&amp;0.25\end{bmatrix}</span>: <span
-class="math display">\hat x(t+1\mid t) =
+\begin{bmatrix}0.8&amp;0\\0&amp;0.25\end{bmatrix}</span>:</p>
+<p><span class="math display">\hat x(t+1\mid t) =
 \begin{bmatrix}0.8&amp;0\\0&amp;0.25\end{bmatrix}\hat x(t\mid t-1) +
-\begin{bmatrix}0\\0.25\end{bmatrix}y(t)</span> <span
-class="math inline">\hat x_1(t+1\mid t) = 0.8\,\hat x_1(t\mid t-1) \to
-0</span>: <span class="math inline">y</span> brings no information on
-<span class="math inline">x_1</span>, so the best prediction is its mean
-(0), and the error variance is the whole variance of <span
-class="math inline">x_1</span>.</p>
+\begin{bmatrix}0\\0.25\end{bmatrix}y(t)</span></p>
+<p><span class="math inline">\hat x_1(t+1\mid t) = 0.8\,\hat x_1(t\mid
+t-1) \to 0</span>: <span class="math inline">y</span> brings no
+information on <span class="math inline">x_1</span>, so the best
+prediction is its mean (0), and the error variance is the whole variance
+of <span class="math inline">x_1</span>.</p>
 </details>
 
 <p><strong>C3.</strong> <em>(like 2026-02-11 ex. 1.2)</em> <span
@@ -631,16 +634,16 @@ DRE directly.</p>
 1}</span>: passes through the origin, vertical asymptote <span
 class="math inline">P = -1</span>, horizontal asymptote <span
 class="math inline">P(t+1) = 4</span>, increasing and concave for <span
-class="math inline">P &gt; -1</span>. Equilibria from <span
+class="math inline">P \gt -1</span>. Equilibria from <span
 class="math inline">P = f(P)</span>: <span class="math inline">\bar P_1
 = 0</span>, <span class="math inline">\bar P_2 = 3</span>. On the cobweb
 diagram (bisector <span class="math inline">P(t+1) = P(t)</span>): for
-any <span class="math inline">P_0 &gt; 0</span>, <span
+any <span class="math inline">P_0 \gt 0</span>, <span
 class="math inline">P(t) \to 3</span>; <span class="math inline">\bar
 P_1 = 0</span> is reached only if <span class="math inline">P_0 =
-0</span> exactly. (Slopes: <span class="math inline">f&#39;(0) = 4 &gt;
+0</span> exactly. (Slopes: <span class="math inline">f&#39;(0) = 4 \gt
 1</span>, unstable; <span class="math inline">f&#39;(3) = 4/16 = 0.25
-&lt; 1</span>, stable.)</p>
+\lt 1</span>, stable.)</p>
 <p><strong>c.</strong> <span class="math inline">\bar P_2 = 3</span>:
 <span class="math inline">\bar K = \dfrac{2\cdot3}{3 + 1} = 1.5</span>,
 <span class="math inline">F - \bar KH = 0.5</span>, stable ✓. <span
@@ -676,7 +679,7 @@ class="math inline">V_2 = 0</span>, <span class="math inline">V_{12} =
 class="math inline">V_{12} = 0</span>, <span
 class="math inline">\mathcal O = 1 \ne 0</span>, <span
 class="math inline">\mathcal R = \Gamma = 2 \ne 0</span> ⇒ theorem 2:
-unique <span class="math inline">\bar P &gt; 0</span>, convergence,
+unique <span class="math inline">\bar P \gt 0</span>, convergence,
 stable predictor.</p>
 <p><strong>d.</strong> ARE: <span class="math inline">\bar P = 1.44\bar
 P + 4 - \dfrac{(1.2\bar P)^2}{\bar P} = 4</span>. <span
