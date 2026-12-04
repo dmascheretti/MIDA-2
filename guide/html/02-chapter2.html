@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 guide ��� 02-chapter2</title>
+  <title>MIDA 2 guide — 02-chapter2</title>
   <style>
     html {
       color: #1a1a1a;
@@ -162,18 +162,22 @@
       vertical-align: middle;
     }
   </style>
-  <style>
-  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
-  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
-  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
-  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
-  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
-  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
-  math[display=block]{overflow-x:auto;margin:.6em 0}
-  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
-  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
-  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
-  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -283,8 +287,8 @@ processes</h2>
 examples</h3>
 <p>A time-series dataset is <span class="math inline">\{y(1), y(2),
 \dots, y(N)\}</span>, sampled with sampling time <span
-class="math inline">\Delta T</span>. Examples: PM<span
-class="math inline">_{10}</span> concentration in Milan (<span
+class="math inline">\Delta T</span>. Examples: <span
+class="math inline">\text{PM}_{10}</span> concentration in Milan (<span
 class="math inline">\Delta T</span> = 1 day); the NYSE price of a listed
 company (<span class="math inline">\Delta T</span> = 1 day, 1 min, 1 s,
 1 ms); hormone concentration in the blood; points scored by a basketball
@@ -359,14 +363,14 @@ not measurable) → <strong>LTI system (model)</strong> → <span
 class="math inline">y(t)</span> (measurable). A very general class of
 such models: <strong>ARMA models</strong>.</p>
 <h2 id="arma-models">ARMA models</h2>
-<h3 id="definition-armanm">Definition: ARMA<span
-class="math inline">(n,m)</span></h3>
-<p><span class="math display">
-y(t) = \underbrace{a_1y(t-1) + \dots + a_ny(t-n)}_{\text{AR part (past
-outputs)}} + \underbrace{c_0e(t) + c_1e(t-1) + \dots +
-c_me(t-m)}_{\text{MA part (current and past noise)}}
-</span> Parameters: <span class="math inline">a_1,\dots,a_n</span>,
-<span class="math inline">c_0,\dots,c_m</span>. <span
+<h3 id="definition-textarmanm">Definition: <span
+class="math inline">\text{ARMA}(n,m)</span></h3>
+<p><span class="math display">y(t) = \underbrace{a_1y(t-1) + \dots +
+a_ny(t-n)}_{\text{AR part (past outputs)}} + \underbrace{c_0e(t) +
+c_1e(t-1) + \dots + c_me(t-m)}_{\text{MA part (current and past
+noise)}}</span> Parameters: <span
+class="math inline">a_1,\dots,a_n</span>, <span
+class="math inline">c_0,\dots,c_m</span>. <span
 class="math inline">n</span> = order of the AR part, <span
 class="math inline">m</span> = order of the MA part.</p>
 <p>Usually we normalise <span class="math inline">c_0 = 1</span> and put
@@ -376,48 +380,46 @@ class="math inline">(c_0, \lambda^2)</span> are not identifiable
 separately: <span class="math inline">c_0e(t)</span> with variance <span
 class="math inline">c_0^2\lambda^2</span> is the same process. This
 normalisation is needed for the canonical representation .</p>
-<h3 id="special-cases-mam-and-arn">Special cases: MA<span
-class="math inline">(m)</span> and AR<span
-class="math inline">(n)</span></h3>
+<h3 id="special-cases-textmam-and-textarn">Special cases: <span
+class="math inline">\text{MA}(m)</span> and <span
+class="math inline">\text{AR}(n)</span></h3>
 <ul>
-<li><strong>MA<span class="math inline">(m)</span></strong> = ARMA<span
-class="math inline">(0, m)</span>: <span class="math inline">y(t) =
-c_0e(t) + c_1e(t-1) + \dots + c_me(t-m)</span>.</li>
-<li><strong>AR<span class="math inline">(n)</span></strong> = ARMA<span
-class="math inline">(n, 0)</span>: <span class="math inline">y(t) =
-a_1y(t-1) + \dots + a_ny(t-n) + c_0e(t)</span>.</li>
+<li><strong><span class="math inline">\text{MA}(m)</span></strong> =
+<span class="math inline">\text{ARMA}(0, m)</span>: <span
+class="math inline">y(t) = c_0e(t) + c_1e(t-1) + \dots +
+c_me(t-m)</span>.</li>
+<li><strong><span class="math inline">\text{AR}(n)</span></strong> =
+<span class="math inline">\text{ARMA}(n, 0)</span>: <span
+class="math inline">y(t) = a_1y(t-1) + \dots + a_ny(t-n) +
+c_0e(t)</span>.</li>
 </ul>
 <h3 id="nonlinear-extension-n-arma">Nonlinear extension: N-ARMA</h3>
-<p><span class="math display">
-y(t) = f\big(y(t-1),\dots,y(t-n),\ e(t), e(t-1),\dots,e(t-m);\
-\theta\big),\qquad e\sim WN(0,\lambda^2)
-</span> <span class="math inline">f(\cdot;\theta)</span> is a
-<strong>static (memoryless), nonlinear</strong> function with parameters
-<span class="math inline">\theta</span>: polynomials, splines, wavelets,
+<p><span class="math display">y(t) = f\big(y(t-1),\dots,y(t-n),\ e(t),
+e(t-1),\dots,e(t-m);\ \theta\big),\qquad e\sim WN(0,\lambda^2)</span>
+<span class="math inline">f(\cdot;\theta)</span> is a <strong>static
+(memoryless), nonlinear</strong> function with parameters <span
+class="math inline">\theta</span>: polynomials, splines, wavelets,
 neural networks...</p>
 <p>All the dynamics come from feeding in delayed signals. The function
 itself has no memory. This "dynamics through regressors + static
 nonlinear map" pattern is exactly how neural networks are used for
 system identification (chapter 2.5).</p>
-<h3 id="transfer-function-representation-of-armanm">Transfer-function
-representation of ARMA<span class="math inline">(n,m)</span></h3>
-<p><span class="math display">
-\big(1 - a_1z^{-1} - \dots - a_nz^{-n}\big)y(t) = \big(c_0 + c_1z^{-1} +
-\dots + c_mz^{-m}\big)e(t)
-\;\Rightarrow\;
-y(t) = \frac{C(z)}{A(z)}e(t)
-</span> <span class="math inline">C(z) = c_0 + c_1z^{-1} + \dots +
-c_mz^{-m}</span> (its roots are the <strong>zeros</strong>); <span
+<h3
+id="transfer-function-representation-of-textarmanm">Transfer-function
+representation of <span class="math inline">\text{ARMA}(n,m)</span></h3>
+<p><span class="math display">\big(1 - a_1z^{-1} - \dots -
+a_nz^{-n}\big)y(t) = \big(c_0 + c_1z^{-1} + \dots + c_mz^{-m}\big)e(t)
+\;\Rightarrow\; y(t) = \frac{C(z)}{A(z)}e(t)</span> <span
+class="math inline">C(z) = c_0 + c_1z^{-1} + \dots + c_mz^{-m}</span>
+(its roots are the <strong>zeros</strong>); <span
 class="math inline">A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}</span> (its
 roots are the <strong>poles</strong>). With positive powers (multiply by
 <span class="math inline">z^n</span>, assuming <span
 class="math inline">n\ge m</span>; if <span class="math inline">m &gt;
 n</span> multiply by <span class="math inline">z^m</span>, adding <span
 class="math inline">m-n</span> poles at <span class="math inline">z =
-0</span>): <span class="math display">
-y(t) = \frac{c_0z^n + c_1z^{n-1} + \dots + c_mz^{n-m}}{z^n - a_1z^{n-1}
-- \dots - a_n}\,e(t)
-</span></p>
+0</span>): <span class="math display">y(t) = \frac{c_0z^n + c_1z^{n-1} +
+\dots + c_mz^{n-m}}{z^n - a_1z^{n-1} - \dots - a_n}\,e(t)</span></p>
 <h3 id="when-is-an-arma-process-stationary">When is an ARMA process
 stationary?</h3>
 <p>Reminder: <span class="math inline">\{y(t)\}</span> is
@@ -491,8 +493,8 @@ and AR models</h3>
 <thead>
 <tr class="header">
 <th></th>
-<th>MA<span class="math inline">(m)</span></th>
-<th>AR<span class="math inline">(n)</span></th>
+<th><span class="math inline">\text{MA}(m)</span></th>
+<th><span class="math inline">\text{AR}(n)</span></th>
 </tr>
 </thead>
 <tbody>
@@ -540,11 +542,12 @@ ARMA process</h3>
 directly). <strong>Shortcut</strong>: if <span class="math inline">y(t)
 = W(z)v(t)</span> with <span class="math inline">W</span> asymptotically
 stable and <span class="math inline">v</span> an SSP with spectrum <span
-class="math inline">\Gamma_v(\omega)</span>: <span class="math display">
-\boxed{\Gamma_y(\omega) = \big|W(e^{j\omega})\big|^2\,\Gamma_v(\omega)}
-</span> For ARMA: <span class="math inline">v = e\sim
-WN(0,\lambda^2)</span>, so <span class="math inline">\Gamma_v(\omega) =
-\lambda^2</span> and <span class="math inline">\Gamma_y(\omega) =
+class="math inline">\Gamma_v(\omega)</span>: <span
+class="math display">\boxed{\Gamma_y(\omega) =
+\big|W(e^{j\omega})\big|^2\,\Gamma_v(\omega)}</span> For ARMA: <span
+class="math inline">v = e\sim WN(0,\lambda^2)</span>, so <span
+class="math inline">\Gamma_v(\omega) = \lambda^2</span> and <span
+class="math inline">\Gamma_y(\omega) =
 \left|\dfrac{C(e^{j\omega})}{A(e^{j\omega})}\right|^2\lambda^2</span>.</p>
 <p>This is the <strong>fundamental theorem of spectral
 analysis</strong>. Because <span class="math inline">\Gamma</span> is
@@ -670,11 +673,10 @@ representation</strong> of an ARMA model.</p>
 <h2 id="all-pass-filter-and-canonical-representation">All-pass filter
 and canonical representation</h2>
 <h3 id="first-order-all-pass-filter">First-order all-pass filter</h3>
-<p><span class="math display">
-T(z) = \frac1a\cdot\frac{z + a}{z + \frac1a},\qquad a\in\mathbb R,\
-a\neq0
-</span> Defined by one real number <span class="math inline">a</span>.
-The zero (<span class="math inline">z = -a</span>) and the pole (<span
+<p><span class="math display">T(z) = \frac1a\cdot\frac{z + a}{z +
+\frac1a},\qquad a\in\mathbb R,\ a\neq0</span> Defined by one real number
+<span class="math inline">a</span>. The zero (<span
+class="math inline">z = -a</span>) and the pole (<span
 class="math inline">z = -1/a</span>) are in <strong>reciprocal
 positions</strong>. Example: <span class="math inline">T(z) =
 \frac13\frac{z + 3}{z + \frac13}</span>.</p>
@@ -685,14 +687,13 @@ pole) from outside to inside the unit circle without changing the
 spectrum</strong>.</p>
 <h3 id="main-property-tejomega--1">Main property: <span
 class="math inline">|T(e^{j\omega})| = 1</span></h3>
-<p><span class="math display">
-|T(e^{j\omega})|^2 = T(e^{j\omega})T(e^{-j\omega}) =
-\frac1{a^2}\frac{(e^{j\omega} + a)(e^{-j\omega} + a)}{(e^{j\omega} +
-\frac1a)(e^{-j\omega} + \frac1a)}
-= \frac1{a^2}\frac{1 + a^2 + 2a\cos\omega}{1 + \frac1{a^2} +
+<p><span class="math display">|T(e^{j\omega})|^2 =
+T(e^{j\omega})T(e^{-j\omega}) = \frac1{a^2}\frac{(e^{j\omega} +
+a)(e^{-j\omega} + a)}{(e^{j\omega} + \frac1a)(e^{-j\omega} + \frac1a)} =
+\frac1{a^2}\frac{1 + a^2 + 2a\cos\omega}{1 + \frac1{a^2} +
 \frac2a\cos\omega} = \frac{1 + a^2 + 2a\cos\omega}{a^2 + 1 +
-2a\cos\omega} = 1
-</span> for every <span class="math inline">a\ne0</span> and every <span
+2a\cos\omega} = 1</span> for every <span
+class="math inline">a\ne0</span> and every <span
 class="math inline">\omega</span> (using <span
 class="math inline">e^{j\omega} + e^{-j\omega} =
 2\cos\omega</span>).</p>
@@ -773,13 +774,12 @@ the unit circle. In this course they must be strictly inside.)</li>
 </ul>
 <h3 id="example-arma13--is-it-canonical">Example: ARMA(1,3) — is it
 canonical?</h3>
-<p><span class="math display">
-y(t) = \frac{1 + 3z^{-1}}{2 + z^{-1}}\,e(t-2),\quad e\sim WN(0,1)
-\;\Longleftrightarrow\;
-y(t) = -\tfrac12y(t-1) + \tfrac12e(t-2) +
-\tfrac32e(t-3)\quad\text{(ARMA(1,3))}
-</span> Written as <span class="math inline">y(t) = \frac{z^{-2} +
-3z^{-3}}{2 + z^{-1}}e(t)</span>:</p>
+<p><span class="math display">y(t) = \frac{1 + 3z^{-1}}{2 +
+z^{-1}}\,e(t-2),\quad e\sim WN(0,1) \;\Longleftrightarrow\; y(t) =
+-\tfrac12y(t-1) + \tfrac12e(t-2) +
+\tfrac32e(t-3)\quad\text{(ARMA(1,3))}</span> Written as <span
+class="math inline">y(t) = \frac{z^{-2} + 3z^{-3}}{2 +
+z^{-1}}e(t)</span>:</p>
 <ul>
 <li>❌ <span class="math inline">C</span> and <span
 class="math inline">A</span> do not have the same degree (there's a
@@ -795,12 +795,12 @@ representation</h3>
 <p>Factor and multiply by the all-pass filter <span
 class="math inline">T(z) = \dfrac{3\,(1 + \frac13z^{-1})}{1 +
 3z^{-1}}</span>, which has <span class="math inline">|T(e^{j\omega})| =
-1</span>: <span class="math display">
-\frac{z^{-2}(1 + 3z^{-1})}{2(1 + \frac12z^{-1})}\cdot T(z) = \frac{1 +
-\frac13z^{-1}}{1 + \frac12z^{-1}}\cdot\frac32z^{-2}
-</span> Define the new driving noise <span class="math inline">\eta(t) =
-\tfrac32z^{-2}e(t) = \tfrac32e(t-2)</span>: <span
-class="math inline">E[\eta(t)] = \tfrac32E[e(t-2)] = 0</span>; <span
+1</span>: <span class="math display">\frac{z^{-2}(1 + 3z^{-1})}{2(1 +
+\frac12z^{-1})}\cdot T(z) = \frac{1 + \frac13z^{-1}}{1 +
+\frac12z^{-1}}\cdot\frac32z^{-2}</span> Define the new driving noise
+<span class="math inline">\eta(t) = \tfrac32z^{-2}e(t) =
+\tfrac32e(t-2)</span>: <span class="math inline">E[\eta(t)] =
+\tfrac32E[e(t-2)] = 0</span>; <span
 class="math inline">\operatorname{Var}[\eta(t)] = \tfrac94E[e(t-2)^2] =
 \tfrac94</span>. So <span class="math inline">\eta(t)\sim
 WN(0,\tfrac94)</span>.</p>
@@ -826,14 +826,12 @@ goes into the noise variance (multiplied by <span
 class="math inline">a^2</span>).</li>
 </ol>
 <h3 id="example-continued-result">Example (continued): result</h3>
-<p><span class="math display">
-y(t) = \frac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t),\quad \eta\sim
-WN(0,\tfrac94)
-\quad\Longleftrightarrow\quad
-y(t) = -\tfrac12y(t-1) + \eta(t) +
-\tfrac13\eta(t-1)\quad\textbf{ARMA(1,1)}
-</span> All four conditions hold, so this is the <strong>canonical
-representation</strong>, which is also the minimal-order one.</p>
+<p><span class="math display">y(t) = \frac{1 + \frac13z^{-1}}{1 +
+\frac12z^{-1}}\eta(t),\quad \eta\sim WN(0,\tfrac94)
+\quad\Longleftrightarrow\quad y(t) = -\tfrac12y(t-1) + \eta(t) +
+\tfrac13\eta(t-1)\quad\textbf{ARMA(1,1)}</span> All four conditions
+hold, so this is the <strong>canonical representation</strong>, which is
+also the minimal-order one.</p>
 <p>Check of the variance: originally <span class="math inline">C</span>
 had leading coefficient 1 (from <span class="math inline">z^{-2}</span>)
 with <span class="math inline">e\sim WN(0,1)</span> and the denominator
@@ -849,54 +847,49 @@ representations</h3>
 class="math inline">A(z)</span> can be written as an equivalent
 <strong>MA(<span class="math inline">\infty</span>)</strong> process
 (any IIR filter = an FIR(<span class="math inline">\infty</span>)
-filter). Example, AR(1): <span class="math display">
-y(t) = \frac1{1 - \frac12z^{-1}}e(t) =
-\sum_{k=0}^\infty\big(\tfrac12z^{-1}\big)^ke(t) = e(t) + \tfrac12e(t-1)
-+ \tfrac14e(t-2) + \tfrac18e(t-3) + \dots
-</span> which is the same as <span class="math inline">y(t) =
-\tfrac12y(t-1) + e(t)</span>.</p>
+filter). Example, AR(1): <span class="math display">y(t) = \frac1{1 -
+\frac12z^{-1}}e(t) = \sum_{k=0}^\infty\big(\tfrac12z^{-1}\big)^ke(t) =
+e(t) + \tfrac12e(t-1) + \tfrac14e(t-2) + \tfrac18e(t-3) + \dots</span>
+which is the same as <span class="math inline">y(t) = \tfrac12y(t-1) +
+e(t)</span>.</p>
 <p>Likewise, an ARMA process with an invertible <span
 class="math inline">C(z)</span> (zeros inside the unit circle) can be
 written as AR(<span class="math inline">\infty</span>). This is the
 basis of the "high-order ARX approximates anything" idea.</p>
 <h2 id="the-optimal-predictor">The optimal predictor</h2>
-<h3 id="the-prediction-problem-for-an-armanm-process">The prediction
-problem for an ARMA<span class="math inline">(n,m)</span> process</h3>
+<h3 id="the-prediction-problem-for-an-textarmanm-process">The prediction
+problem for an <span class="math inline">\text{ARMA}(n,m)</span>
+process</h3>
 <p>Model: <span class="math inline">y(t) =
 \dfrac{C(z)}{A(z)}e(t)</span>, <span class="math inline">e\sim
-WN(0,\lambda^2)</span>, with <span class="math display">
-C(z) = 1 + c_1z^{-1} + \dots + c_mz^{-m},\qquad A(z) = 1 + a_1z^{-1} +
-\dots + a_nz^{-n}.
-</span> <strong>Assumption</strong>: the model is in <strong>canonical
-representation</strong>. Monic, same degree: guaranteed by construction
-(constant term 1 in negative powers). Coprime, roots inside the unit
-circle: depend on the coefficients and must be checked.
-<strong>Problem</strong>: find the optimal <span
+WN(0,\lambda^2)</span>, with <span class="math display">C(z) = 1 +
+c_1z^{-1} + \dots + c_mz^{-m},\qquad A(z) = 1 + a_1z^{-1} + \dots +
+a_nz^{-n}.</span> <strong>Assumption</strong>: the model is in
+<strong>canonical representation</strong>. Monic, same degree:
+guaranteed by construction (constant term 1 in negative powers).
+Coprime, roots inside the unit circle: depend on the coefficients and
+must be checked. <strong>Problem</strong>: find the optimal <span
 class="math inline">k</span>-step-ahead predictor <span
 class="math inline">\hat y(t+k\mid t)</span>.</p>
 <h3 id="notation-prediction-error">Notation: prediction error</h3>
-<p><span class="math display">
-\varepsilon(t+k) = y(t+k) - \hat y(t+k\mid t)
-</span> (prediction error = true value at <span
+<p><span class="math display">\varepsilon(t+k) = y(t+k) - \hat y(t+k\mid
+t)</span> (prediction error = true value at <span
 class="math inline">t+k</span> − prediction made at time <span
 class="math inline">t</span>). Since all signals are stationary, we can
 shift everything by <span class="math inline">k</span>: <span
-class="math display">
-y(t+k) = \hat y(t+k\mid t) +
+class="math display">y(t+k) = \hat y(t+k\mid t) +
 \varepsilon(t+k)\quad\Longleftrightarrow\quad y(t) = \hat y(t\mid t-k) +
-\varepsilon(t)
-</span></p>
+\varepsilon(t)</span></p>
 <p>A more precise notation is <span
 class="math inline">\varepsilon_k(t)</span>, since the error depends on
 the horizon <span class="math inline">k</span>.</p>
 <h3 id="fundamental-property-of-the-optimal-predictor">Fundamental
 property of the optimal predictor</h3>
-<p><span class="math display">
-E\big[\hat y(t+k\mid t)\,\varepsilon(t+k)\big] = 0
-</span> The optimal predictor is <strong>uncorrelated with its own
-prediction error</strong>. If they were correlated, <span
-class="math inline">\varepsilon</span> would still contain useful
-information that the predictor hasn't used.</p>
+<p><span class="math display">E\big[\hat y(t+k\mid
+t)\,\varepsilon(t+k)\big] = 0</span> The optimal predictor is
+<strong>uncorrelated with its own prediction error</strong>. If they
+were correlated, <span class="math inline">\varepsilon</span> would
+still contain useful information that the predictor hasn't used.</p>
 <p>This is the <strong>orthogonality principle</strong> of
 minimum-variance estimation. More strongly: the optimal error is
 uncorrelated with <strong>all</strong> the data available at time <span
@@ -914,10 +907,9 @@ class="math inline">A(z)</span></h3>
 class="math inline">C(z)</span> by <span class="math inline">A(z)</span>
 (in powers of <span class="math inline">z^{-1}</span>). The result is
 <span class="math inline">E(z)</span> (quotient) and <span
-class="math inline">R(z)</span> (remainder): <span class="math display">
-C(z) = A(z)E(z) + R(z)\quad\Longleftrightarrow\quad \frac{C(z)}{A(z)} =
-E(z) + \frac{R(z)}{A(z)}
-</span></p>
+class="math inline">R(z)</span> (remainder): <span
+class="math display">C(z) = A(z)E(z) + R(z)\quad\Longleftrightarrow\quad
+\frac{C(z)}{A(z)} = E(z) + \frac{R(z)}{A(z)}</span></p>
 <ul>
 <li><span class="math inline">E(z) = e_0 + e_1z^{-1} + \dots +
 e_{k-1}z^{-(k-1)}</span>, with <span class="math inline">e_0 = 1</span>:
@@ -943,22 +935,21 @@ class="math inline">R(z) = -\tfrac1{18}z^{-2}</span>, <span
 class="math inline">\tilde R(z) = -\tfrac1{18}</span>.</p>
 <h3 id="decomposition-past-vs-future-innovations">Decomposition: past
 vs. future innovations</h3>
-<p><span class="math display">
-y(t) = \underbrace{E(z)e(t)}_{e(t),\dots,e(t-k+1)} +
-\underbrace{\frac{\tilde R(z)}{A(z)}e(t-k)}_{e(t-k),\,e(t-k-1),\dots}
-</span> Standing at time <span class="math inline">t-k</span> (the
-present), the first term is <strong>totally unpredictable</strong>: it
-depends only on future white-noise samples. The second term is
-<strong>totally known</strong>: it depends only on past noise.</p>
+<p><span class="math display">y(t) =
+\underbrace{E(z)e(t)}_{e(t),\dots,e(t-k+1)} + \underbrace{\frac{\tilde
+R(z)}{A(z)}e(t-k)}_{e(t-k),\,e(t-k-1),\dots}</span> Standing at time
+<span class="math inline">t-k</span> (the present), the first term is
+<strong>totally unpredictable</strong>: it depends only on future
+white-noise samples. The second term is <strong>totally known</strong>:
+it depends only on past noise.</p>
 <p>This is <em>the</em> idea of the whole derivation. White noise is
 unpredictable, so the best we can do for future noise samples is predict
 their mean, which is 0. What's left is the part driven by past noise,
 which is fully known.</p>
 <h3 id="optimal-predictor-from-noise">Optimal predictor "from
 noise"</h3>
-<p><span class="math display">
-\hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}e(t-k)
-</span> <strong>Optimality check</strong>: <span
+<p><span class="math display">\hat y(t\mid t-k) = \frac{\tilde
+R(z)}{A(z)}e(t-k)</span> <strong>Optimality check</strong>: <span
 class="math inline">\varepsilon(t) = y(t) - \hat y(t\mid t-k) =
 E(z)e(t)</span>, which depends on <span
 class="math inline">e(t),\dots,e(t-k+1)</span>. The predictor depends on
@@ -971,13 +962,11 @@ class="math inline">e(t)</span>, which can't be measured.</p>
 "from data" (the final formula)</h3>
 <p>From the canonical form, the inverse filter is stable: <span
 class="math inline">e(t) = \dfrac{A(z)}{C(z)}y(t)</span>. Substitute it
-into the predictor from noise: <span class="math display">
-\hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}z^{-k}\frac{A(z)}{C(z)}y(t)
-\;\Longrightarrow\;
-\boxed{\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}\,y(t-k)}
-\quad\Longleftrightarrow\quad
-\hat y(t+k\mid t) = \frac{\tilde R(z)}{C(z)}\,y(t)
-</span></p>
+into the predictor from noise: <span class="math display">\hat y(t\mid
+t-k) = \frac{\tilde R(z)}{A(z)}z^{-k}\frac{A(z)}{C(z)}y(t)
+\;\Longrightarrow\; \boxed{\hat y(t\mid t-k) = \frac{\tilde
+R(z)}{C(z)}\,y(t-k)} \quad\Longleftrightarrow\quad \hat y(t+k\mid t) =
+\frac{\tilde R(z)}{C(z)}\,y(t)</span></p>
 <p><strong>This is the formula to know by heart.</strong> Recipe for
 exercises:</p>
 <ol type="1">
@@ -1004,16 +993,17 @@ class="math inline">C</span>). <strong>Thanks to condition 4</strong> of
 the canonical representation, both are stable, so the predictor is
 stationary.</li>
 <li><span class="math inline">\varepsilon(t) = E(z)e(t)</span>: the
-prediction error is an <strong>MA<span
-class="math inline">(k-1)</span></strong> process.</li>
+prediction error is an <strong><span
+class="math inline">\text{MA}(k-1)</span></strong> process.</li>
 <li><strong>Special case <span class="math inline">k =
 1</span></strong>: the division stops after one step, so <span
 class="math inline">E(z) = 1</span> and <span class="math inline">R(z) =
 C(z) - A(z)</span> (this already contains the factor <span
-class="math inline">z^{-1}</span>): <span class="math display">
-\boxed{\hat y(t\mid t-1) = \frac{C(z) - A(z)}{C(z)}\,y(t)}
-</span> and <span class="math inline">\varepsilon(t) = e(t)</span>, so
-<span class="math inline">\operatorname{Var}[\varepsilon] =
+class="math inline">z^{-1}</span>): <span
+class="math display">\boxed{\hat y(t\mid t-1) = \frac{C(z) -
+A(z)}{C(z)}\,y(t)}</span> and <span class="math inline">\varepsilon(t) =
+e(t)</span>, so <span
+class="math inline">\operatorname{Var}[\varepsilon] =
 \lambda^2</span>.</li>
 </ul>
 <p>The one-step error <em>is</em> the white noise <span
@@ -1040,11 +1030,9 @@ variances.</p>
 <p>Write <span class="math inline">y(t) = \dfrac{z + 3}{2(z +
 \frac12)}z^{-1}e(t)</span> and multiply by the all-pass filter <span
 class="math inline">\dfrac{3(z + \frac13)}{z + 3}</span>: <span
-class="math display">
-y(t) = \frac{z + \frac13}{z + \frac12}\,\eta(t),\qquad \eta(t) =
-\tfrac32e(t-1)\sim WN\big(0, \tfrac94\big)\qquad\text{(canonical,
-ARMA(1,1))}
-</span></p>
+class="math display">y(t) = \frac{z + \frac13}{z +
+\frac12}\,\eta(t),\qquad \eta(t) = \tfrac32e(t-1)\sim WN\big(0,
+\tfrac94\big)\qquad\text{(canonical, ARMA(1,1))}</span></p>
 <h3 id="predictor-for-k--1-and-error-variance">Predictor for <span
 class="math inline">k = 1</span> and error variance</h3>
 <ul>
@@ -1057,9 +1045,8 @@ class="math inline">A(z) = 1 + \tfrac12z^{-1}</span>.</li>
 <li><span class="math inline">k = 1</span>: <span
 class="math inline">\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) =
 \dfrac{-\frac16z^{-1}}{1 + \frac13z^{-1}}y(t)</span>, i.e. in the time
-domain <span class="math display">
-\hat y(t\mid t-1) = -\tfrac13\hat y(t-1\mid t-2) - \tfrac16y(t-1).
-</span></li>
+domain <span class="math display">\hat y(t\mid t-1) = -\tfrac13\hat
+y(t-1\mid t-2) - \tfrac16y(t-1).</span></li>
 <li>Error: <span class="math inline">\varepsilon(t) = E(z)\eta(t) =
 \eta(t)</span> (<span class="math inline">E = 1</span>), <span
 class="math inline">\operatorname{Var}[\varepsilon] =
@@ -1089,13 +1076,12 @@ class="math inline">-\tfrac16z^{-1}</span>;</li>
 <p><span class="math inline">E(z) = 1 - \tfrac16z^{-1}</span>, <span
 class="math inline">R(z) = \tfrac1{12}z^{-2}</span>, <span
 class="math inline">\tilde R = \tfrac1{12}</span>: <span
-class="math display">
-\hat y(t\mid t-2) = \frac{1/12}{1 +
+class="math display">\hat y(t\mid t-2) = \frac{1/12}{1 +
 \frac13z^{-1}}y(t-2)\quad\Longleftrightarrow\quad\hat y(t\mid t-2) =
--\tfrac13\hat y(t-1\mid t-3) + \tfrac1{12}y(t-2)
-</span> Error: <span class="math inline">\varepsilon(t) = \eta(t) -
-\tfrac16\eta(t-1)</span>, so <span class="math inline">E[\varepsilon^2]
-= \big(1 + \tfrac1{36}\big)\tfrac94 = \tfrac{37}{16}</span>.</p>
+-\tfrac13\hat y(t-1\mid t-3) + \tfrac1{12}y(t-2)</span> Error: <span
+class="math inline">\varepsilon(t) = \eta(t) - \tfrac16\eta(t-1)</span>,
+so <span class="math inline">E[\varepsilon^2] = \big(1 +
+\tfrac1{36}\big)\tfrac94 = \tfrac{37}{16}</span>.</p>
 <h3 id="variance-of-the-prediction-error-as-a-function-of-k">Variance of
 the prediction error as a function of <span
 class="math inline">k</span></h3>
@@ -1136,25 +1122,23 @@ class="math inline">e_k^2\lambda^2</span> (the first <span
 class="math inline">k</span> coefficients of the long division don't
 change).</p>
 <h3 id="error-to-signal-ratio-esr">Error-to-Signal Ratio (ESR)</h3>
-<p><span class="math display">
-ESR(k) = \frac{\operatorname{Var}[y(t) - \hat y(t\mid
-t-k)]}{\operatorname{Var}[y(t)]},\qquad 0\le ESR(k)\le1
-</span> <span class="math inline">0</span> = perfect prediction; <span
-class="math inline">1</span> = no better than the trivial prediction
-<span class="math inline">m_y</span>. In our case: <span
-class="math inline">ESR(1) = \dfrac{9/4}{7/3} = \dfrac{27}{28}\approx
-0.96</span> (96%). A <strong>very bad</strong> prediction, but it's not
-our fault: it's the <em>optimal</em> one.</p>
+<p><span class="math display">ESR(k) = \frac{\operatorname{Var}[y(t) -
+\hat y(t\mid t-k)]}{\operatorname{Var}[y(t)]},\qquad 0\le
+ESR(k)\le1</span> <span class="math inline">0</span> = perfect
+prediction; <span class="math inline">1</span> = no better than the
+trivial prediction <span class="math inline">m_y</span>. In our case:
+<span class="math inline">ESR(1) = \dfrac{9/4}{7/3} =
+\dfrac{27}{28}\approx 0.96</span> (96%). A <strong>very bad</strong>
+prediction, but it's not our fault: it's the <em>optimal</em> one.</p>
 <h3 id="why-is-the-one-step-prediction-so-poor-here">Why is the one-step
 prediction so poor here?</h3>
 <p><span class="math inline">y(t) = \dfrac{z + \frac13}{z +
 \frac12}\eta(t)</span>: the zero at <span
 class="math inline">-\tfrac13</span> and the pole at <span
 class="math inline">-\tfrac12</span> almost cancel. <span
-class="math display">
-\Gamma_y(\omega) = \left|\frac{1 + \frac13e^{-j\omega}}{1 +
-\frac12e^{-j\omega}}\right|^{\mathbf 2}\cdot\frac94
-</span> The spectrum is relatively flat (<span
+class="math display">\Gamma_y(\omega) = \left|\frac{1 +
+\frac13e^{-j\omega}}{1 + \frac12e^{-j\omega}}\right|^{\mathbf
+2}\cdot\frac94</span> The spectrum is relatively flat (<span
 class="math inline">\Gamma_y(0) = \tfrac{16}9\approx1.78</span>, <span
 class="math inline">\Gamma_y(\pi) = 4</span>), so <span
 class="math inline">y(t)</span> is <strong>almost white noise</strong>,
@@ -1175,10 +1159,10 @@ them (<span class="math inline">|z| = 1 \Rightarrow |1/z| =
 class="math inline">+1</span></h3>
 <p>If <span class="math inline">A(z)</span> has roots at <span
 class="math inline">z = +1</span>: the special class
-<strong>ARIMA</strong> ("I" = integrator) <span class="math display">
-y(t) = \frac{C(z)}{A(z)(1 - z^{-1})^{\alpha}}e(t),\qquad \text{ARIMA}(n,
-\alpha, m)
-</span> (<span class="math inline">n</span> = AR order, <span
+<strong>ARIMA</strong> ("I" = integrator) <span
+class="math display">y(t) = \frac{C(z)}{A(z)(1 -
+z^{-1})^{\alpha}}e(t),\qquad \text{ARIMA}(n, \alpha, m)</span> (<span
+class="math inline">n</span> = AR order, <span
 class="math inline">\alpha</span> = number of integrators, <span
 class="math inline">m</span> = MA order).</p>
 <h3 id="special-case-arima010--random-walk">Special case: ARIMA(0,1,0) =
@@ -1190,10 +1174,9 @@ stationary</strong> (pole at <span class="math inline">z = 1</span>, its
 variance grows with <span class="math inline">t</span>), but it can
 still be predicted from past data, because <span
 class="math inline">C(z) = 1</span> is trivially invertible: <span
-class="math display">
-\hat y(t\mid t-1) = y(t-1)\quad\text{(&quot;tomorrow =
-today&quot;)},\qquad \operatorname{Var}[\varepsilon] = \lambda^2.
-</span></p>
+class="math display">\hat y(t\mid t-1) =
+y(t-1)\quad\text{(&quot;tomorrow = today&quot;)},\qquad
+\operatorname{Var}[\varepsilon] = \lambda^2.</span></p>
 <h2 id="toy-example-same-data-two-models">Toy example: same data, two
 models</h2>
 <h3 id="a-toy-example-practical-situation">A toy example: practical
@@ -1224,23 +1207,20 @@ class="math inline">z = \frac{1\pm\sqrt5}{4}\approx 0.81, -0.31</span>,
 both inside the unit circle ✓). <span class="math inline">k = 1</span>:
 <span class="math inline">\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) =
 \big(\tfrac12z^{-1} + \tfrac14z^{-2}\big)y(t)</span>, i.e. <span
-class="math display">
-\hat y(t\mid t-1) = \tfrac12y(t-1) + \tfrac14y(t-2)\qquad(\text{no
-recursive part since } C = 1)
-</span> <span class="math inline">\hat y(6\mid5) =
-\tfrac12\cdot(-\tfrac12) + \tfrac14\cdot0 = -\tfrac14</span>.</p>
+class="math display">\hat y(t\mid t-1) = \tfrac12y(t-1) +
+\tfrac14y(t-2)\qquad(\text{no recursive part since } C = 1)</span> <span
+class="math inline">\hat y(6\mid5) = \tfrac12\cdot(-\tfrac12) +
+\tfrac14\cdot0 = -\tfrac14</span>.</p>
 <p><strong>AR models give an FIR predictor</strong>: no past predictions
 are needed, and no initial conditions.</p>
 <h3 id="using-model-b-ma1">Using model B (MA(1))</h3>
 <p><span class="math inline">y(t) = (1 + \tfrac12z^{-1})e(t)</span>:
 MA(1), canonical (zero at <span class="math inline">-\tfrac12</span>).
-<span class="math display">
-\hat y(t\mid t-1) = \frac{C - A}{C}y(t) = \frac{\frac12z^{-1}}{1 +
-\frac12z^{-1}}y(t)
-\;\Longleftrightarrow\;
-\hat y(t\mid t-1) = -\tfrac12\hat y(t-1\mid t-2) + \tfrac12y(t-1)
-</span> This is <strong>recursive</strong>: we need past predictions.
-<span class="math inline">\hat y(6\mid5) = -\tfrac12\hat y(5\mid4) +
+<span class="math display">\hat y(t\mid t-1) = \frac{C - A}{C}y(t) =
+\frac{\frac12z^{-1}}{1 + \frac12z^{-1}}y(t) \;\Longleftrightarrow\; \hat
+y(t\mid t-1) = -\tfrac12\hat y(t-1\mid t-2) + \tfrac12y(t-1)</span> This
+is <strong>recursive</strong>: we need past predictions. <span
+class="math inline">\hat y(6\mid5) = -\tfrac12\hat y(5\mid4) +
 \tfrac12y(5)</span>, so we need <span class="math inline">\hat
 y(5\mid4)</span>.</p>
 <h3 id="compute-everything-starting-from-an-initial-condition">Compute
@@ -1286,12 +1266,12 @@ first: subtract the mean, fit and remove a linear trend, remove periodic
 components. Otherwise the identified model is meaningless.</p>
 <h3 id="step-2-choose-a-priori-a-parametric-model-class">Step 2: choose
 (a priori) a parametric model class</h3>
-<p><span class="math display">
-\mathcal M(\theta):\ y(t) = \frac{1 + c_1z^{-1} + \dots + c_mz^{-m}}{1 +
-a_1z^{-1} + \dots + a_nz^{-n}}e(t),\quad e\sim WN(0,\lambda^2)
-</span> <span class="math inline">\theta = [a_1, \dots, a_n, c_1, \dots,
+<p><span class="math display">\mathcal M(\theta):\ y(t) = \frac{1 +
+c_1z^{-1} + \dots + c_mz^{-m}}{1 + a_1z^{-1} + \dots +
+a_nz^{-n}}e(t),\quad e\sim WN(0,\lambda^2)</span> <span
+class="math inline">\theta = [a_1, \dots, a_n, c_1, \dots,
 c_m]^\top</span>, <span class="math inline">n_\theta = n + m</span>
-parameters: the ARMA<span class="math inline">(n,m)</span> model
+parameters: the <span class="math inline">\text{ARMA}(n,m)</span> model
 class.</p>
 <p><span class="math inline">\lambda^2</span> is not in <span
 class="math inline">\theta</span>: it is estimated afterwards as the
@@ -1307,15 +1287,13 @@ J(\theta_2)</span>. So <span class="math inline">J</span> lets us
 <strong>rank</strong> models.</p>
 <h3 id="our-choice-the-prediction-error-method-pem">Our choice: the
 Prediction Error Method (PEM)</h3>
-<p><span class="math display">
-J_N(\theta) = \frac1N\sum_{t=1}^N\big(y(t) - \hat y(t\mid
-t-1;\theta)\big)^2
-</span> <span class="math inline">N</span> data points, the whole
-dataset used for training. <span class="math inline">y(t)</span> is the
-measured output; <span class="math inline">\hat y(t\mid
-t-1;\theta)</span> is the one-step prediction made at <span
-class="math inline">t-1</span> by the model with parameters <span
-class="math inline">\theta</span>. <span
+<p><span class="math display">J_N(\theta) = \frac1N\sum_{t=1}^N\big(y(t)
+- \hat y(t\mid t-1;\theta)\big)^2</span> <span
+class="math inline">N</span> data points, the whole dataset used for
+training. <span class="math inline">y(t)</span> is the measured output;
+<span class="math inline">\hat y(t\mid t-1;\theta)</span> is the
+one-step prediction made at <span class="math inline">t-1</span> by the
+model with parameters <span class="math inline">\theta</span>. <span
 class="math inline">J_N(\theta)</span> is the <strong>sample variance of
 the one-step prediction error</strong> of model <span
 class="math inline">\mathcal M(\theta)</span> on the dataset.
@@ -1329,12 +1307,11 @@ class="math inline">\theta</span> leaves some predictable structure in
 the error, which increases its variance. So, asymptotically, minimising
 <span class="math inline">J_N</span> picks the true model.</p>
 <h3 id="step-4-optimisation">Step 4: optimisation</h3>
-<p><span class="math display">
-\hat\theta_N = \arg\min_\theta J_N(\theta)\ \Rightarrow\ \text{optimal
-model }\mathcal M(\hat\theta_N)
-</span> <strong>Step 5: validation</strong>: a final check that <span
-class="math inline">\mathcal M(\hat\theta_N)</span> is really good
-(whiteness test on the residuals, cross-validation...).</p>
+<p><span class="math display">\hat\theta_N = \arg\min_\theta
+J_N(\theta)\ \Rightarrow\ \text{optimal model }\mathcal
+M(\hat\theta_N)</span> <strong>Step 5: validation</strong>: a final
+check that <span class="math inline">\mathcal M(\hat\theta_N)</span> is
+really good (whiteness test on the residuals, cross-validation...).</p>
 <h3 id="three-possible-shapes-of-j_ntheta">Three possible shapes of
 <span class="math inline">J_N(\theta)</span></h3>
 <ol type="1">
@@ -1368,7 +1345,7 @@ models (least squares)</h2>
 data</h3>
 <ol type="1">
 <li>Dataset <span class="math inline">\{y(1),\dots,y(N)\}</span>.</li>
-<li>AR<span class="math inline">(n)</span> class: <span
+<li><span class="math inline">\text{AR}(n)</span> class: <span
 class="math inline">y(t) = \frac1{A(z)}e(t)</span>, <span
 class="math inline">A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}</span>,
 <span class="math inline">e\sim WN(0,\lambda^2)</span>, <span
@@ -1377,14 +1354,13 @@ class="math inline">n_\theta = n</span>.</li>
 <li>PEM criterion: <span class="math inline">J_N(\theta) =
 \frac1N\sum_t[y(t) - \hat y(t\mid t-1;\theta)]^2</span>.</li>
 </ol>
-<h3 id="arn-one-step-predictor">AR<span class="math inline">(n)</span>:
-one-step predictor</h3>
+<h3 id="textarn-one-step-predictor"><span
+class="math inline">\text{AR}(n)</span>: one-step predictor</h3>
 <p><span class="math inline">C(z) = 1</span>, so <span
 class="math inline">\hat y(t\mid t-1;\theta) = \frac{C - A}{C}y(t) = [1
 - A(z)]y(t) = -(a_1z^{-1} + \dots + a_nz^{-n})y(t)</span>: <span
-class="math display">
-\hat y(t\mid t-1;\theta) = -a_1y(t-1) - a_2y(t-2) - \dots - a_ny(t-n)
-</span></p>
+class="math display">\hat y(t\mid t-1;\theta) = -a_1y(t-1) - a_2y(t-2) -
+\dots - a_ny(t-n)</span></p>
 <ul>
 <li><strong>No recursive term</strong>: only measured past outputs are
 used, no past predictions.</li>
@@ -1394,27 +1370,24 @@ class="math inline">\theta</span>.</li>
 </ul>
 <h3 id="regression-form-quadratic-index">Regression form; quadratic
 index</h3>
-<p><span class="math display">
-\varphi(t) =
+<p><span class="math display">\varphi(t) =
 \begin{bmatrix}-y(t-1)\\-y(t-2)\\\vdots\\-y(t-n)\end{bmatrix}\in\mathbb
-R^n,\qquad
-\hat y(t\mid t-1;\theta) = \varphi^\top(t)\theta,\qquad
+R^n,\qquad \hat y(t\mid t-1;\theta) = \varphi^\top(t)\theta,\qquad
 J_N(\theta) = \frac1N\sum_{t=1}^N\big[y(t) -
-\varphi^\top(t)\theta\big]^2
-</span> Quadratic in <span class="math inline">\theta</span> (the
-regressor is known from the data). Minimise with <span
-class="math inline">\nabla_\theta J_N\big|_{\hat\theta_N} = 0</span>: a
-<strong>linear least-squares problem</strong>.</p>
+\varphi^\top(t)\theta\big]^2</span> Quadratic in <span
+class="math inline">\theta</span> (the regressor is known from the
+data). Minimise with <span class="math inline">\nabla_\theta
+J_N\big|_{\hat\theta_N} = 0</span>: a <strong>linear least-squares
+problem</strong>.</p>
 <h3 id="from-the-gradient-to-the-normal-equations">From the gradient to
 the normal equations</h3>
-<p><span class="math display">
-\nabla_\theta J_N(\theta) = -\frac2N\sum_{t=1}^N\varphi(t)\big[y(t) -
-\varphi^\top(t)\theta\big] = 0
+<p><span class="math display">\nabla_\theta J_N(\theta) =
+-\frac2N\sum_{t=1}^N\varphi(t)\big[y(t) - \varphi^\top(t)\theta\big] = 0
 \;\Longrightarrow\;
 \Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]\theta =
-\sum_{t=1}^N\varphi(t)y(t)
-</span> These are the <strong>normal equations</strong>: a square linear
-system in <span class="math inline">n</span> unknowns.</p>
+\sum_{t=1}^N\varphi(t)y(t)</span> These are the <strong>normal
+equations</strong>: a square linear system in <span
+class="math inline">n</span> unknowns.</p>
 <p><strong>Derivation step by step</strong></p>
 <p><span class="math inline">\dfrac{\partial}{\partial\theta}\big[y -
 \varphi^\top\theta\big]^2 = 2\big[y -
@@ -1423,17 +1396,16 @@ system in <span class="math inline">n</span> unknowns.</p>
 \sum\varphi\varphi^\top\theta</span>.</p>
 <h3 id="the-least-squares-estimate-unique-and-explicit">The
 least-squares estimate: unique and explicit</h3>
-<p><span class="math display">
-S_N\theta = r_N,\quad S_N = \sum_{t=1}^N\varphi(t)\varphi^\top(t)\
-(n\times n),\quad r_N = \sum_{t=1}^N\varphi(t)y(t)\ (n\times1)
-</span> <strong>Uniqueness</strong>: <span
+<p><span class="math display">S_N\theta = r_N,\quad S_N =
+\sum_{t=1}^N\varphi(t)\varphi^\top(t)\ (n\times n),\quad r_N =
+\sum_{t=1}^N\varphi(t)y(t)\ (n\times1)</span>
+<strong>Uniqueness</strong>: <span
 class="math inline">\det(S_N)\ne0</span> (equivalently, the regression
 matrix <span class="math inline">\Phi =
 [\varphi(1),\dots,\varphi(N)]^\top</span> has full column rank). Then:
-<span class="math display">
-\boxed{\hat\theta_N =
-\Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]^{-1}\Big[\sum_{t=1}^N\varphi(t)y(t)\Big]}
-</span> One-shot computation: no iterative nonlinear optimisation.</p>
+<span class="math display">\boxed{\hat\theta_N =
+\Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]^{-1}\Big[\sum_{t=1}^N\varphi(t)y(t)\Big]}</span>
+One-shot computation: no iterative nonlinear optimisation.</p>
 <ul>
 <li><span class="math inline">S_N</span> is always symmetric and
 <strong>positive semidefinite</strong>, so <span
@@ -1468,13 +1440,12 @@ auto-regression on <span class="math inline">\hat y</span>, linear in
 index</h3>
 <p>The sum starts at <span class="math inline">t = 2</span> (<span
 class="math inline">y(0)</span> is not available), so there are
-<strong>4</strong> terms: <span class="math display">
-J(a) = \frac14\sum_{t=2}^5\big(y(t) - a\,y(t-1)\big)^2 =
-\frac14\Big[\big(0 - \tfrac a2\big)^2 + (-1 - 0)^2 + \big(-\tfrac12 +
-a\big)^2 + \big(\tfrac14 + \tfrac a2\big)^2\Big]
-= \frac14\Big(\tfrac32a^2 - \tfrac34a + \tfrac{21}{16}\Big)
-</span> Quadratic in <span class="math inline">a</span>, minimised in
-closed form.</p>
+<strong>4</strong> terms: <span class="math display">J(a) =
+\frac14\sum_{t=2}^5\big(y(t) - a\,y(t-1)\big)^2 = \frac14\Big[\big(0 -
+\tfrac a2\big)^2 + (-1 - 0)^2 + \big(-\tfrac12 + a\big)^2 +
+\big(\tfrac14 + \tfrac a2\big)^2\Big] = \frac14\Big(\tfrac32a^2 -
+\tfrac34a + \tfrac{21}{16}\Big)</span> Quadratic in <span
+class="math inline">a</span>, minimised in closed form.</p>
 <h3 id="minimisation-and-optimal-estimate">Minimisation and optimal
 estimate</h3>
 <p><span class="math inline">\dfrac{dJ}{da} = \tfrac14\big(3a -
@@ -1491,16 +1462,14 @@ prediction <span class="math inline">\hat y(6\mid5) =
 \tfrac14</span> ✓</p>
 <h3 id="estimating-the-noise-variance">Estimating the noise
 variance</h3>
-<p><span class="math display">
-\hat\lambda^2 = J_N(\hat\theta_N) = \frac1N\sum_t\big(y(t) - \hat
-y(t\mid t-1;\hat\theta_N)\big)^2
-</span> It estimates the variance of the prediction error <span
+<p><span class="math display">\hat\lambda^2 = J_N(\hat\theta_N) =
+\frac1N\sum_t\big(y(t) - \hat y(t\mid t-1;\hat\theta_N)\big)^2</span> It
+estimates the variance of the prediction error <span
 class="math inline">e(t)</span>, and it equals the minimum value of the
-cost. Toy data: <span class="math display">
-\hat\lambda^2 = J\big(\tfrac14\big) = \frac14\Big(\frac32\cdot\frac1{16}
-- \frac34\cdot\frac14 + \frac{21}{16}\Big) = \frac14\cdot\frac{3 - 6 +
-42}{32} = \frac{39}{128}\approx0.305
-</span></p>
+cost. Toy data: <span class="math display">\hat\lambda^2 =
+J\big(\tfrac14\big) = \frac14\Big(\frac32\cdot\frac1{16} -
+\frac34\cdot\frac14 + \frac{21}{16}\Big) = \frac14\cdot\frac{3 - 6 +
+42}{32} = \frac{39}{128}\approx0.305</span></p>
 <h3 id="choosing-the-model-class-the-optimal-order">Choosing the model
 class: the optimal order</h3>
 <p>Which order <span class="math inline">n</span>? Typical approach: fit
@@ -1524,8 +1493,8 @@ J_N(\hat\theta_N)</span></li>
 class="math inline">J</span> on data not used for training.</p>
 <h2 id="identification-of-arma-models-iterative">Identification of ARMA
 models (iterative)</h2>
-<h3 id="identification-of-armanm-models">Identification of ARMA<span
-class="math inline">(n,m)</span> models</h3>
+<h3 id="identification-of-textarmanm-models">Identification of <span
+class="math inline">\text{ARMA}(n,m)</span> models</h3>
 <ol type="1">
 <li>Dataset <span class="math inline">D_N =
 \{y(1),\dots,y(N)\}</span>.</li>
@@ -1538,13 +1507,12 @@ class="math inline">n_\theta = n + m</span>.</li>
 </ol>
 <h3 id="arma-one-step-predictor-and-pem">ARMA one-step predictor and
 PEM</h3>
-<p><span class="math display">
-\hat y(t\mid t-1;\theta) = \frac{C(z;\theta) -
-A(z;\theta)}{C(z;\theta)}y(t),\qquad
+<p><span class="math display">\hat y(t\mid t-1;\theta) =
+\frac{C(z;\theta) - A(z;\theta)}{C(z;\theta)}y(t),\qquad
 \varepsilon(t;\theta) = \frac{A(z;\theta)}{C(z;\theta)}y(t),\qquad
 J_N(\theta) =
-\frac1N\sum_{t=1}^N\Big[\frac{A(z;\theta)}{C(z;\theta)}y(t)\Big]^2
-</span> <span class="math inline">A/C</span> is the model-dependent
+\frac1N\sum_{t=1}^N\Big[\frac{A(z;\theta)}{C(z;\theta)}y(t)\Big]^2</span>
+<span class="math inline">A/C</span> is the model-dependent
 <strong>whitening filter</strong>. Since <span
 class="math inline">C(z;\theta)</span> appears in the
 <strong>denominator</strong>, <span
@@ -1572,10 +1540,10 @@ approximation is built around a point where the curvature is
 <strong>negative</strong> (concave), its stationary point is a maximum,
 and the "step" goes the wrong way (back up the hill).</p>
 <h3 id="newtons-method-quasi-newton">Newton's method; quasi-Newton</h3>
-<p><strong>Newton's method</strong>: <span class="math display">
-\theta^{(i+1)} = \theta^{(i)} -
-\big[\nabla^2J_N(\theta^{(i)})\big]^{-1}\nabla J_N(\theta^{(i)})
-</span></p>
+<p><strong>Newton's method</strong>: <span
+class="math display">\theta^{(i+1)} = \theta^{(i)} -
+\big[\nabla^2J_N(\theta^{(i)})\big]^{-1}\nabla
+J_N(\theta^{(i)})</span></p>
 <ul>
 <li>✅ <strong>Faster</strong> than a simple gradient method (e.g.
 back-propagation in neural networks).</li>
@@ -1618,9 +1586,10 @@ choice of the model order: balanced ARMA models</h3>
 <p>General idea: try many model orders and choose the best. Use a
 sequence of <strong>balanced</strong> ARMA models: ARMA(1,0) (<span
 class="math inline">n_\theta = 1</span>), ARMA(1,1) (2), ARMA(2,1) (3),
-ARMA(2,2) (4), ... up to ARMA<span class="math inline">(M,M)</span>
-(<span class="math inline">n_\theta = 2M</span>). Unless there's a
-specific reason to use pure AR or MA, there's no reason to keep <span
+ARMA(2,2) (4), ... up to <span
+class="math inline">\text{ARMA}(M,M)</span> (<span
+class="math inline">n_\theta = 2M</span>). Unless there's a specific
+reason to use pure AR or MA, there's no reason to keep <span
 class="math inline">n</span> and <span class="math inline">m</span> very
 different (e.g. ARMA(3,3) rather than ARMA(1,5)). <span
 class="math inline">2M</span> can be large (e.g. 50), but it must
@@ -1644,11 +1613,10 @@ cross-validation</h3>
 <p>The best model has to balance <strong>error on the training
 data</strong> against <strong>ability to generalise</strong>. Classical
 approach: <strong>cross-validation</strong>. Split the data into <span
-class="math display">
-\underbrace{\{y(1),\dots,y(N/2)\}}_{\text{training set } \mathcal
+class="math display">\underbrace{\{y(1),\dots,y(N/2)\}}_{\text{training
+set } \mathcal
 D_T}\quad\underbrace{\{y(N/2+1),\dots,y(N)\}}_{\text{validation set }
-\mathcal D_V}
-</span> and run the identification for <span
+\mathcal D_V}</span> and run the identification for <span
 class="math inline">n_\theta = 1,\dots,2M</span>.</p>
 <h3 id="cross-validation-procedure">Cross-validation procedure</h3>
 <p>For each <span class="math inline">n_\theta = 1, 2, \dots,
@@ -1740,18 +1708,18 @@ equivalent one. That's why <span class="math inline">b_0</span> is free
 (not normalised to 1).</li>
 </ul>
 <p>Time domain (present time <span class="math inline">t-1</span>;
-everything on the right is known): <span class="math display">
-y(t) = -a_1y(t-1) - \dots - a_ny(t-n) + b_0u(t-1) + \dots + b_pu(t-p-1)
-</span></p>
+everything on the right is known): <span class="math display">y(t) =
+-a_1y(t-1) - \dots - a_ny(t-n) + b_0u(t-1) + \dots +
+b_pu(t-p-1)</span></p>
 <h3 id="prediction-and-optimisation">Prediction and optimisation</h3>
-<p><span class="math display">
-\hat y(t\mid t-1) = -a_1y(t-1) - \dots - a_ny(t-n) + b_0u(t-1) + \dots +
-b_pu(t-p-1) = \varphi^\top(t)\theta
-</span> <span class="math inline">J_N(\theta)</span> is
-<strong>quadratic</strong> in <span class="math inline">\theta</span>
-(type 1) ⇒ unique explicit LS solution, the same least-squares formula
-as for AR models, with <span class="math inline">\varphi(t) =
-[-y(t-1),\dots,-y(t-n),\ u(t-1),\dots,u(t-p-1)]^\top</span>.</p>
+<p><span class="math display">\hat y(t\mid t-1) = -a_1y(t-1) - \dots -
+a_ny(t-n) + b_0u(t-1) + \dots + b_pu(t-p-1) =
+\varphi^\top(t)\theta</span> <span
+class="math inline">J_N(\theta)</span> is <strong>quadratic</strong> in
+<span class="math inline">\theta</span> (type 1) ⇒ unique explicit LS
+solution, the same least-squares formula as for AR models, with <span
+class="math inline">\varphi(t) = [-y(t-1),\dots,-y(t-n),\
+u(t-1),\dots,u(t-p-1)]^\top</span>.</p>
 <h3 id="noise-in-real-data">Noise in real data</h3>
 <p>On real data the procedure above gives a <strong>badly wrong</strong>
 model: we <strong>ignored the noise</strong>. Noise that can't be
@@ -1775,21 +1743,21 @@ ARMAX adds a <span class="math inline">C(z)</span> to model coloured
 noise.</p>
 <h3 id="armax-a-new-class-of-models-for-io-systems">ARMAX: a new class
 of models for I/O systems</h3>
-<p><span class="math display">
-y(t) = a_1y(t-1) + \dots + a_ny(t-n) + e(t) + c_1e(t-1) + \dots +
-c_me(t-m) + b_0u(t-k) + \dots + b_pu(t-k-p),\quad e\sim WN(0,\lambda^2)
-</span> <strong>ARMAX<span class="math inline">(n, m, p +
-k)</span></strong>: AR order <span class="math inline">n</span>, MA
-order <span class="math inline">m</span>, exogenous (X) part with <span
+<p><span class="math display">y(t) = a_1y(t-1) + \dots + a_ny(t-n) +
+e(t) + c_1e(t-1) + \dots + c_me(t-m) + b_0u(t-k) + \dots +
+b_pu(t-k-p),\quad e\sim WN(0,\lambda^2)</span> <strong><span
+class="math inline">\text{ARMAX}(n, m, p + k)</span></strong>: AR order
+<span class="math inline">n</span>, MA order <span
+class="math inline">m</span>, exogenous (X) part with <span
 class="math inline">p+1</span> coefficients and <strong>pure delay <span
 class="math inline">k</span></strong>.</p>
 <h3 id="io-model-with-additive-noise">I/O model with additive noise</h3>
-<p><span class="math display">
-y(t) = \frac{B(z)}{A(z)}u(t-k) + \frac{C(z)}{A(z)}e(t)
-</span> An I/O model from <span class="math inline">u</span> to <span
-class="math inline">y</span>, plus an <strong>additive</strong> noise
-model (coloured noise built from white noise). Note that the two TFs
-share the denominator <span class="math inline">A(z)</span>.</p>
+<p><span class="math display">y(t) = \frac{B(z)}{A(z)}u(t-k) +
+\frac{C(z)}{A(z)}e(t)</span> An I/O model from <span
+class="math inline">u</span> to <span class="math inline">y</span>, plus
+an <strong>additive</strong> noise model (coloured noise built from
+white noise). Note that the two TFs share the denominator <span
+class="math inline">A(z)</span>.</p>
 <p>The common <span class="math inline">A(z)</span> is a modelling
 <em>choice</em> (the noise passes through the same dynamics as the
 input). Models with different denominators exist too (Box–Jenkins,
@@ -1809,14 +1777,13 @@ class="math inline">k</span>-step-ahead</strong> predictor.</p>
 from noise</h3>
 <p><span class="math inline">k</span> steps of long division: <span
 class="math inline">\frac{C}{A} = E + \frac{\tilde R z^{-k}}{A}</span>.
-Then <span class="math display">
-y(t) = \underbrace{\frac{B}{A}u(t-k)}_{\text{known at } t-k} +
+Then <span class="math display">y(t) =
+\underbrace{\frac{B}{A}u(t-k)}_{\text{known at } t-k} +
 \underbrace{E(z)e(t)}_{\text{unpredictable at } t-k} +
-\underbrace{\frac{\tilde R(z)}{A(z)}e(t-k)}_{\text{known at } t-k}
-</span> <span class="math display">
-\hat y(t\mid t-k) = \frac{B(z)}{A(z)}u(t-k) + \frac{\tilde
-R(z)}{A(z)}e(t-k)\qquad\text{(from noise)}
-</span></p>
+\underbrace{\frac{\tilde R(z)}{A(z)}e(t-k)}_{\text{known at }
+t-k}</span> <span class="math display">\hat y(t\mid t-k) =
+\frac{B(z)}{A(z)}u(t-k) + \frac{\tilde
+R(z)}{A(z)}e(t-k)\qquad\text{(from noise)}</span></p>
 <p>(The noise term can also be written <span
 class="math inline">\frac{\tilde R(z)z^{-k}}{A(z)}e(t)</span>: it
 involves only <strong>past</strong> noise, <span
@@ -1826,21 +1793,15 @@ class="math inline">e(t-k)</span> and before.)</p>
 <p>From the model, <span class="math inline">e(t) = \frac{A}{C}y(t) -
 \frac{B}{C}u(t-k)</span>. Substitute (with <span
 class="math inline">R(z) = \tilde R(z)z^{-k}</span>): <span
-class="math display">
-\hat y(t\mid t-k) = \frac BAu(t-k) + \frac RA\Big[\frac ACy(t) - \frac
-BCu(t-k)\Big]
-= \frac{B(C - R)}{AC}u(t-k) + \frac RCy(t)
-</span> Using <span class="math inline">C - R = AE</span>: <span
-class="math display">
-\boxed{\hat y(t\mid t-k) = \frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde
-R(z)}{C(z)}y(t-k)}
-</span></p>
+class="math display">\hat y(t\mid t-k) = \frac BAu(t-k) + \frac
+RA\Big[\frac ACy(t) - \frac BCu(t-k)\Big] = \frac{B(C - R)}{AC}u(t-k) +
+\frac RCy(t)</span> Using <span class="math inline">C - R = AE</span>:
+<span class="math display">\boxed{\hat y(t\mid t-k) =
+\frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde R(z)}{C(z)}y(t-k)}</span></p>
 <h3 id="optimal-predictor-from-data-and-prediction-error">Optimal
 predictor (from data) and prediction error</h3>
-<p><span class="math display">
-\hat y(t\mid t-k) = \frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde
-R(z)}{C(z)}y(t-k)
-</span></p>
+<p><span class="math display">\hat y(t\mid t-k) =
+\frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde R(z)}{C(z)}y(t-k)</span></p>
 <ul>
 <li>Remove the X part (<span class="math inline">B = 0</span>) and you
 get exactly the ARMA predictor.</li>
@@ -1851,10 +1812,9 @@ X part adds no uncertainty, since it is deterministic (known).</li>
 <h3 id="special-case-k--1">Special case <span class="math inline">k =
 1</span></h3>
 <p><span class="math inline">k = 1\Rightarrow E(z) =
-1\Rightarrow\varepsilon(t) = e(t)</span>: <span class="math display">
-\boxed{\hat y(t\mid t-1) = \frac{B(z)}{C(z)}u(t-1) + \frac{C(z) -
-A(z)}{C(z)}y(t)}
-</span></p>
+1\Rightarrow\varepsilon(t) = e(t)</span>: <span
+class="math display">\boxed{\hat y(t\mid t-1) = \frac{B(z)}{C(z)}u(t-1)
++ \frac{C(z) - A(z)}{C(z)}y(t)}</span></p>
 <p><strong>Sanity check on ARX</strong> (<span class="math inline">C =
 1</span>): <span class="math inline">\hat y(t\mid t-1) = B(z)u(t-1) + (1
 - A(z))y(t)</span>. That is exactly the ARX linear regression seen
@@ -1862,12 +1822,11 @@ before ✓.</p>
 <h3 id="identification-of-armax-models">Identification of ARMAX
 models</h3>
 <p>Dataset <span class="math inline">\{u(1..N)\}, \{y(1..N)\}</span>.
-Model class: <span class="math display">
-y(t) = \frac{B(z)}{A(z)}u(t-1) + \frac{C(z)}{A(z)}e(t),\quad
-\theta = [a_1..a_n,\ b_0..b_p,\ c_1..c_m]^\top,\ n_\theta = n + m + p +
-1
-</span> (noise part assumed canonical). Generic model:
-<strong>ARMAX<span class="math inline">(n, m, p+1)</span></strong>.</p>
+Model class: <span class="math display">y(t) = \frac{B(z)}{A(z)}u(t-1) +
+\frac{C(z)}{A(z)}e(t),\quad \theta = [a_1..a_n,\ b_0..b_p,\
+c_1..c_m]^\top,\ n_\theta = n + m + p + 1</span> (noise part assumed
+canonical). Generic model: <strong><span
+class="math inline">\text{ARMAX}(n, m, p+1)</span></strong>.</p>
 <h3 id="using-k--1-doesnt-lose-generality">Using <span
 class="math inline">k = 1</span> doesn't lose generality</h3>
 <p><span class="math inline">k = 1</span> is the <strong>most
@@ -1883,11 +1842,10 @@ assumes only the minimum possible delay, <span class="math inline">k =
 1</span>.</p>
 <h3 id="performance-index-pem-for-armax">Performance index (PEM) for
 ARMAX</h3>
-<p><span class="math display">
-J_N(\theta) =
+<p><span class="math display">J_N(\theta) =
 \frac1N\sum_{t=1}^N\Big(\frac{A(z;\theta)}{C(z;\theta)}y(t) -
-\frac{B(z;\theta)}{C(z;\theta)}u(t-1)\Big)^2
-</span> <span class="math inline">C(z;\theta)</span> is in the
+\frac{B(z;\theta)}{C(z;\theta)}u(t-1)\Big)^2</span> <span
+class="math inline">C(z;\theta)</span> is in the
 <strong>denominator</strong> ⇒ not quadratic in general.</p>
 <h3 id="optimisation-model-types-and-validation">Optimisation, model
 types, and validation</h3>
@@ -1943,12 +1901,12 @@ class="math inline">y(t)</span> as a <strong>time series</strong>
 (ARMA): <span class="math inline">e\to\frac CA\to y</span>.</p>
 <h3 id="example-3-an-environmental-air-system">Example 3: an
 environmental (air) system</h3>
-<p><span class="math inline">y(t)</span> = PM<span
-class="math inline">_{10}</span> concentration in Milan. Inputs: wind,
-rain, temperature, pressure, car traffic, heating in houses, ...
-Questions: is there a <strong>control variable</strong> (car traffic,
-via restrictions)? Are some inputs <strong>measurable</strong>? Are
-there inputs with a <strong>dominant</strong> effect? If yes →
+<p><span class="math inline">y(t)</span> = <span
+class="math inline">\text{PM}_{10}</span> concentration in Milan.
+Inputs: wind, rain, temperature, pressure, car traffic, heating in
+houses, ... Questions: is there a <strong>control variable</strong> (car
+traffic, via restrictions)? Are some inputs <strong>measurable</strong>?
+Are there inputs with a <strong>dominant</strong> effect? If yes →
 <strong>ARMAX</strong>.</p>
 <h3 id="choice-of-regressors-armax-vs-arma">Choice of regressors: ARMAX
 vs. ARMA</h3>
@@ -1993,8 +1951,8 @@ information</td>
 </table>
 <h2 id="exam-theory-questions">Exam theory questions</h2>
 <ol type="1">
-<li>Define ARMA<span class="math inline">(n,m)</span>, MA, AR. When is
-an ARMA process stationary? Give the TF and the spectrum.</li>
+<li>Define <span class="math inline">\text{ARMA}(n,m)</span>, MA, AR.
+When is an ARMA process stationary? Give the TF and the spectrum.</li>
 <li>Define the all-pass filter and prove <span
 class="math inline">|T(e^{j\omega})| = 1</span>. Define the canonical
 representation and explain the role of each of its four conditions.</li>

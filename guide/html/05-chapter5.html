@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 guide ��� 05-chapter5</title>
+  <title>MIDA 2 guide — 05-chapter5</title>
   <style>
     html {
       color: #1a1a1a;
@@ -162,18 +162,22 @@
       vertical-align: middle;
     }
   </style>
-  <style>
-  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
-  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
-  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
-  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
-  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
-  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
-  math[display=block]{overflow-x:auto;margin:.6em 0}
-  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
-  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
-  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
-  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -252,13 +256,11 @@ returns <span class="math inline">\hat x(t)</span>. We solve this as a
 <h3 id="sw-sensing-with-lti-systems-structure">SW-sensing with LTI
 systems: structure</h3>
 <p>If <span class="math inline">\mathcal S</span> is LTI, the SW sensor
-has the structure <span class="math display">
-\hat x(t\mid t) = \underbrace{S_{ux}(z)}_{\text{TF } u(t-1)\to\hat
-x(t\mid t)}u(t-1) + \underbrace{S_{yx}(z)}_{\text{TF } y(t)\to\hat
-x(t\mid t)}y(t)
-</span> <strong>Problem</strong>: estimate these TFs from data.
-<strong>Training dataset</strong>: <span
-class="math inline">\{u(1..N)\}</span>, <span
+has the structure <span class="math display">\hat x(t\mid t) =
+\underbrace{S_{ux}(z)}_{\text{TF } u(t-1)\to\hat x(t\mid t)}u(t-1) +
+\underbrace{S_{yx}(z)}_{\text{TF } y(t)\to\hat x(t\mid t)}y(t)</span>
+<strong>Problem</strong>: estimate these TFs from data. <strong>Training
+dataset</strong>: <span class="math inline">\{u(1..N)\}</span>, <span
 class="math inline">\{y(1..N)\}</span> <strong>and <span
 class="math inline">\{x(1..N)\}</span></strong>. This is
 <strong>supervised learning</strong>: in the training phase we need a
@@ -279,9 +281,9 @@ training.</strong> The KF can estimate states that are never
 measured.</p>
 <h3 id="parametric-models-with-system-identification">Parametric models
 with system identification</h3>
-<p><span class="math display">
-\hat x(t\mid t) = S_{ux}(z;\theta)\,u(t-1) + S_{yx}(z;\theta)\,y(t)
-</span> <span class="math inline">S_{ux}(z;\theta)</span> and <span
+<p><span class="math display">\hat x(t\mid t) = S_{ux}(z;\theta)\,u(t-1)
++ S_{yx}(z;\theta)\,y(t)</span> <span
+class="math inline">S_{ux}(z;\theta)</span> and <span
 class="math inline">S_{yx}(z;\theta)</span> are parametric models (e.g.
 TFs of ARX/ARMAX type) estimated from data with the methods of chapter
 2.2 (PEM, least squares...). It is a <strong>MIMO</strong>
@@ -378,9 +380,9 @@ FIR-like architecture with <strong>no recursive elements</strong>
 is bounded/continuous).</li>
 <li><strong>MIMO</strong>: <span class="math inline">u\in\mathbb
 R^m</span>, <span class="math inline">y\in\mathbb R^p</span>, <span
-class="math inline">x\in\mathbb R^n</span> ⇒ <span class="math display">
-f(\cdot;\theta):\ \mathbb R^{m\,n_u + p\,(n_y+1)}\to\mathbb R^n
-</span></li>
+class="math inline">x\in\mathbb R^n</span> ⇒ <span
+class="math display">f(\cdot;\theta):\ \mathbb R^{m\,n_u +
+p\,(n_y+1)}\to\mathbb R^n</span></li>
 <li>⚠️ <strong>Critical aspect</strong>: the input dimension of the NN
 can be <strong>very high</strong>. To capture slow dynamics without
 feedback you need long delay lines (<span class="math inline">n_u,
@@ -393,10 +395,8 @@ id="architecture-3-cascade-with-a-recursive-iir-like-scheme">Architecture
 <p>As in #2, but the static function is <strong>also</strong> fed with
 <strong>past values of the state</strong>: <span
 class="math inline">x(t-1),\dots,x(t-n_x)</span>: <span
-class="math display">
-\hat x(t\mid t) = f\big(u(t-1..t-n_u),\ y(t..t-n_y),\ x(t-1..t-n_x);\
-\theta\big)
-</span></p>
+class="math display">\hat x(t\mid t) = f\big(u(t-1..t-n_u),\
+y(t..t-n_y),\ x(t-1..t-n_x);\ \theta\big)</span></p>
 <ul>
 <li><strong>Training</strong>: the <strong>measured</strong> states are
 used as inputs (available in the training set). This is a static

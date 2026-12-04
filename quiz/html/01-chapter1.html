@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 quiz ��� 01-chapter1</title>
+  <title>MIDA 2 quiz — 01-chapter1</title>
   <style>
     html {
       color: #1a1a1a;
@@ -170,6 +170,10 @@
     td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
     blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
     math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
     hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
     code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
     @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
@@ -287,14 +291,11 @@ can be smaller than <span class="math inline">\dim x</span>.</p>
 class="math inline">k</span>. Which samples of the IR does it use?</p>
 <details><summary>Answer</summary>
 
-<p><span class="math display">
-\mathcal H_k = \begin{bmatrix}
-\omega(1) &amp; \omega(2) &amp; \cdots &amp; \omega(k)\\
-\omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(k+1)\\
-\vdots &amp; &amp; &amp; \vdots\\
+<p><span class="math display">\mathcal H_k = \begin{bmatrix} \omega(1)
+&amp; \omega(2) &amp; \cdots &amp; \omega(k)\\ \omega(2) &amp; \omega(3)
+&amp; \cdots &amp; \omega(k+1)\\ \vdots &amp; &amp; &amp; \vdots\\
 \omega(k) &amp; \omega(k+1) &amp; \cdots &amp; \omega(2k-1)
-\end{bmatrix}
-</span> It uses <span
+\end{bmatrix}</span> It uses <span
 class="math inline">\omega(1),\dots,\omega(2k-1)</span> (not <span
 class="math inline">\omega(0)</span>). It is constant along the
 anti-diagonals.</p>
@@ -513,9 +514,9 @@ z^{-1}(2 + z^{-1})u(t)</span>. The delay doesn't change a stationary
 process, and <span class="math inline">2 + z^{-1} = 2(1 +
 \tfrac12z^{-1})</span> has its zero in <span
 class="math inline">-\tfrac12</span>, inside the unit circle. Canonical
-form: <span class="math display">
-y(t) = \eta(t) + \tfrac12\eta(t-1),\qquad \eta\sim WN(0, 4\lambda^2)
-</span> An <strong>MA(1)</strong> process.</p>
+form: <span class="math display">y(t) = \eta(t) +
+\tfrac12\eta(t-1),\qquad \eta\sim WN(0, 4\lambda^2)</span> An
+<strong>MA(1)</strong> process.</p>
 </details>
 
 <p><strong>C2.</strong> <em>(like 2026-02-11 ex. 2.2)</em> <span

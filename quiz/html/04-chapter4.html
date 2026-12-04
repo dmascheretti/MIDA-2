@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 quiz ��� 04-chapter4</title>
+  <title>MIDA 2 quiz — 04-chapter4</title>
   <style>
     html {
       color: #1a1a1a;
@@ -170,6 +170,10 @@
     td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
     blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
     math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
     hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
     code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
     @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
@@ -208,10 +212,9 @@ href="../../guide/html/04-chapter4.html"><code>guide/04-chapter4.md</code></a></
 assumptions on the noises.</p>
 <details><summary>Answer</summary>
 
-<p><span class="math display">
-x(t+1) = Fx(t) + v_1(t),\qquad y(t) = Hx(t) + v_2(t)
-</span> <span class="math inline">v_1\sim WN(0, V_1)</span>, <span
-class="math inline">V_1 \succeq 0</span>; <span
+<p><span class="math display">x(t+1) = Fx(t) + v_1(t),\qquad y(t) =
+Hx(t) + v_2(t)</span> <span class="math inline">v_1\sim WN(0,
+V_1)</span>, <span class="math inline">V_1 \succeq 0</span>; <span
 class="math inline">v_2\sim WN(0, V_2)</span>, <span
 class="math inline">V_2 \succ 0</span>; <span
 class="math inline">E[v_1(t)v_2(t)^\top] = V_{12}</span>
@@ -225,17 +228,14 @@ with the noises.</p>
 predictor).</p>
 <details><summary>Answer</summary>
 
-<p><span class="math display">
-\begin{aligned}
-\hat x(t+1\mid t) &amp;= F\hat x(t\mid t-1) + K(t)e(t)\\
-\hat y(t\mid t-1) &amp;= H\hat x(t\mid t-1)\\
-e(t) &amp;= y(t) - \hat y(t\mid t-1)\\
-K(t) &amp;= (FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}\\
-P(t+1) &amp;= (FP(t)F^\top + V_1) - (FP(t)H^\top + V_{12})(HP(t)H^\top +
-V_2)^{-1}(FP(t)H^\top + V_{12})^\top
-\end{aligned}
-</span> Initial conditions: <span class="math inline">\hat x(1\mid0) =
-X_0</span>, <span class="math inline">P(1) = P_0</span>.</p>
+<p><span class="math display">\begin{aligned} \hat x(t+1\mid t) &amp;=
+F\hat x(t\mid t-1) + K(t)e(t)\\ \hat y(t\mid t-1) &amp;= H\hat x(t\mid
+t-1)\\ e(t) &amp;= y(t) - \hat y(t\mid t-1)\\ K(t) &amp;= (FP(t)H^\top +
+V_{12})(HP(t)H^\top + V_2)^{-1}\\ P(t+1) &amp;= (FP(t)F^\top + V_1) -
+(FP(t)H^\top + V_{12})(HP(t)H^\top + V_2)^{-1}(FP(t)H^\top +
+V_{12})^\top \end{aligned}</span> Initial conditions: <span
+class="math inline">\hat x(1\mid0) = X_0</span>, <span
+class="math inline">P(1) = P_0</span>.</p>
 </details>
 
 <p><strong>A3.</strong> What is <span

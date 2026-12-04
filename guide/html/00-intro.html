@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 guide ��� 00-intro</title>
+  <title>MIDA 2 guide — 00-intro</title>
   <style>
     html {
       color: #1a1a1a;
@@ -162,18 +162,22 @@
       vertical-align: middle;
     }
   </style>
-  <style>
-  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
-  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
-  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
-  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
-  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
-  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
-  math[display=block]{overflow-x:auto;margin:.6em 0}
-  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
-  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
-  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
-  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -273,10 +277,9 @@ out.</p>
 <h2 id="running-example-abs-braking">Running example: ABS braking</h2>
 <h3 id="reference-example-abs-for-a-car-block-diagram">Reference
 example: ABS for a car (block diagram)</h3>
-<p><span class="math display">
-u(t) = V(t)\ \longrightarrow\ \boxed{\text{Car dynamics (vehicle +
-wheels)}}\ \longrightarrow\ y(t) = \lambda(t)
-</span></p>
+<p><span class="math display">u(t) = V(t)\ \longrightarrow\
+\boxed{\text{Car dynamics (vehicle + wheels)}}\ \longrightarrow\ y(t) =
+\lambda(t)</span></p>
 <ul>
 <li><strong>Input</strong> <span class="math inline">u(t) = V(t)</span>:
 voltage applied to the electric motor of the brake actuator.</li>
@@ -289,10 +292,8 @@ e-motor. The thing we want to control is the wheel slip. Everything
 between them (motor, hydraulics, wheel, tyre, vehicle) is "the
 system".</p>
 <h3 id="longitudinal-wheel-slip">Longitudinal wheel slip</h3>
-<p><span class="math display">
-\lambda(t) = \frac{v(t) - \omega(t)\,R}{v(t)}, \qquad 0 \le \lambda(t)
-\le 1
-</span></p>
+<p><span class="math display">\lambda(t) = \frac{v(t) -
+\omega(t)\,R}{v(t)}, \qquad 0 \le \lambda(t) \le 1</span></p>
 <ul>
 <li><span class="math inline">v(t)</span>: longitudinal speed of the
 vehicle (wheel centre); <span class="math inline">\omega(t)</span>:
@@ -340,12 +341,11 @@ Typical <span class="math inline">\bar\lambda</span> on dry asphalt is
 about 0.1–0.2.</p>
 <h3 id="abs-control-when-the-driver-overshoots-the-peak">ABS: control
 when the driver overshoots the peak</h3>
-<p><span class="math display">
-\bar\lambda\ (\text{desired slip}) \to \boxed{\text{ABS control
-algorithm}} \xrightarrow{\ V(t)\ } \boxed{\text{System (vehicle +
-wheels)}} \to \lambda(t)
-</span> with feedback of <span class="math inline">\lambda(t)</span> to
-the controller.</p>
+<p><span class="math display">\bar\lambda\ (\text{desired slip}) \to
+\boxed{\text{ABS control algorithm}} \xrightarrow{\ V(t)\ }
+\boxed{\text{System (vehicle + wheels)}} \to \lambda(t)</span> with
+feedback of <span class="math inline">\lambda(t)</span> to the
+controller.</p>
 <ul>
 <li><strong>Why ABS is needed</strong>: if the driver asks for more slip
 than the optimum (overshoots the peak of <span
@@ -416,15 +416,11 @@ alternative.</p>
 <h3 id="two-modeling-approaches-white-box-vs-black-box">Two modeling
 approaches: white-box vs. black-box</h3>
 <p><strong>1. White-box modeling</strong>: the model comes from first
-principles, e.g. <span class="math display">
-\begin{cases}
-m\,\dot v = \sum F = -F_x \quad &amp;\text{(vehicle longitudinal
-dynamics, Newton)}\\
-J\,\dot\omega = R\,F_x - T_b \quad &amp;\text{(wheel rotational
-dynamics, } T_b \text{ = brake torque)}\\
-\ \vdots &amp; \text{(motor, hydraulics, ...)}
-\end{cases}
-</span></p>
+principles, e.g. <span class="math display">\begin{cases} m\,\dot v =
+\sum F = -F_x \quad &amp;\text{(vehicle longitudinal dynamics,
+Newton)}\\ J\,\dot\omega = R\,F_x - T_b \quad &amp;\text{(wheel
+rotational dynamics, } T_b \text{ = brake torque)}\\ \ \vdots &amp;
+\text{(motor, hydraulics, ...)} \end{cases}</span></p>
 <p><strong>2. Black-box modeling</strong>: run an
 <strong>experiment</strong> → collect <strong>data</strong> →
 <strong>learn</strong> the model from the data.</p>
@@ -514,15 +510,13 @@ sensor during testing).</li>
 </ul>
 <h3 id="summary-of-a-general-control-architecture-eg-abs">Summary of a
 general control architecture (e.g. ABS)</h3>
-<p><span class="math display">
-\underbrace{\text{Reference calculation \&amp; planning}}_{\text{e.g.
-desired slip}} \xrightarrow{\bar\lambda} \text{Control algorithm}
-\xrightarrow{u = V} \text{System (vehicle + wheels)}
-\xrightarrow{\lambda} \text{output}
-</span> <strong>Sensors</strong> measure some variables (e.g. wheel
-speeds). An estimator turns them into <span
-class="math inline">\hat\lambda</span>, which is fed back to the
-controller.</p>
+<p><span class="math display">\underbrace{\text{Reference calculation
+\&amp; planning}}_{\text{e.g. desired slip}} \xrightarrow{\bar\lambda}
+\text{Control algorithm} \xrightarrow{u = V} \text{System (vehicle +
+wheels)} \xrightarrow{\lambda} \text{output}</span>
+<strong>Sensors</strong> measure some variables (e.g. wheel speeds). An
+estimator turns them into <span class="math inline">\hat\lambda</span>,
+which is fed back to the controller.</p>
 <p>This course focuses on:</p>
 <ol type="1">
 <li><strong>System modeling</strong>: modeling the vehicle and its

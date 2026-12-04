@@ -17,19 +17,19 @@ Guide chapter: [`guide/00-intro.md`](../guide/00-intro.md)
 
 </details>
 
-**A2.** Define the longitudinal wheel slip. What do $\lambda = 0$ and $\lambda = 1$ mean?
+**A2.** Define the longitudinal wheel slip. What do $`\lambda = 0`$ and $`\lambda = 1`$ mean?
 
 <details><summary>Answer</summary>
 
-$\lambda = \dfrac{v - \omega R}{v}$ (braking). $\lambda = 0$: free-rolling wheel ($\omega R = v$). $\lambda = 1$: locked wheel ($\omega = 0$, $v > 0$).
+$`\lambda = \dfrac{v - \omega R}{v}`$ (braking). $`\lambda = 0`$: free-rolling wheel ($`\omega R = v`$). $`\lambda = 1`$: locked wheel ($`\omega = 0`$, $`v > 0`$).
 
 </details>
 
-**A3.** Why does the ABS control the slip around $\bar\lambda$?
+**A3.** Why does the ABS control the slip around $`\bar\lambda`$?
 
 <details><summary>Answer</summary>
 
-$F_x(\lambda)$ has a peak at $\bar\lambda$: maximum braking force. Beyond the peak the system is unstable (more slip → less force → the wheel locks), and a locked wheel gives less braking force and no steering. The ABS keeps $\lambda$ near $\bar\lambda$.
+$`F_x(\lambda)`$ has a peak at $`\bar\lambda`$: maximum braking force. Beyond the peak the system is unstable (more slip → less force → the wheel locks), and a locked wheel gives less braking force and no steering. The ABS keeps $`\lambda`$ near $`\bar\lambda`$.
 
 </details>
 
@@ -43,11 +43,11 @@ $F_x(\lambda)$ has a peak at $\bar\lambda$: maximum braking force. Beyond the pe
 
 </details>
 
-**A5.** Why can't we simply measure the vehicle speed $v$ to compute $\lambda$?
+**A5.** Why can't we simply measure the vehicle speed $`v`$ to compute $`\lambda`$?
 
 <details><summary>Answer</summary>
 
-GPS isn't always available (tunnels, urban canyons) and optical ground-speed sensors are expensive and unreliable (dirt, weather). So $v$ (and therefore $\lambda$) must be **estimated** from cheap measurements (wheel speeds, accelerations…): a SW-sensing problem.
+GPS isn't always available (tunnels, urban canyons) and optical ground-speed sensors are expensive and unreliable (dirt, weather). So $`v`$ (and therefore $`\lambda`$) must be **estimated** from cheap measurements (wheel speeds, accelerations…): a SW-sensing problem.
 
 </details>
 
@@ -55,7 +55,7 @@ GPS isn't always available (tunnels, urban canyons) and optical ground-speed sen
 
 <details><summary>Answer</summary>
 
-Learn directly the map from sensor measurements $s(t)$ to the control action $u(t)$, imitating a good existing controller. Risks: it's only as good as the data/controller it imitates, the data must cover all operating conditions, and closed-loop **stability guarantees** are hard to get.
+Learn directly the map from sensor measurements $`s(t)`$ to the control action $`u(t)`$, imitating a good existing controller. Risks: it's only as good as the data/controller it imitates, the data must cover all operating conditions, and closed-loop **stability guarantees** are hard to get.
 
 </details>
 
@@ -65,7 +65,7 @@ Learn directly the map from sensor measurements $s(t)$ to the control action $u(
 
 **B1.** In the ABS example, input and output of the system are
 
-(a) $u = \lambda$, $y = V$ (b) $u = V$ (motor voltage), $y = \lambda$ (slip) (c) $u = F_x$, $y = v$ (d) $u = \omega$, $y = v$
+(a) $`u = \lambda`$, $`y = V`$ (b) $`u = V`$ (motor voltage), $`y = \lambda`$ (slip) (c) $`u = F_x`$, $`y = v`$ (d) $`u = \omega`$, $`y = v`$
 
 <details><summary>Answer</summary>
 

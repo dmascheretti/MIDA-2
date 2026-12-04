@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MIDA 2 guide ��� 01-chapter1</title>
+  <title>MIDA 2 guide — 01-chapter1</title>
   <style>
     html {
       color: #1a1a1a;
@@ -162,18 +162,22 @@
       vertical-align: middle;
     }
   </style>
-  <style>
-  body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
-  h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
-  h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
-  table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
-  td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
-  blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
-  math[display=block]{overflow-x:auto;margin:.6em 0}
-  hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
-  code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
-  @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
-  </style>
+    <style>
+    body{max-width:980px;margin:0 auto;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;color:#1d2430;background:#fff}
+    h1{border-bottom:3px solid #2b59c3;padding-bottom:6px}
+    h2{margin-top:2.2em;color:#2b59c3;border-bottom:1px solid #d5dbe6;padding-bottom:4px}
+    table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+    td,th{border:1px solid #c9d1de;padding:5px 9px}th{background:#eef2fa}
+    blockquote{border-left:4px solid #2b59c3;background:#f4f7fd;margin:0;padding:6px 14px}
+    math[display=block]{overflow-x:auto;margin:.6em 0}
+    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;position:relative}
+    table{position:relative}
+    details{margin:.4em 0 .8em;padding:.3em .8em;border:1px solid #d5dbe6;border-radius:6px}
+    summary{cursor:pointer;font-weight:600;color:#2b59c3}
+    hr{border:0;border-top:1px dashed #c9d1de;margin:2em 0}
+    code{background:#f0f2f6;padding:1px 4px;border-radius:3px}
+    @media (prefers-color-scheme:dark){body{background:#14171c;color:#dde3ec}th{background:#22293a}td,th{border-color:#3a4458}blockquote{background:#1b2130}code{background:#22293a}h2,h1{color:#8fb0ff}}
+    </style>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -233,17 +237,13 @@ methods</em>, done with a <strong>state-space</strong> representation in
 the <strong>time domain</strong>.</li>
 <li>Pipeline in the picture: measured data <span
 class="math inline">u(t), y(t)</span> → impulse response →
-<strong>Hankel matrix</strong> <span class="math display">
-\mathcal H_{qd} =
-\begin{bmatrix}
-\omega(1) &amp; \omega(2) &amp; \cdots &amp; \omega(d)\\
-\omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(d+1)\\
-\vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
-\omega(q) &amp; \omega(q+1) &amp; \cdots &amp; \omega(q+d-1)
-\end{bmatrix}
-</span> → <strong>state-space model</strong> <span
-class="math inline">\;x(t+1) = Fx(t) + Gu(t),\quad y(t) =
-Hx(t)</span>.</li>
+<strong>Hankel matrix</strong> <span class="math display">\mathcal
+H_{qd} = \begin{bmatrix} \omega(1) &amp; \omega(2) &amp; \cdots &amp;
+\omega(d)\\ \omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(d+1)\\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots\\ \omega(q) &amp;
+\omega(q+1) &amp; \cdots &amp; \omega(q+d-1) \end{bmatrix}</span> →
+<strong>state-space model</strong> <span class="math inline">\;x(t+1) =
+Fx(t) + Gu(t),\quad y(t) = Hx(t)</span>.</li>
 </ul>
 <p>Note: the Hankel matrix starts from <span
 class="math inline">\omega(1)</span>, not <span
@@ -278,23 +278,20 @@ relation. The other two representations (transfer function and impulse
 response) are "external": they only describe the input→output map.</p>
 <h3 id="state-space-representation-of-an-lti-system">State-space
 representation of an LTI system</h3>
-<p><span class="math display">
-\begin{cases}
-x(t+1) = F\,x(t) + G\,u(t) &amp; \text{state equation (dynamic)}\\
-y(t) = H\,x(t) + D\,u(t) &amp; \text{output equation (static)}
-\end{cases}
-</span> | Object | Dimension | |---|---| | <span
-class="math inline">x(t)</span> | <span class="math inline">\mathbb
-R^n</span> (state) | | <span class="math inline">u(t)</span> | <span
-class="math inline">\mathbb R^m</span> (inputs) | | <span
-class="math inline">y(t)</span> | <span class="math inline">\mathbb
-R^p</span> (outputs) | | <span class="math inline">F</span> | <span
-class="math inline">n\times n</span> | | <span
-class="math inline">G</span> | <span class="math inline">n\times
-m</span> | | <span class="math inline">H</span> | <span
-class="math inline">p\times n</span> | | <span
-class="math inline">D</span> | <span class="math inline">p\times
-m</span> |</p>
+<p><span class="math display">\begin{cases} x(t+1) = F\,x(t) + G\,u(t)
+&amp; \text{state equation (dynamic)}\\ y(t) = H\,x(t) + D\,u(t) &amp;
+\text{output equation (static)} \end{cases}</span> | Object | Dimension
+| |---|---| | <span class="math inline">x(t)</span> | <span
+class="math inline">\mathbb R^n</span> (state) | | <span
+class="math inline">u(t)</span> | <span class="math inline">\mathbb
+R^m</span> (inputs) | | <span class="math inline">y(t)</span> | <span
+class="math inline">\mathbb R^p</span> (outputs) | | <span
+class="math inline">F</span> | <span class="math inline">n\times
+n</span> | | <span class="math inline">G</span> | <span
+class="math inline">n\times m</span> | | <span
+class="math inline">H</span> | <span class="math inline">p\times
+n</span> | | <span class="math inline">D</span> | <span
+class="math inline">p\times m</span> |</p>
 <p>SISO case (<span class="math inline">m = p = 1</span>): <span
 class="math inline">F</span> is <span class="math inline">n\times
 n</span>, <span class="math inline">G</span> is <span
@@ -354,30 +351,23 @@ unit disc. That is why the two conditions correspond.</p>
 id="example-siso-system-of-order-n--2-non-uniqueness-of-the-ss-representation">Example:
 SISO system of order <span class="math inline">n = 2</span>;
 non-uniqueness of the SS representation</h3>
-<p><span class="math display">
-\begin{cases}
-x_1(t+1) = \tfrac12 x_1(t) + 2u(t)\\
-x_2(t+1) = x_1(t) + 2x_2(t) + u(t)\\
-y(t) = \tfrac14 x_1(t) + \tfrac12 x_2(t)
-\end{cases}
-\quad\Rightarrow\quad
-F = \begin{bmatrix}\tfrac12 &amp; 0\\ 1 &amp; 2\end{bmatrix},\
-G = \begin{bmatrix}2\\1\end{bmatrix},\
-H = \begin{bmatrix}\tfrac14 &amp; \tfrac12\end{bmatrix},\
-D = 0
-</span> <span class="math inline">F</span> is lower triangular, so its
-eigenvalues are <span class="math inline">\tfrac12</span> and <span
+<p><span class="math display">\begin{cases} x_1(t+1) = \tfrac12 x_1(t) +
+2u(t)\\ x_2(t+1) = x_1(t) + 2x_2(t) + u(t)\\ y(t) = \tfrac14 x_1(t) +
+\tfrac12 x_2(t) \end{cases} \quad\Rightarrow\quad F =
+\begin{bmatrix}\tfrac12 &amp; 0\\ 1 &amp; 2\end{bmatrix},\ G =
+\begin{bmatrix}2\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 &amp;
+\tfrac12\end{bmatrix},\ D = 0</span> <span class="math inline">F</span>
+is lower triangular, so its eigenvalues are <span
+class="math inline">\tfrac12</span> and <span
 class="math inline">2</span>. Since <span class="math inline">|2| &gt;
 1</span>, the system is <strong>unstable</strong>.</p>
 <p><strong>Remark: the state-space representation is not
 unique.</strong> For any invertible <span
 class="math inline">T\in\mathbb R^{n\times n}</span>, the change of
 state <span class="math inline">x&#39; = Tx</span> gives <span
-class="math display">
-F&#39; = TFT^{-1},\quad G&#39; = TG,\quad H&#39; = HT^{-1},\quad D&#39;
-= D,
-</span> which is an equivalent realization of the <em>same</em>
-input-output system.</p>
+class="math display">F&#39; = TFT^{-1},\quad G&#39; = TG,\quad H&#39; =
+HT^{-1},\quad D&#39; = D,</span> which is an equivalent realization of
+the <em>same</em> input-output system.</p>
 <p>Proof of the remark: substitute <span class="math inline">x =
 T^{-1}x&#39;</span>: <span class="math inline">T^{-1}x&#39;(t+1) =
 FT^{-1}x&#39;(t) + Gu(t) \Rightarrow x&#39;(t+1) = TFT^{-1}x&#39;(t) +
@@ -420,19 +410,17 @@ difference equation as "polynomial in <span
 class="math inline">z^{-1}</span> × signal".</p>
 <h3 id="example-difference-equation-and-transfer-function">Example:
 difference equation and transfer function</h3>
-<p>Difference equation: <span class="math display">
-y(t) = -\tfrac16 y(t-1) + \tfrac18 y(t-2) + \tfrac12 u(t-1) + \tfrac14
-u(t-2)
-</span> (past-output terms = recursive / autoregressive part; input
-terms = exogenous part).</p>
+<p>Difference equation: <span class="math display">y(t) = -\tfrac16
+y(t-1) + \tfrac18 y(t-2) + \tfrac12 u(t-1) + \tfrac14 u(t-2)</span>
+(past-output terms = recursive / autoregressive part; input terms =
+exogenous part).</p>
 <p>Move all <span class="math inline">y</span> terms to the left and use
-<span class="math inline">z^{-1}</span>: <span class="math display">
-\Big(1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}\Big)\,y(t) = \Big(\tfrac12
-z^{-1} + \tfrac14 z^{-2}\Big)\,u(t)
-</span> <span class="math display">
-\Rightarrow\quad W(z) = \frac{y(t)}{u(t)} = \frac{\tfrac12 z^{-1} +
-\tfrac14 z^{-2}}{1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}}
-</span></p>
+<span class="math inline">z^{-1}</span>: <span
+class="math display">\Big(1 + \tfrac16 z^{-1} - \tfrac18
+z^{-2}\Big)\,y(t) = \Big(\tfrac12 z^{-1} + \tfrac14
+z^{-2}\Big)\,u(t)</span> <span class="math display">\Rightarrow\quad
+W(z) = \frac{y(t)}{u(t)} = \frac{\tfrac12 z^{-1} + \tfrac14 z^{-2}}{1 +
+\tfrac16 z^{-1} - \tfrac18 z^{-2}}</span></p>
 <p>Recipe: (1) collect all <span class="math inline">y</span> terms on
 the left; (2) replace <span class="math inline">y(t-k)</span> with <span
 class="math inline">z^{-k}y(t)</span>; (3) factor out <span
@@ -442,18 +430,14 @@ class="math inline">y(t)/u(t)</span>" is a formal notation: it means
 <span class="math inline">y(t) = W(z)u(t)</span>.</p>
 <h3 id="transfer-function-from-input-to-output">Transfer function from
 input to output</h3>
-<p><span class="math display">
-y(t) = \frac{\big(\tfrac12 + \tfrac14 z^{-1}\big)\,z^{-1}}{1 + \tfrac16
-z^{-1} - \tfrac18 z^{-2}}\,u(t)
-\qquad
+<p><span class="math display">y(t) = \frac{\big(\tfrac12 + \tfrac14
+z^{-1}\big)\,z^{-1}}{1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}}\,u(t) \qquad
 W(z) = \frac{B(z)\,z^{-1}}{A(z)},\quad B(z) = \tfrac12 + \tfrac14
-z^{-1},\ A(z) = 1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}
-</span> With <strong>positive powers of <span
-class="math inline">z</span></strong> (multiply numerator and
-denominator by <span class="math inline">z^2</span>): <span
-class="math display">
-W(z) = \frac{\tfrac12 z + \tfrac14}{z^2 + \tfrac16 z - \tfrac18}
-</span></p>
+z^{-1},\ A(z) = 1 + \tfrac16 z^{-1} - \tfrac18 z^{-2}</span> With
+<strong>positive powers of <span class="math inline">z</span></strong>
+(multiply numerator and denominator by <span
+class="math inline">z^2</span>): <span class="math display">W(z) =
+\frac{\tfrac12 z + \tfrac14}{z^2 + \tfrac16 z - \tfrac18}</span></p>
 <ul>
 <li>Poles: roots of <span class="math inline">z^2 + \tfrac16 z -
 \tfrac18 = 0</span>, i.e. <span class="math inline">z = \frac{-\frac16
@@ -469,9 +453,8 @@ system is strictly proper.</li>
 <h3 id="remark-wz-is-a-rational-function-of-z">Remark: <span
 class="math inline">W(z)</span> is a rational function of <span
 class="math inline">z</span></h3>
-<p><span class="math display">
-W(z) = \frac{B(z)}{A(z)}\,z^{-k}
-</span></p>
+<p><span class="math display">W(z) =
+\frac{B(z)}{A(z)}\,z^{-k}</span></p>
 <ul>
 <li><span class="math inline">B(z)</span> and <span
 class="math inline">A(z)</span> are polynomials, so <span
@@ -521,19 +504,17 @@ class="math inline">\omega(0) = 0</span>.</li>
 class="math inline">x(0) = 0</span>: <span class="math inline">x(1) =
 G</span>, <span class="math inline">y(1) = HG</span>, <span
 class="math inline">x(2) = FG</span>, <span class="math inline">y(2) =
-HFG</span>, ... So <span class="math display">
-\omega(0) = D,\qquad \omega(t) = H F^{t-1} G \quad (t \ge 1).
-</span> This formula is <strong>the key formula of the whole
-chapter</strong> (the Markov parameters). For a stable system <span
-class="math inline">\omega(t) \to 0</span> as <span
-class="math inline">t\to\infty</span>, because <span
+HFG</span>, ... So <span class="math display">\omega(0) = D,\qquad
+\omega(t) = H F^{t-1} G \quad (t \ge 1).</span> This formula is
+<strong>the key formula of the whole chapter</strong> (the Markov
+parameters). For a stable system <span class="math inline">\omega(t) \to
+0</span> as <span class="math inline">t\to\infty</span>, because <span
 class="math inline">F^{t-1} \to 0</span>.</p>
 <h3 id="input-output-relationship-as-a-convolution">Input-output
 relationship as a convolution</h3>
-<p><span class="math display">
-y(t) = \sum_{k=0}^{\infty} \omega(k)\,u(t-k)
-</span> The output is the convolution of the input with the
-impulse-response coefficients. The I.R. is an <em>invariant
+<p><span class="math display">y(t) = \sum_{k=0}^{\infty}
+\omega(k)\,u(t-k)</span> The output is the convolution of the input with
+the impulse-response coefficients. The I.R. is an <em>invariant
 property</em> of the system: it doesn't depend on the input.</p>
 <p>Why: by linearity and time invariance, the input is a sum of shifted,
 scaled impulses, <span class="math inline">u(t) = \sum_k
@@ -572,15 +553,14 @@ representations</h2>
 <p>Start from <span class="math inline">x(t+1) = Fx(t) + Gu(t)</span>,
 <span class="math inline">y(t) = Hx(t)</span> (with <span
 class="math inline">D = 0</span>) and apply the operator <span
-class="math inline">z</span>: <span class="math display">
-z\,x(t) = Fx(t) + Gu(t) \;\Rightarrow\; (zI - F)\,x(t) = G\,u(t)
-\;\Rightarrow\; x(t) = (zI-F)^{-1}G\,u(t)
-</span> <span class="math display">
-y(t) = \underbrace{H(zI - F)^{-1}G}_{W(z)}\;u(t)
-\qquad\Longrightarrow\qquad \boxed{W(z) = H(zI-F)^{-1}G\ (+D)}
-</span> <span class="math inline">I</span> is the <span
-class="math inline">n\times n</span> identity matrix. It is needed
-because <span class="math inline">z</span> is a scalar while <span
+class="math inline">z</span>: <span class="math display">z\,x(t) = Fx(t)
++ Gu(t) \;\Rightarrow\; (zI - F)\,x(t) = G\,u(t) \;\Rightarrow\; x(t) =
+(zI-F)^{-1}G\,u(t)</span> <span class="math display">y(t) =
+\underbrace{H(zI - F)^{-1}G}_{W(z)}\;u(t) \qquad\Longrightarrow\qquad
+\boxed{W(z) = H(zI-F)^{-1}G\ (+D)}</span> <span
+class="math inline">I</span> is the <span class="math inline">n\times
+n</span> identity matrix. It is needed because <span
+class="math inline">z</span> is a scalar while <span
 class="math inline">F</span> is a matrix.</p>
 <p>Since <span class="math inline">(zI - F)^{-1} =
 \dfrac{\operatorname{adj}(zI - F)}{\det(zI - F)}</span>, the
@@ -593,22 +573,16 @@ class="math inline">F</span>. The next example shows a case where they
 are a strict subset.</p>
 <h3 id="example-compute-the-tf-siso-n--2">Example: compute the TF (SISO,
 <span class="math inline">n = 2</span>)</h3>
-<p><span class="math display">
-\begin{cases}
-x_1(t+1) = x_1(t) + u(t)\\
-x_2(t+1) = \tfrac12 x_1(t) + 2x_2(t) + u(t)\\
-y(t) = x_1(t)
-\end{cases}
-\qquad
-F = \begin{bmatrix}1 &amp; 0\\ \tfrac12 &amp; 2\end{bmatrix},\ G =
-\begin{bmatrix}1\\1\end{bmatrix},\ H = \begin{bmatrix}1 &amp;
-0\end{bmatrix},\ D = 0
-</span> Eigenvalues of <span class="math inline">F</span> (triangular):
-<span class="math inline">1</span> and <span
-class="math inline">2</span>. Neither is strictly inside the unit
-circle: <span class="math inline">z = 2</span> is unstable, and <span
-class="math inline">z = 1</span> is on the unit circle (not
-asymptotically stable).</p>
+<p><span class="math display">\begin{cases} x_1(t+1) = x_1(t) + u(t)\\
+x_2(t+1) = \tfrac12 x_1(t) + 2x_2(t) + u(t)\\ y(t) = x_1(t) \end{cases}
+\qquad F = \begin{bmatrix}1 &amp; 0\\ \tfrac12 &amp; 2\end{bmatrix},\ G
+= \begin{bmatrix}1\\1\end{bmatrix},\ H = \begin{bmatrix}1 &amp;
+0\end{bmatrix},\ D = 0</span> Eigenvalues of <span
+class="math inline">F</span> (triangular): <span
+class="math inline">1</span> and <span class="math inline">2</span>.
+Neither is strictly inside the unit circle: <span class="math inline">z
+= 2</span> is unstable, and <span class="math inline">z = 1</span> is on
+the unit circle (not asymptotically stable).</p>
 <p><strong>Step 1.</strong> <span class="math inline">zI - F =
 \begin{bmatrix} z-1 &amp; 0\\ -\tfrac12 &amp; z-2\end{bmatrix}</span>,
 so <span class="math inline">(zI-F)^{-1} =
@@ -616,14 +590,12 @@ so <span class="math inline">(zI-F)^{-1} =
 z-1\end{bmatrix}</span> (using <span
 class="math inline">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1} =
 \frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}</span>).</p>
-<p><strong>Step 2.</strong> <span class="math display">
-W(z) =
+<p><strong>Step 2.</strong> <span class="math display">W(z) =
 \begin{bmatrix}1&amp;0\end{bmatrix}\frac{1}{(z-1)(z-2)}\begin{bmatrix}
 z-2 &amp; 0\\ \tfrac12 &amp;
-z-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}
-= \frac{z-2}{(z-1)(z-2)} = \frac{1}{z-1}
-</span> A single pole at <span class="math inline">z = 1</span>: not
-asymptotically stable.</p>
+z-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix} =
+\frac{z-2}{(z-1)(z-2)} = \frac{1}{z-1}</span> A single pole at <span
+class="math inline">z = 1</span>: not asymptotically stable.</p>
 <p>The factor <span class="math inline">(z - 2)</span>
 <strong>cancels</strong>. The unstable eigenvalue <span
 class="math inline">2</span> doesn't show up in the TF. Here's why:
@@ -660,35 +632,29 @@ and/or not fully reachable (controllable)</strong>.</li>
 </ul>
 <p>Key theorem (Kalman decomposition): the TF only "sees" the part of
 the system that is <strong>both reachable and observable</strong>. So:
-<span class="math display">
-\text{order of } W(z) = n \iff \text{the SS realization is fully
-reachable and fully observable (a *minimal* realization).}
-</span> Consequence for identification: from I/O data we can only
-identify the reachable + observable part. The realizations we construct
-are therefore always <strong>minimal</strong>.</p>
+<span class="math display">\text{order of } W(z) = n \iff \text{the SS
+realization is fully reachable and fully observable (a \textit{minimal}
+realization).}</span> Consequence for identification: from I/O data we
+can only identify the reachable + observable part. The realizations we
+construct are therefore always <strong>minimal</strong>.</p>
 <h3 id="2-tf--1-ss-realization">#2 (TF) → #1 (SS): realization</h3>
 <p>Problem: the realization is <strong>not unique</strong>; there are
 infinitely many equivalent ones (see the change of basis <span
 class="math inline">x&#39; = Tx</span>). One of them is the
 <strong>controllable (reachable) canonical form</strong>. Given the
-strictly proper SISO TF <span class="math display">
-W(z) = \frac{b_1 z^{n-1} + b_2 z^{n-2} + \dots + b_n}{z^n + a_1 z^{n-1}
-+ \dots + a_n}
-</span> (order <span class="math inline">n</span> = denominator degree;
-the leading coefficient of the denominator can always be made 1;
+strictly proper SISO TF <span class="math display">W(z) = \frac{b_1
+z^{n-1} + b_2 z^{n-2} + \dots + b_n}{z^n + a_1 z^{n-1} + \dots +
+a_n}</span> (order <span class="math inline">n</span> = denominator
+degree; the leading coefficient of the denominator can always be made 1;
 strictly proper ⇒ numerator degree <span class="math inline">&lt;
-n</span>): <span class="math display">
-F = \begin{bmatrix}
-0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0\\
-0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0\\
-\vdots &amp; &amp; &amp; \ddots &amp; \vdots\\
-0 &amp; 0 &amp; \cdots &amp; 0 &amp; 1\\
--a_n &amp; -a_{n-1} &amp; \cdots &amp; -a_2 &amp; -a_1
-\end{bmatrix},\quad
-G = \begin{bmatrix}0\\0\\\vdots\\0\\1\end{bmatrix},\quad
-H = \begin{bmatrix} b_n &amp; b_{n-1} &amp; \cdots &amp;
-b_1\end{bmatrix},\quad D = 0
-</span></p>
+n</span>): <span class="math display">F = \begin{bmatrix} 0 &amp; 1
+&amp; 0 &amp; \cdots &amp; 0\\ 0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0\\
+\vdots &amp; &amp; &amp; \ddots &amp; \vdots\\ 0 &amp; 0 &amp; \cdots
+&amp; 0 &amp; 1\\ -a_n &amp; -a_{n-1} &amp; \cdots &amp; -a_2 &amp; -a_1
+\end{bmatrix},\quad G =
+\begin{bmatrix}0\\0\\\vdots\\0\\1\end{bmatrix},\quad H = \begin{bmatrix}
+b_n &amp; b_{n-1} &amp; \cdots &amp; b_1\end{bmatrix},\quad D =
+0</span></p>
 <p>How to remember it: the <strong>last row of <span
 class="math inline">F</span></strong> holds the denominator
 coefficients, <em>negated and in reverse order</em>. <span
@@ -699,20 +665,16 @@ if numerator and denominator have no common roots.</p>
 <h3 id="example-realization-of-a-strictly-proper-tf-n--3">Example:
 realization of a strictly proper TF (<span class="math inline">n =
 3</span>)</h3>
-<p><span class="math display">
-W(z) = \frac{2z^2 + \tfrac12 z + \tfrac14}{z^3 + \tfrac14 z^2 + \tfrac13
-z + \tfrac15}
+<p><span class="math display">W(z) = \frac{2z^2 + \tfrac12 z +
+\tfrac14}{z^3 + \tfrac14 z^2 + \tfrac13 z + \tfrac15}
 \quad\Rightarrow\quad a_1 = \tfrac14,\ a_2 = \tfrac13,\ a_3 =
-\tfrac15;\quad b_1 = 2,\ b_2 = \tfrac12,\ b_3 = \tfrac14
-</span> <span class="math display">
-F = \begin{bmatrix} 0&amp;1&amp;0\\0&amp;0&amp;1\\ -\tfrac15 &amp;
--\tfrac13 &amp; -\tfrac14\end{bmatrix},\quad
-G = \begin{bmatrix}0\\0\\1\end{bmatrix},\quad
-H = \begin{bmatrix}\tfrac14 &amp; \tfrac12 &amp; 2\end{bmatrix},\quad D
-= 0
-</span> Order <span class="math inline">n = 3</span>; strictly proper
-(numerator degree 2 &lt; 3). This is <em>one</em> possible
-realization.</p>
+\tfrac15;\quad b_1 = 2,\ b_2 = \tfrac12,\ b_3 = \tfrac14</span> <span
+class="math display">F = \begin{bmatrix} 0&amp;1&amp;0\\0&amp;0&amp;1\\
+-\tfrac15 &amp; -\tfrac13 &amp; -\tfrac14\end{bmatrix},\quad G =
+\begin{bmatrix}0\\0\\1\end{bmatrix},\quad H = \begin{bmatrix}\tfrac14
+&amp; \tfrac12 &amp; 2\end{bmatrix},\quad D = 0</span> Order <span
+class="math inline">n = 3</span>; strictly proper (numerator degree 2
+&lt; 3). This is <em>one</em> possible realization.</p>
 <h3 id="2-tf--3-ir-long-division">#2 (TF) → #3 (IR): long division</h3>
 <p>Example: <span class="math inline">W(z) = \dfrac{1}{z - \tfrac12} =
 \dfrac{z^{-1}}{1 - \tfrac12 z^{-1}}</span>. In the time domain, <span
@@ -740,23 +702,18 @@ class="math inline">z</span> (start from the lowest power of <span
 class="math inline">z^{-1}</span>).</p>
 <h3 id="2--3-impulse-response-and-the-geometric-series-shortcut">#2 →
 #3: impulse response, and the geometric-series shortcut</h3>
-<p><span class="math display">
-W(z) = \frac{z^{-1}}{1 - \tfrac12 z^{-1}} = 0 + 1\,z^{-1} + \tfrac12
-z^{-2} + \tfrac14 z^{-3} + \tfrac18 z^{-4} + \tfrac1{16}z^{-5} + \dots
-</span> <span class="math display">
-y(t) = 0\cdot u(t) + 1\cdot u(t-1) + \tfrac12 u(t-2) + \tfrac14 u(t-3) +
-\dots,\qquad
-\text{I.R.} = \{0,\ 1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\ \tfrac1{16},\
-\dots\}
-</span> More elegant: use the geometric series <span
-class="math inline">\sum_{k=0}^\infty a^k = \dfrac{1}{1-a}</span> (for
-<span class="math inline">|a| &lt; 1</span>): <span
-class="math display">
-W(z) = z^{-1}\cdot\frac{1}{1 - \tfrac12 z^{-1}} =
-z^{-1}\sum_{k=0}^\infty\big(\tfrac12 z^{-1}\big)^k
-\;\Rightarrow\; \omega(t) = \big(\tfrac12\big)^{t-1}\ (t\ge1),\quad
-\omega(0) = 0
-</span></p>
+<p><span class="math display">W(z) = \frac{z^{-1}}{1 - \tfrac12 z^{-1}}
+= 0 + 1\,z^{-1} + \tfrac12 z^{-2} + \tfrac14 z^{-3} + \tfrac18 z^{-4} +
+\tfrac1{16}z^{-5} + \dots</span> <span class="math display">y(t) =
+0\cdot u(t) + 1\cdot u(t-1) + \tfrac12 u(t-2) + \tfrac14 u(t-3) +
+\dots,\qquad \text{I.R.} = \{0,\ 1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\
+\tfrac1{16},\ \dots\}</span> More elegant: use the geometric series
+<span class="math inline">\sum_{k=0}^\infty a^k = \dfrac{1}{1-a}</span>
+(for <span class="math inline">|a| &lt; 1</span>): <span
+class="math display">W(z) = z^{-1}\cdot\frac{1}{1 - \tfrac12 z^{-1}} =
+z^{-1}\sum_{k=0}^\infty\big(\tfrac12 z^{-1}\big)^k \;\Rightarrow\;
+\omega(t) = \big(\tfrac12\big)^{t-1}\ (t\ge1),\quad \omega(0) =
+0</span></p>
 <p>In general, for a first-order system <span class="math inline">W(z) =
 \dfrac{b\,z^{-1}}{1 - a z^{-1}}</span> you get <span
 class="math inline">\omega(t) = b\,a^{t-1}</span> for <span
@@ -792,15 +749,15 @@ is a "truncated impulse response" model. This idea comes back in chapter
 <p>Definition: for a discrete-time signal <span
 class="math inline">s(t)</span> with <span class="math inline">s(t) =
 0</span> for <span class="math inline">t &lt; 0</span>, the
-<strong>Z-transform</strong> is <span class="math display">
-\mathcal Z\big(s(t)\big) = \sum_{t=0}^{+\infty} s(t)\,z^{-t}
-</span> (it is a function of <span class="math inline">z</span>, not of
-<span class="math inline">t</span>, and it is the transform of a
-<em>signal</em>). One can prove: <span class="math display">
-\boxed{W(z) = \mathcal Z\big(\omega(t)\big) =
-\sum_{t=0}^{+\infty}\omega(t)\,z^{-t}}
-</span> <strong>The TF of a system is the Z-transform of a special
-signal: its impulse response.</strong></p>
+<strong>Z-transform</strong> is <span class="math display">\mathcal
+Z\big(s(t)\big) = \sum_{t=0}^{+\infty} s(t)\,z^{-t}</span> (it is a
+function of <span class="math inline">z</span>, not of <span
+class="math inline">t</span>, and it is the transform of a
+<em>signal</em>). One can prove: <span class="math display">\boxed{W(z)
+= \mathcal Z\big(\omega(t)\big) =
+\sum_{t=0}^{+\infty}\omega(t)\,z^{-t}}</span> <strong>The TF of a system
+is the Z-transform of a special signal: its impulse
+response.</strong></p>
 <p>In practice this formula is <strong>not very useful</strong>: we need
 <em>all</em> values of the I.R. up to <span
 class="math inline">\infty</span>, and the I.R. must be known exactly
@@ -811,21 +768,15 @@ a rational function. The 4SID method (below) solves it robustly.</p>
 <h3 id="1-ss--3-ir">#1 (SS) → #3 (IR)</h3>
 <p>With <span class="math inline">D = 0</span> and zero initial
 conditions <span class="math inline">x(0) = 0</span>, simulate: <span
-class="math display">
-\begin{aligned}
-x(1) &amp;= Gu(0) &amp; y(1) &amp;= HGu(0)\\
-x(2) &amp;= FGu(0) + Gu(1) &amp; y(2) &amp;= HFGu(0) + HGu(1)\\
+class="math display">\begin{aligned} x(1) &amp;= Gu(0) &amp; y(1) &amp;=
+HGu(0)\\ x(2) &amp;= FGu(0) + Gu(1) &amp; y(2) &amp;= HFGu(0) + HGu(1)\\
 x(3) &amp;= F^2Gu(0) + FGu(1) + Gu(2) &amp; y(3) &amp;= HF^2Gu(0) +
-HFGu(1) + HGu(2)
-\end{aligned}
-</span> Generalising: <span class="math display">
-y(t) = 0\cdot u(t) + \underbrace{HG}_{\omega(1)}u(t-1) +
-\underbrace{HFG}_{\omega(2)}u(t-2) +
-\underbrace{HF^2G}_{\omega(3)}u(t-3) + \dots
-</span> <span class="math display">
-\boxed{\omega(t) = \begin{cases} 0 &amp; t \le 0\\ HF^{t-1}G &amp; t
-&gt; 0\end{cases}}
-</span></p>
+HFGu(1) + HGu(2) \end{aligned}</span> Generalising: <span
+class="math display">y(t) = 0\cdot u(t) +
+\underbrace{HG}_{\omega(1)}u(t-1) + \underbrace{HFG}_{\omega(2)}u(t-2) +
+\underbrace{HF^2G}_{\omega(3)}u(t-3) + \dots</span> <span
+class="math display">\boxed{\omega(t) = \begin{cases} 0 &amp; t \le 0\\
+HF^{t-1}G &amp; t &gt; 0\end{cases}}</span></p>
 <p><strong>Learn this derivation by heart</strong>: it is a classic
 theory question. The numbers <span class="math inline">\omega(t) =
 HF^{t-1}G</span> are called the <strong>Markov parameters</strong> of
@@ -857,12 +808,11 @@ of the system (as in the example above), and (b) the factorisation of
 the Hankel matrix, which is the heart of 4SID.</p>
 <h3 id="observability-definition">Observability: definition</h3>
 <p>The system is <strong>fully observable</strong> if and only if the
-observability matrix <span class="math display">
-\mathcal O = \begin{bmatrix} H\\ HF\\ HF^2\\ \vdots\\
-HF^{n-1}\end{bmatrix}\qquad (\text{size } pn\times n;\ n\times n \text{
-for SISO})
-</span> is full rank: <span
-class="math inline">\operatorname{rank}(\mathcal O) = n</span>.</p>
+observability matrix <span class="math display">\mathcal O =
+\begin{bmatrix} H\\ HF\\ HF^2\\ \vdots\\ HF^{n-1}\end{bmatrix}\qquad
+(\text{size } pn\times n;\ n\times n \text{ for SISO})</span> is full
+rank: <span class="math inline">\operatorname{rank}(\mathcal O) =
+n</span>.</p>
 <ul>
 <li><strong>Interpretation</strong>: by "watching" the output <span
 class="math inline">y(t)</span> we can <strong>reconstruct
@@ -890,11 +840,10 @@ Kalman filter</strong> to work (chapter 2.4).</p>
 (reachability): definition</h3>
 <p>The system is <strong>fully controllable (reachable)</strong> if and
 only if the controllability (reachability) matrix <span
-class="math display">
-\mathcal R = \begin{bmatrix} G &amp; FG &amp; F^2G &amp; \cdots &amp;
-F^{n-1}G\end{bmatrix}\qquad(n\times mn)
-</span> is full rank: <span
-class="math inline">\operatorname{rank}(\mathcal R) = n</span>.</p>
+class="math display">\mathcal R = \begin{bmatrix} G &amp; FG &amp; F^2G
+&amp; \cdots &amp; F^{n-1}G\end{bmatrix}\qquad(n\times mn)</span> is
+full rank: <span class="math inline">\operatorname{rank}(\mathcal R) =
+n</span>.</p>
 <ul>
 <li><strong>Interpretation</strong>: by driving the input <span
 class="math inline">u(t)</span> we can <strong>influence (move)</strong>
@@ -913,19 +862,16 @@ rank <span class="math inline">n</span>. (In discrete time,
 for the same matrix.)</p>
 <h3 id="example-two-state-system-not-observable">Example: two-state
 system (not observable)</h3>
-<p><span class="math display">
-\begin{cases} x_1(t+1) = \tfrac12 x_1(t)\\ x_2(t+1) = \tfrac13 x_2(t) +
-u(t)\\ y(t) = \tfrac14 x_1(t)\end{cases}
+<p><span class="math display">\begin{cases} x_1(t+1) = \tfrac12 x_1(t)\\
+x_2(t+1) = \tfrac13 x_2(t) + u(t)\\ y(t) = \tfrac14 x_1(t)\end{cases}
 \qquad F = \begin{bmatrix}\tfrac12&amp;0\\0&amp;\tfrac13\end{bmatrix},\
 G = \begin{bmatrix}0\\1\end{bmatrix},\ H = \begin{bmatrix}\tfrac14 &amp;
-0\end{bmatrix},\ D = 0
-</span> <span class="math display">
-\mathcal O = \begin{bmatrix} H\\HF\end{bmatrix} =
-\begin{bmatrix}\tfrac14 &amp; 0\\ \tfrac18 &amp; 0\end{bmatrix},\quad
-\operatorname{rank}(\mathcal O) = 1 &lt; 2 \Rightarrow \text{NOT
-observable.}
-</span> Block diagram: <span class="math inline">u</span> only drives
-<span class="math inline">x_2</span>, the output only reads <span
+0\end{bmatrix},\ D = 0</span> <span class="math display">\mathcal O =
+\begin{bmatrix} H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 &amp; 0\\
+\tfrac18 &amp; 0\end{bmatrix},\quad \operatorname{rank}(\mathcal O) = 1
+&lt; 2 \Rightarrow \text{NOT observable.}</span> Block diagram: <span
+class="math inline">u</span> only drives <span
+class="math inline">x_2</span>, the output only reads <span
 class="math inline">x_1</span>, and the two blocks are not
 connected.</p>
 <p>The TF is <span class="math inline">W(z) = H(zI-F)^{-1}G = 0</span>:
@@ -939,13 +885,11 @@ example with the coupling term <span class="math inline">\tfrac16
 x_2(t)</span>: observability</h3>
 <p>Second system: <span class="math inline">x_1(t+1) = \tfrac12 x_1(t) +
 \tfrac16 x_2(t)</span>, everything else unchanged, so <span
-class="math display">
-F = \begin{bmatrix}\tfrac12 &amp; \tfrac16\\ 0 &amp;
-\tfrac13\end{bmatrix},\quad
-\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14
-&amp; 0\\ \tfrac18 &amp; \tfrac1{24}\end{bmatrix},\quad
-\operatorname{rank} = 2 = n \Rightarrow \text{fully observable.}
-</span></p>
+class="math display">F = \begin{bmatrix}\tfrac12 &amp; \tfrac16\\ 0
+&amp; \tfrac13\end{bmatrix},\quad \mathcal O =
+\begin{bmatrix}H\\HF\end{bmatrix} = \begin{bmatrix}\tfrac14 &amp; 0\\
+\tfrac18 &amp; \tfrac1{24}\end{bmatrix},\quad \operatorname{rank} = 2 =
+n \Rightarrow \text{fully observable.}</span></p>
 <h3 id="same-example-controllability">Same example: controllability</h3>
 <table>
 <thead>
@@ -1000,30 +944,26 @@ realization</strong> of that part.</p>
 <p>Built from the I.R. <span class="math inline">\{\omega(1), \omega(2),
 \dots\}</span> (without <span class="math inline">\omega(0)</span>), the
 <strong>Hankel matrix of order <span
-class="math inline">n</span></strong> is <span class="math display">
-\mathcal H_n = \begin{bmatrix}
-\omega(1) &amp; \omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(n)\\
-\omega(2) &amp; \omega(3) &amp; \omega(4) &amp; \cdots &amp;
-\omega(n+1)\\
-\vdots &amp; &amp; &amp; \ddots &amp; \vdots\\
-\omega(n) &amp; \omega(n+1) &amp; \omega(n+2) &amp; \cdots &amp;
-\omega(2n-1)
-\end{bmatrix}\qquad(n\times n)
-</span> It is <strong>constant along the anti-diagonals</strong>: entry
-<span class="math inline">(i,j)</span> is <span
+class="math inline">n</span></strong> is <span
+class="math display">\mathcal H_n = \begin{bmatrix} \omega(1) &amp;
+\omega(2) &amp; \omega(3) &amp; \cdots &amp; \omega(n)\\ \omega(2) &amp;
+\omega(3) &amp; \omega(4) &amp; \cdots &amp; \omega(n+1)\\ \vdots &amp;
+&amp; &amp; \ddots &amp; \vdots\\ \omega(n) &amp; \omega(n+1) &amp;
+\omega(n+2) &amp; \cdots &amp; \omega(2n-1) \end{bmatrix}\qquad(n\times
+n)</span> It is <strong>constant along the anti-diagonals</strong>:
+entry <span class="math inline">(i,j)</span> is <span
 class="math inline">\omega(i+j-1)</span>. The last element is <span
 class="math inline">\omega(2n-1)</span>.</p>
 <h3 id="factorisation-of-the-hankel-matrix">Factorisation of the Hankel
 matrix</h3>
 <p>Since <span class="math inline">\omega(i+j-1) = HF^{i+j-2}G =
-(HF^{i-1})(F^{j-1}G)</span>, <span class="math display">
-\boxed{\mathcal H_n = \mathcal O\cdot\mathcal R},\qquad
-\mathcal O = \begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix}\ (n
-\text{ block rows}),\quad
-\mathcal R = \begin{bmatrix}G &amp; FG &amp; \cdots &amp;
-F^{n-1}G\end{bmatrix}\ (n \text{ block columns}).
-</span> <strong>This factorisation is the key step exploited by subspace
-identification (4SID).</strong></p>
+(HF^{i-1})(F^{j-1}G)</span>, <span class="math display">\boxed{\mathcal
+H_n = \mathcal O\cdot\mathcal R},\qquad \mathcal O =
+\begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix}\ (n \text{ block
+rows}),\quad \mathcal R = \begin{bmatrix}G &amp; FG &amp; \cdots &amp;
+F^{n-1}G\end{bmatrix}\ (n \text{ block columns}).</span> <strong>This
+factorisation is the key step exploited by subspace identification
+(4SID).</strong></p>
 <p>Consequences:</p>
 <ol type="1">
 <li>If the realization is minimal, <span
@@ -1062,11 +1002,9 @@ identification from arbitrary I/O data is beyond this course, but
 case, Step 1: find the order <span class="math inline">n</span></h3>
 <p>Build <span class="math inline">\mathcal H_1, \mathcal H_2, \mathcal
 H_3, \dots</span> with increasing size and check the rank of each: <span
-class="math display">
-\mathcal H_1 = [\omega(1)],\quad \mathcal H_2 =
+class="math display">\mathcal H_1 = [\omega(1)],\quad \mathcal H_2 =
 \begin{bmatrix}\omega(1)&amp;\omega(2)\\\omega(2)&amp;\omega(3)\end{bmatrix},\quad
-\mathcal H_3 = \dots
-</span> As long as <span
+\mathcal H_3 = \dots</span> As long as <span
 class="math inline">\operatorname{rank}(\mathcal H_k) = k</span> (full
 rank), keep going. <strong>The first time <span
 class="math inline">\mathcal H_{n+1}</span> is NOT full rank</strong>
@@ -1095,13 +1033,12 @@ rectangular matrices</h3>
 <p><span class="math inline">\mathcal H_{n+1}</span> is <span
 class="math inline">(n+1)\times(n+1)</span> with rank <span
 class="math inline">n</span>. Factorise it as <span
-class="math display">
-\mathcal H_{n+1} = \mathcal O_{n+1}\,\mathcal R_{n+1},\qquad
-\mathcal O_{n+1} = \begin{bmatrix}H\\HF\\\vdots\\HF^{n}\end{bmatrix}\
-\big((n+1)\times n\big),\quad
-\mathcal R_{n+1} = \begin{bmatrix}G &amp; FG &amp; \cdots &amp;
-F^nG\end{bmatrix}\ \big(n\times(n+1)\big).
-</span> <span class="math inline">\mathcal O_{n+1}</span> and <span
+class="math display">\mathcal H_{n+1} = \mathcal O_{n+1}\,\mathcal
+R_{n+1},\qquad \mathcal O_{n+1} =
+\begin{bmatrix}H\\HF\\\vdots\\HF^{n}\end{bmatrix}\ \big((n+1)\times
+n\big),\quad \mathcal R_{n+1} = \begin{bmatrix}G &amp; FG &amp; \cdots
+&amp; F^nG\end{bmatrix}\ \big(n\times(n+1)\big).</span> <span
+class="math inline">\mathcal O_{n+1}</span> and <span
 class="math inline">\mathcal R_{n+1}</span> are the <em>extended</em>
 observability and controllability matrices (one block more than <span
 class="math inline">n</span>).</p>
@@ -1118,10 +1055,9 @@ find <span class="math inline">F</span> "uses up" one block row.</p>
 <h3 id="step-3-estimate-hat-h-and-hat-g">Step 3: estimate <span
 class="math inline">\hat H</span> and <span class="math inline">\hat
 G</span></h3>
-<p><span class="math display">
-\hat H = \mathcal O_{n+1}(1,:)\quad\text{(first block row)},\qquad \hat
-G = \mathcal R_{n+1}(:,1)\quad\text{(first block column)}.
-</span></p>
+<p><span class="math display">\hat H = \mathcal
+O_{n+1}(1,:)\quad\text{(first block row)},\qquad \hat G = \mathcal
+R_{n+1}(:,1)\quad\text{(first block column)}.</span></p>
 <p>Directly from the structure: the first block row of <span
 class="math inline">\mathcal O</span> is <span
 class="math inline">H</span>, the first block column of <span
@@ -1132,18 +1068,17 @@ class="math inline">m</span> columns.</p>
 <h3 id="estimate-hat-f-shift-invariance-of-mathcal-o_n1">Estimate <span
 class="math inline">\hat F</span>: shift-invariance of <span
 class="math inline">\mathcal O_{n+1}</span></h3>
-<p>Define <span class="math display">
-\mathcal O_1 = \mathcal O_{n+1}(1\!:\!n,\ :) =
-\begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix},\qquad
-\mathcal O_2 = \mathcal O_{n+1}(2\!:\!n+1,\ :) =
-\begin{bmatrix}HF\\HF^2\\\vdots\\HF^{n}\end{bmatrix}.
-</span> <strong>Shift-invariance property</strong>: <span
+<p>Define <span class="math display">\mathcal O_1 = \mathcal
+O_{n+1}(1\!:\!n,\ :) =
+\begin{bmatrix}H\\HF\\\vdots\\HF^{n-1}\end{bmatrix},\qquad \mathcal O_2
+= \mathcal O_{n+1}(2\!:\!n+1,\ :) =
+\begin{bmatrix}HF\\HF^2\\\vdots\\HF^{n}\end{bmatrix}.</span>
+<strong>Shift-invariance property</strong>: <span
 class="math inline">\mathcal O_2 = \mathcal O_1\,F</span>. Since <span
 class="math inline">\mathcal O_1</span> is <span
 class="math inline">n\times n</span> and invertible (the system is
-observable): <span class="math display">
-\boxed{\hat F = \mathcal O_1^{-1}\,\mathcal O_2}
-</span></p>
+observable): <span class="math display">\boxed{\hat F = \mathcal
+O_1^{-1}\,\mathcal O_2}</span></p>
 <p>"Shift invariance": moving down one block row in <span
 class="math inline">\mathcal O</span> is the same as multiplying on the
 right by <span class="math inline">F</span>. This is the trick that
@@ -1205,10 +1140,9 @@ method became a central and powerful technique.</li>
 <h2 id="4sid-with-noisy-data-svd">4SID with noisy data (SVD)</h2>
 <h3 id="real-case-noisy-measurement-of-the-ir">Real case: noisy
 measurement of the I.R.</h3>
-<p><span class="math display">
-\tilde y(t) = \omega(t) + \eta(t)
-</span> <span class="math inline">\tilde y(t)</span>: measured signal;
-<span class="math inline">\omega(t)</span>: clean (true) I.R.; <span
+<p><span class="math display">\tilde y(t) = \omega(t) + \eta(t)</span>
+<span class="math inline">\tilde y(t)</span>: measured signal; <span
+class="math inline">\omega(t)</span>: clean (true) I.R.; <span
 class="math inline">\eta(t)</span>: additive measurement noise. Dataset:
 <span class="math inline">\{\tilde y(0), \tilde y(1), \dots, \tilde
 y(N)\}</span>.</p>
@@ -1216,14 +1150,12 @@ y(N)\}</span>.</p>
 id="step-1-noisy-case-build-one-shot-the-hankel-matrix-with-all-the-data">Step
 1 (noisy case): build "one shot" the Hankel matrix with ALL the
 data</h3>
-<p><span class="math display">
-\tilde{\mathcal H}_{qd} = \begin{bmatrix}
-\tilde y(1) &amp; \tilde y(2) &amp; \cdots &amp; \tilde y(d)\\
-\tilde y(2) &amp; \tilde y(3) &amp; \cdots &amp; \tilde y(d+1)\\
-\vdots &amp; &amp; \ddots &amp; \vdots\\
-\tilde y(q) &amp; \tilde y(q+1) &amp; \cdots &amp; \tilde y(q+d-1)
-\end{bmatrix}\in\mathbb R^{q\times d}
-</span> <strong>Choice of <span class="math inline">q</span> and <span
+<p><span class="math display">\tilde{\mathcal H}_{qd} = \begin{bmatrix}
+\tilde y(1) &amp; \tilde y(2) &amp; \cdots &amp; \tilde y(d)\\ \tilde
+y(2) &amp; \tilde y(3) &amp; \cdots &amp; \tilde y(d+1)\\ \vdots &amp;
+&amp; \ddots &amp; \vdots\\ \tilde y(q) &amp; \tilde y(q+1) &amp; \cdots
+&amp; \tilde y(q+d-1) \end{bmatrix}\in\mathbb R^{q\times d}</span>
+<strong>Choice of <span class="math inline">q</span> and <span
 class="math inline">d</span></strong></p>
 <ul>
 <li>The last sample used is <span class="math inline">\tilde
@@ -1246,11 +1178,9 @@ anti-diagonal), and the SVD averages the noise out.</p>
 <h3 id="step-2-svd-of-tildemathcal-h_qd-the-key-new-step">Step 2: SVD of
 <span class="math inline">\tilde{\mathcal H}_{qd}</span> (the key new
 step)</h3>
-<p><span class="math display">
-\tilde{\mathcal H}_{qd} = \tilde U\,\tilde\Sigma\,\tilde V^\top,\qquad
-\tilde U: q\times q,\quad \tilde\Sigma: q\times d,\quad \tilde V:
-d\times d
-</span></p>
+<p><span class="math display">\tilde{\mathcal H}_{qd} = \tilde
+U\,\tilde\Sigma\,\tilde V^\top,\qquad \tilde U: q\times q,\quad
+\tilde\Sigma: q\times d,\quad \tilde V: d\times d</span></p>
 <ul>
 <li><span class="math inline">\tilde U</span> and <span
 class="math inline">\tilde V</span> are square and
@@ -1268,13 +1198,10 @@ class="math inline">\tilde{\mathcal H}_{qd}</span>.</li>
 </ul>
 <h3 id="svd-of-the-hankel-matrix-singular-values">SVD of the Hankel
 matrix: singular values</h3>
-<p><span class="math display">
-\tilde\Sigma = \begin{bmatrix}
-\sigma_1 &amp; &amp; &amp; 0 &amp; \cdots &amp; 0\\
-&amp; \ddots &amp; &amp; \vdots &amp; &amp; \vdots\\
-&amp; &amp; \sigma_q &amp; 0 &amp; \cdots &amp; 0
-\end{bmatrix}\quad(q &lt; d)
-</span></p>
+<p><span class="math display">\tilde\Sigma = \begin{bmatrix} \sigma_1
+&amp; &amp; &amp; 0 &amp; \cdots &amp; 0\\ &amp; \ddots &amp; &amp;
+\vdots &amp; &amp; \vdots\\ &amp; &amp; \sigma_q &amp; 0 &amp; \cdots
+&amp; 0 \end{bmatrix}\quad(q &lt; d)</span></p>
 <ul>
 <li>The singular values are real, non-negative, and sorted in decreasing
 order.</li>
@@ -1328,18 +1255,16 @@ class="math inline">\tilde U</span>, the top-left <span
 class="math inline">n\times n</span> block of <span
 class="math inline">\tilde\Sigma</span>, and the first <span
 class="math inline">n</span> columns of <span class="math inline">\tilde
-V</span>: <span class="math display">
-\hat U = \tilde U(:,1\!:\!n)\ (q\times n),\quad \hat S =
-\operatorname{diag}(\sigma_1,\dots,\sigma_n)\ (n\times n),\quad \hat V =
-\tilde V(:,1\!:\!n)\ (d\times n)
-</span> <span class="math display">
-\hat{\mathcal H}_{qd} = \hat U\,\hat S\,\hat V^\top
-\qquad\text{(&quot;clean&quot; Hankel matrix)}
-</span> Decomposition: <span class="math inline">\tilde{\mathcal H}_{qd}
-= \hat{\mathcal H}_{qd} + \mathcal H_{\text{res},qd}</span> (noisy data
-= clean part + noise-related residual, all <span
-class="math inline">q\times d</span>). <strong>Rank reduction</strong>:
-<span class="math inline">\operatorname{rank}(\tilde{\mathcal H}_{qd}) =
+V</span>: <span class="math display">\hat U = \tilde U(:,1\!:\!n)\
+(q\times n),\quad \hat S = \operatorname{diag}(\sigma_1,\dots,\sigma_n)\
+(n\times n),\quad \hat V = \tilde V(:,1\!:\!n)\ (d\times n)</span> <span
+class="math display">\hat{\mathcal H}_{qd} = \hat U\,\hat S\,\hat V^\top
+\qquad\text{(&quot;clean&quot; Hankel matrix)}</span> Decomposition:
+<span class="math inline">\tilde{\mathcal H}_{qd} = \hat{\mathcal
+H}_{qd} + \mathcal H_{\text{res},qd}</span> (noisy data = clean part +
+noise-related residual, all <span class="math inline">q\times d</span>).
+<strong>Rank reduction</strong>: <span
+class="math inline">\operatorname{rank}(\tilde{\mathcal H}_{qd}) =
 q</span> (generically), while <span
 class="math inline">\operatorname{rank}(\hat{\mathcal H}_{qd}) = n \ll
 q</span>.</p>
@@ -1350,13 +1275,13 @@ factorisation.</p>
 <h3 id="step-5-factorise-hatmathcal-h_qd--hatmathcal-ohatmathcal-r">Step
 5: factorise <span class="math inline">\hat{\mathcal H}_{qd} =
 \hat{\mathcal O}\hat{\mathcal R}</span></h3>
-<p><span class="math display">
-\hat{\mathcal H}_{qd} = \hat U\hat S\hat V^\top = \underbrace{\hat U\hat
-S^{1/2}}_{\hat{\mathcal O}\ (q\times n)}\;\underbrace{\hat S^{1/2}\hat
-V^\top}_{\hat{\mathcal R}\ (n\times d)},\qquad \hat S^{1/2} =
-\operatorname{diag}(\sqrt{\sigma_1},\dots,\sqrt{\sigma_n})
-</span> <span class="math inline">\hat{\mathcal O}</span> can be taken
-as the <strong>extended observability matrix</strong> and <span
+<p><span class="math display">\hat{\mathcal H}_{qd} = \hat U\hat S\hat
+V^\top = \underbrace{\hat U\hat S^{1/2}}_{\hat{\mathcal O}\ (q\times
+n)}\;\underbrace{\hat S^{1/2}\hat V^\top}_{\hat{\mathcal R}\ (n\times
+d)},\qquad \hat S^{1/2} =
+\operatorname{diag}(\sqrt{\sigma_1},\dots,\sqrt{\sigma_n})</span> <span
+class="math inline">\hat{\mathcal O}</span> can be taken as the
+<strong>extended observability matrix</strong> and <span
 class="math inline">\hat{\mathcal R}</span> as the <strong>extended
 controllability matrix</strong>.</p>
 <p>Splitting <span class="math inline">\hat S</span> evenly between the
@@ -1370,12 +1295,11 @@ id="step-5-extract-hat-h-hat-g-hat-f-from-hatmathcal-o-and-hatmathcal-r">Step
 class="math inline">\hat G</span>, <span class="math inline">\hat
 F</span> from <span class="math inline">\hat{\mathcal O}</span> and
 <span class="math inline">\hat{\mathcal R}</span></h3>
-<p><span class="math display">
-\hat{\mathcal O} = \begin{bmatrix}\hat H\\ \hat H\hat F\\ \vdots\\ \hat
-H\hat F^{q-1}\end{bmatrix}\in\mathbb R^{q\times n},\qquad
-\hat{\mathcal R} = \begin{bmatrix}\hat G &amp; \hat F\hat G &amp; \cdots
-&amp; \hat F^{d-1}\hat G\end{bmatrix}\in\mathbb R^{n\times d}
-</span></p>
+<p><span class="math display">\hat{\mathcal O} = \begin{bmatrix}\hat H\\
+\hat H\hat F\\ \vdots\\ \hat H\hat F^{q-1}\end{bmatrix}\in\mathbb
+R^{q\times n},\qquad \hat{\mathcal R} = \begin{bmatrix}\hat G &amp; \hat
+F\hat G &amp; \cdots &amp; \hat F^{d-1}\hat G\end{bmatrix}\in\mathbb
+R^{n\times d}</span></p>
 <ul>
 <li><span class="math inline">\hat H = \hat{\mathcal O}(1,:)</span>
 (first row); <span class="math inline">\hat G = \hat{\mathcal
@@ -1419,12 +1343,10 @@ solution</strong>.</li>
 <p>Approximate solution by <strong>least squares</strong>: <span
 class="math inline">\min_x \|Ax - b\|_2^2</span>. Setting the gradient
 to zero gives the <strong>normal equations</strong> <span
-class="math display">
-A^\top A\,x = A^\top b\quad\Longrightarrow\quad \hat x = (A^\top
-A)^{-1}A^\top b
-</span> (valid when <span class="math inline">A</span> has full column
-rank, so that <span class="math inline">A^\top A</span> is
-invertible).</p>
+class="math display">A^\top A\,x = A^\top b\quad\Longrightarrow\quad
+\hat x = (A^\top A)^{-1}A^\top b</span> (valid when <span
+class="math inline">A</span> has full column rank, so that <span
+class="math inline">A^\top A</span> is invertible).</p>
 <p>Derivation: <span class="math inline">J(x) = (Ax - b)^\top(Ax -
 b)</span>, <span class="math inline">\nabla J = 2A^\top(Ax - b) =
 0</span>. The matrix <span class="math inline">A^+ = (A^\top
@@ -1438,13 +1360,11 @@ and chapter 2.2.</p>
 <p>Multiply on the left by <span class="math inline">\hat{\mathcal
 O}_1^\top</span> (this makes the matrix in front of <span
 class="math inline">F</span> square, <span class="math inline">n\times
-n</span>): <span class="math display">
-\hat{\mathcal O}_1^\top\hat{\mathcal O}_1\,F = \hat{\mathcal
-O}_1^\top\hat{\mathcal O}_2
-\quad\Longrightarrow\quad
-\boxed{\hat F = \big(\hat{\mathcal O}_1^\top\hat{\mathcal
-O}_1\big)^{-1}\hat{\mathcal O}_1^\top\,\hat{\mathcal O}_2}
-</span></p>
+n</span>): <span class="math display">\hat{\mathcal
+O}_1^\top\hat{\mathcal O}_1\,F = \hat{\mathcal O}_1^\top\hat{\mathcal
+O}_2 \quad\Longrightarrow\quad \boxed{\hat F = \big(\hat{\mathcal
+O}_1^\top\hat{\mathcal O}_1\big)^{-1}\hat{\mathcal
+O}_1^\top\,\hat{\mathcal O}_2}</span></p>
 <p>This is the least-squares solution of <span
 class="math inline">\hat{\mathcal O}_1 F \approx \hat{\mathcal
 O}_2</span>, column by column: we pick the <span
@@ -1457,12 +1377,9 @@ O}_1^{-1}\hat{\mathcal O}_2</span> (noise-free case).</p>
 <h3
 id="result-a-black-box-state-space-model-estimated-from-a-noisy-ir">Result:
 a black-box state-space model estimated from a noisy I.R.</h3>
-<p><span class="math display">
-\begin{cases}x(t+1) = \hat F x(t) + \hat G u(t)\\ y(t) = \hat H
-x(t)\end{cases}
-\quad\Longrightarrow\quad
-\hat W(z) = \hat H(zI - \hat F)^{-1}\hat G
-</span></p>
+<p><span class="math display">\begin{cases}x(t+1) = \hat F x(t) + \hat G
+u(t)\\ y(t) = \hat H x(t)\end{cases} \quad\Longrightarrow\quad \hat W(z)
+= \hat H(zI - \hat F)^{-1}\hat G</span></p>
 <ul>
 <li>This is the <strong>basic 4SID algorithm</strong>, which requires an
 impulse-response experiment.</li>
@@ -1498,29 +1415,25 @@ class="math inline">\tilde{\mathcal H}_{qd}</span>: <span
 class="math inline">\tilde{\mathcal H}_{qd} = \hat{\mathcal H}_{qd} +
 \tilde{\mathcal H}_{\text{res},qd}</span>, and the residual is thrown
 away.</p>
-<p>In general a rank reduction can be done in many ways. Example: $$
-\underbrace{\begin{bmatrix}2&amp;5&amp;3&amp;6&amp;5\5&amp;3&amp;6&amp;5&amp;7\3&amp;6&amp;5&amp;7&amp;1\end{bmatrix}}<em>{\text{rank
+<p>In general a rank reduction can be done in many ways. Example: <span
+class="math display">\underbrace{\begin{bmatrix}2&amp;5&amp;3&amp;6&amp;5\\5&amp;3&amp;6&amp;5&amp;7\\3&amp;6&amp;5&amp;7&amp;1\end{bmatrix}}_{\text{rank
 } 3} =
-\underbrace{\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;0\0&amp;1&amp;0&amp;0&amp;0\0&amp;0&amp;0&amp;0&amp;0\end{bmatrix}}</em>{\text{rank
-} 2}</p>
-<ul>
-<li>\underbrace{\begin{bmatrix}1&amp;5&amp;3&amp;6&amp;5\5&amp;2&amp;6&amp;5&amp;7\3&amp;6&amp;5&amp;7&amp;1\end{bmatrix}}_{\text{residual}}
-$$ This <em>is</em> a rank-2 reduction, but <strong>not an optimal
-one</strong>: the residual is huge.</li>
-</ul>
+\underbrace{\begin{bmatrix}1&amp;0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;0\end{bmatrix}}_{\text{rank
+} 2} +
+\underbrace{\begin{bmatrix}1&amp;5&amp;3&amp;6&amp;5\\5&amp;2&amp;6&amp;5&amp;7\\3&amp;6&amp;5&amp;7&amp;1\end{bmatrix}}_{\text{residual}}</span>
+This <em>is</em> a rank-2 reduction, but <strong>not an optimal
+one</strong>: the residual is huge.</p>
 <h3 id="goal-rank-reduction-with-the-smallest-residual">Goal: rank
 reduction with the smallest residual</h3>
 <p>Discard the <strong>minimum amount of information</strong>. 4SID
 minimises the <strong>Frobenius norm</strong> of the residual: <span
-class="math display">
-\|\tilde{\mathcal H}_{\text{res},qd}\|_F =
+class="math display">\|\tilde{\mathcal H}_{\text{res},qd}\|_F =
 \sqrt{\sum_{i,j}\big(\tilde{\mathcal
 H}_{\text{res},qd}^{ij}\big)^2},\qquad \text{e.g. }
 \left\|\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{bmatrix}\right\|_F
-= \sqrt{1^2 + 2^2 + \dots + 6^2} = \sqrt{91}
-</span> Optimality is achieved by "cutting off" the noise: keep the
-first <span class="math inline">n</span> singular values and discard the
-rest.</p>
+= \sqrt{1^2 + 2^2 + \dots + 6^2} = \sqrt{91}</span> Optimality is
+achieved by "cutting off" the noise: keep the first <span
+class="math inline">n</span> singular values and discard the rest.</p>
 <p><strong>Eckart–Young–Mirsky theorem</strong>: among all matrices of
 rank <span class="math inline">\le n</span>, the truncated SVD <span
 class="math inline">\hat U\hat S\hat V^\top</span> is the closest to
@@ -1544,18 +1457,17 @@ Keeping the dominant singular directions is a recurring ML
 principle.</p>
 <h2 id="worked-example">Worked example</h2>
 <h3 id="numerical-example-the-system">Numerical example: the system</h3>
-<p><span class="math display">
-F = \begin{bmatrix}\tfrac12 &amp; 0\\ 1 &amp;
-\tfrac14\end{bmatrix},\quad G = \begin{bmatrix}1\\0\end{bmatrix},\quad H
-= \begin{bmatrix}0 &amp; 1\end{bmatrix},\quad D = 0\ \text{(strictly
-proper)}
-</span> <span class="math inline">n = 2</span>, SISO. <span
+<p><span class="math display">F = \begin{bmatrix}\tfrac12 &amp; 0\\ 1
+&amp; \tfrac14\end{bmatrix},\quad G =
+\begin{bmatrix}1\\0\end{bmatrix},\quad H = \begin{bmatrix}0 &amp;
+1\end{bmatrix},\quad D = 0\ \text{(strictly proper)}</span> <span
+class="math inline">n = 2</span>, SISO. <span
 class="math inline">\operatorname{eig}(F) = \{\tfrac12,
 \tfrac14\}</span> (triangular), so the system is <strong>asymptotically
-stable</strong>. In time-domain equations: <span class="math display">
-\begin{cases}x_1(t+1) = \tfrac12 x_1(t) + u(t)\\ x_2(t+1) = x_1(t) +
-\tfrac14 x_2(t)\\ y(t) = x_2(t)\end{cases}
-</span></p>
+stable</strong>. In time-domain equations: <span
+class="math display">\begin{cases}x_1(t+1) = \tfrac12 x_1(t) + u(t)\\
+x_2(t+1) = x_1(t) + \tfrac14 x_2(t)\\ y(t) =
+x_2(t)\end{cases}</span></p>
 <h3 id="block-scheme-observability-and-controllability">Block scheme;
 observability and controllability</h3>
 <p>Block scheme: <span class="math inline">u \to [x_1</span> loop with
@@ -1563,20 +1475,16 @@ gain <span class="math inline">\tfrac12] \to x_1 \to [x_2</span> loop
 with gain <span class="math inline">\tfrac14] \to x_2 \to y</span> (a
 cascade of two first-order systems).</p>
 <p>By visual inspection both look fine. Formal check: <span
-class="math display">
-\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} =
+class="math display">\mathcal O = \begin{bmatrix}H\\HF\end{bmatrix} =
 \begin{bmatrix}0&amp;1\\1&amp;\tfrac14\end{bmatrix}\ (\text{rank } 2
-\Rightarrow \text{fully observable}),\qquad
-\mathcal R = [G\ \ FG] =
+\Rightarrow \text{fully observable}),\qquad \mathcal R = [G\ \ FG] =
 \begin{bmatrix}1&amp;\tfrac12\\0&amp;1\end{bmatrix}\ (\text{rank } 2
-\Rightarrow \text{fully controllable})
-</span> Extended matrices with 3 blocks: <span class="math display">
-\mathcal O_3 = \begin{bmatrix}H\\HF\\HF^2\end{bmatrix} =
+\Rightarrow \text{fully controllable})</span> Extended matrices with 3
+blocks: <span class="math display">\mathcal O_3 =
+\begin{bmatrix}H\\HF\\HF^2\end{bmatrix} =
 \begin{bmatrix}0&amp;1\\1&amp;\tfrac14\\ \tfrac34 &amp;
-\tfrac1{16}\end{bmatrix},\qquad
-\mathcal R_3 = [G\ \ FG\ \ F^2G] =
-\begin{bmatrix}1&amp;\tfrac12&amp;\tfrac14\\0&amp;1&amp;\tfrac34\end{bmatrix}
-</span></p>
+\tfrac1{16}\end{bmatrix},\qquad \mathcal R_3 = [G\ \ FG\ \ F^2G] =
+\begin{bmatrix}1&amp;\tfrac12&amp;\tfrac14\\0&amp;1&amp;\tfrac34\end{bmatrix}</span></p>
 <h3 id="transfer-function-from-u-to-y">Transfer function from <span
 class="math inline">u</span> to <span class="math inline">y</span></h3>
 <p>Direct computation:</p>
@@ -1587,26 +1495,22 @@ class="math inline">u</span> to <span class="math inline">y</span></h3>
 <li><span class="math inline">(z - \tfrac14)x_2(t) = x_1(t) \Rightarrow
 x_2(t) = \dfrac{1}{(z-\tfrac12)(z-\tfrac14)}u(t)</span></li>
 <li><span class="math inline">y = x_2 \Rightarrow</span> <span
-class="math display">
-W(z) = \frac{1}{(z-\tfrac12)(z-\tfrac14)} = \frac{1}{z^2 - \tfrac34 z +
-\tfrac18}
-</span> Two poles <span class="math inline">z = \tfrac12,
-\tfrac14</span>, the same as <span
+class="math display">W(z) = \frac{1}{(z-\tfrac12)(z-\tfrac14)} =
+\frac{1}{z^2 - \tfrac34 z + \tfrac18}</span> Two poles <span
+class="math inline">z = \tfrac12, \tfrac14</span>, the same as <span
 class="math inline">\operatorname{eig}(F)</span>: no cancellations,
 because the system is observable and controllable (minimal). Compact
 form: <span class="math inline">W(z) = H(zI-F)^{-1}G</span>.</li>
 </ul>
 <h3 id="impulse-response-up-to-omega5">Impulse response up to <span
 class="math inline">\omega(5)</span></h3>
-<p><span class="math display">
-W(z) = \frac{z^{-2}}{1 - \tfrac34 z^{-1} + \tfrac18 z^{-2}} = z^{-2} +
-\tfrac34 z^{-3} + \tfrac7{16}z^{-4} + \tfrac{15}{64}z^{-5} + \dots
-</span> <span class="math display">
-\omega(0) = 0,\ \omega(1) = 0,\ \omega(2) = 1,\ \omega(3) = \tfrac34,\
-\omega(4) = \tfrac7{16},\ \omega(5) = \tfrac{15}{64}
-</span> Strictly proper with relative degree 2: a <strong>two-step
-delay</strong>, so the first nonzero sample is at <span
-class="math inline">t = 2</span>.</p>
+<p><span class="math display">W(z) = \frac{z^{-2}}{1 - \tfrac34 z^{-1} +
+\tfrac18 z^{-2}} = z^{-2} + \tfrac34 z^{-3} + \tfrac7{16}z^{-4} +
+\tfrac{15}{64}z^{-5} + \dots</span> <span class="math display">\omega(0)
+= 0,\ \omega(1) = 0,\ \omega(2) = 1,\ \omega(3) = \tfrac34,\ \omega(4) =
+\tfrac7{16},\ \omega(5) = \tfrac{15}{64}</span> Strictly proper with
+relative degree 2: a <strong>two-step delay</strong>, so the first
+nonzero sample is at <span class="math inline">t = 2</span>.</p>
 <p><strong>Quick ways to compute this</strong></p>
 <ul>
 <li>Recursion from the difference equation <span
@@ -1624,17 +1528,14 @@ class="math inline">HFG = 1</span>, <span class="math inline">HF^2G =
 </ul>
 <h3 id="hankel-matrices-of-increasing-size--system-order">Hankel
 matrices of increasing size → system order</h3>
-<p><span class="math display">
-\mathcal H_1 = [0]\ (\text{rank } 0),\quad
+<p><span class="math display">\mathcal H_1 = [0]\ (\text{rank } 0),\quad
 \mathcal H_2 = \begin{bmatrix}0&amp;1\\1&amp;\tfrac34\end{bmatrix}\
-(\det = -1,\ \text{rank } 2),\quad
-\mathcal H_3 =
+(\det = -1,\ \text{rank } 2),\quad \mathcal H_3 =
 \begin{bmatrix}0&amp;1&amp;\tfrac34\\1&amp;\tfrac34&amp;\tfrac7{16}\\\tfrac34&amp;\tfrac7{16}&amp;\tfrac{15}{64}\end{bmatrix}\
-(\text{rank } 2 &lt; 3)
-</span> The rank reaches 2 and <strong>stays at 2</strong> when the size
-grows: <strong><span class="math inline">n = 2</span></strong>.
-Factorisation: <span class="math inline">\mathcal H_3 = \mathcal
-O_3\mathcal R_3</span>.</p>
+(\text{rank } 2 &lt; 3)</span> The rank reaches 2 and <strong>stays at
+2</strong> when the size grows: <strong><span class="math inline">n =
+2</span></strong>. Factorisation: <span class="math inline">\mathcal H_3
+= \mathcal O_3\mathcal R_3</span>.</p>
 <p>⚠️ <span class="math inline">\mathcal H_1 = [0]</span> is already
 rank-deficient because <span class="math inline">\omega(1) = 0</span>
 (two-step delay): the order is the rank at which <span

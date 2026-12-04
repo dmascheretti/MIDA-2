@@ -3,16 +3,18 @@
 ## Overview
 
 *Chapter 2.2 — Black-box system identification: **parametric methods**, in the transfer-function (TF) domain and in the time domain.*
-Pipeline: I/O data $u(t), y(t)$ → model with parameters $\theta$ → TF $W(z) = B(z)/A(z)$ → time-domain form, e.g.
-$$y(t) = -\theta_1 y(t-1) - \theta_2 y(t-2) + \theta_3 u(t-1) + \theta_4 u(t-2)$$
-→ estimate $\hat\theta = \arg\min_\theta \sum_t \big(y(t) - \hat y(t\mid t-1,\theta)\big)^2$.
+Pipeline: I/O data $`u(t), y(t)`$ → model with parameters $`\theta`$ → TF $`W(z) = B(z)/A(z)`$ → time-domain form, e.g.
+```math
+y(t) = -\theta_1 y(t-1) - \theta_2 y(t-2) + \theta_3 u(t-1) + \theta_4 u(t-2)
+```
+→ estimate $`\hat\theta = \arg\min_\theta \sum_t \big(y(t) - \hat y(t\mid t-1,\theta)\big)^2`$.
 
-"Parametric" (unlike chapter 2.1): first we **choose a model family** (AR, ARMA, ARX, ARMAX...) with a finite vector of parameters $\theta$. Then we pick the $\theta$ that makes the model's **one-step-ahead prediction** as close as possible to the data. This is the **Prediction Error Minimisation (PEM)** approach. The $\hat y$ in the cost is the *predictor* of $y(t)$ built from the model, not the model output by simulation.
+"Parametric" (unlike chapter 2.1): first we **choose a model family** (AR, ARMA, ARX, ARMAX...) with a finite vector of parameters $`\theta`$. Then we pick the $`\theta`$ that makes the model's **one-step-ahead prediction** as close as possible to the data. This is the **Prediction Error Minimisation (PEM)** approach. The $`\hat y`$ in the cost is the *predictor* of $`y(t)`$ built from the model, not the model output by simulation.
 
 ### What we will estimate: I/O systems and time series
 
-1. **I/O systems**: $u(t)\to G\to y(t)$. Classical problem; the goal is usually **control design**.
-2. **Time series**: $G\to y(t)$ (an input-less system). The goal is **prediction**.
+1. **I/O systems**: $`u(t)\to G\to y(t)`$. Classical problem; the goal is usually **control design**.
+2. **Time series**: $`G\to y(t)`$ (an input-less system). The goal is **prediction**.
 
 Content of the chapter: **prediction theory** for discrete-time, dynamic, linear systems.
 
@@ -20,185 +22,185 @@ Content of the chapter: **prediction theory** for discrete-time, dynamic, linear
 
 ### Time series: definition and examples
 
-A time-series dataset is $\{y(1), y(2), \dots, y(N)\}$, sampled with sampling time $\Delta T$.
-Examples: PM$_{10}$ concentration in Milan ($\Delta T$ = 1 day); the NYSE price of a listed company ($\Delta T$ = 1 day, 1 min, 1 s, 1 ms); hormone concentration in the blood; points scored by a basketball player over a season.
+A time-series dataset is $`\{y(1), y(2), \dots, y(N)\}`$, sampled with sampling time $`\Delta T`$.
+Examples: $`\text{PM}_{10}`$ concentration in Milan ($`\Delta T`$ = 1 day); the NYSE price of a listed company ($`\Delta T`$ = 1 day, 1 min, 1 s, 1 ms); hormone concentration in the blood; points scored by a basketball player over a season.
 
 ### Time-series interpretation
 
-We observe **only** $y(t)$. It is the output of a system excited by a **large number of unmeasured inputs**, each of which is not measurable and/or has only a small influence on $y(t)$.
+We observe **only** $`y(t)`$. It is the output of a system excited by a **large number of unmeasured inputs**, each of which is not measurable and/or has only a small influence on $`y(t)`$.
 
 This "many small unknown causes" picture is the intuition for modelling the inputs as one **random** signal (by the central limit theorem, often Gaussian).
 
 ### How can we model a time series? (We need an input to produce an output!)
 
-Model: $e(t)\to\boxed{\text{mathematical model (digital filter)}}\to y(t)$, with a conventional input $e(t)\sim WN(0,\lambda^2)$.
+Model: $`e(t)\to\boxed{\text{mathematical model (digital filter)}}\to y(t)`$, with a conventional input $`e(t)\sim WN(0,\lambda^2)`$.
 Properties of this input: it is **fictitious** (a "remote" input), and it is **not measurable**.
 
 ### The dataset as a realization of a stochastic process
 
-$\{y(1), \dots, y(N)\}$: $y(1)$ is the oldest sample, $y(N)$ the present (newest) one.
+$`\{y(1), \dots, y(N)\}`$: $`y(1)`$ is the oldest sample, $`y(N)`$ the present (newest) one.
 Mathematical interpretation: the data are **one finite realization of a stationary stochastic process (SSP)**.
 
 ### Standard input for SSPs: white noise
 
-A common choice is white noise $e(t)\sim WN(0,\lambda^2)$. **Key property**: white noise is completely **unpredictable** from one step to the next. Its past tells you nothing about its future.
+A common choice is white noise $`e(t)\sim WN(0,\lambda^2)`$. **Key property**: white noise is completely **unpredictable** from one step to the next. Its past tells you nothing about its future.
 
 ### White noise in the probabilistic domain
 
-1. **Covariance function**: $E[e(t)] = 0\ \forall t$; $\gamma_e(0) = \lambda^2$; $\gamma_e(\tau) = 0\ \forall\tau\neq0$.
-2. **Spectrum**: $\Gamma_e(\omega) = \lambda^2$ for all $\omega\in[-\pi,\pi]$ (flat: the energy is spread equally over all frequencies).
-3. **Link between the two**: $\gamma_e(\tau) = \dfrac1{2\pi}\displaystyle\int_{-\pi}^{\pi}\Gamma_e(\omega)e^{j\omega\tau}d\omega$, which gives $\gamma_e(0) = \lambda^2$ and $\gamma_e(\tau) = 0$ for $\tau \ne 0$.
+1. **Covariance function**: $`E[e(t)] = 0\ \forall t`$; $`\gamma_e(0) = \lambda^2`$; $`\gamma_e(\tau) = 0\ \forall\tau\neq0`$.
+2. **Spectrum**: $`\Gamma_e(\omega) = \lambda^2`$ for all $`\omega\in[-\pi,\pi]`$ (flat: the energy is spread equally over all frequencies).
+3. **Link between the two**: $`\gamma_e(\tau) = \dfrac1{2\pi}\displaystyle\int_{-\pi}^{\pi}\Gamma_e(\omega)e^{j\omega\tau}d\omega`$, which gives $`\gamma_e(0) = \lambda^2`$ and $`\gamma_e(\tau) = 0`$ for $`\tau \ne 0`$.
 
-In general $\gamma_y(\tau) = E[(y(t)-m_y)(y(t-\tau)-m_y)]$ is the **covariance** function; for zero-mean signals it coincides with the correlation.
+In general $`\gamma_y(\tau) = E[(y(t)-m_y)(y(t-\tau)-m_y)]`$ is the **covariance** function; for zero-mean signals it coincides with the correlation.
 
 ### Exercise: match each signal with its spectrum
 
 Signals: **A** = slowly varying random signal (low-frequency); **B** = (almost) a sinusoid; **C** = fast, white-like noise.
-Spectra: **1** = increasing with $\omega$ (high-pass); **2** = sharp peak (resonance); **3** = large at low frequencies, decreasing (low-pass).
+Spectra: **1** = increasing with $`\omega`$ (high-pass); **2** = sharp peak (resonance); **3** = large at low frequencies, decreasing (low-pass).
 
 **Solution**: A → 3 (low-pass), B → 2 (peak at the sinusoid's frequency), C → 1 (energy mostly at high frequencies).
 
 ### A time series as the output of an LTI system driven by white noise
 
-$e(t)\sim WN(0,\lambda^2)$ (remote, not measurable) → **LTI system (model)** → $y(t)$ (measurable). A very general class of such models: **ARMA models**.
+$`e(t)\sim WN(0,\lambda^2)`$ (remote, not measurable) → **LTI system (model)** → $`y(t)`$ (measurable). A very general class of such models: **ARMA models**.
 
 ## ARMA models
 
-### Definition: ARMA$(n,m)$
+### Definition: $`\text{ARMA}(n,m)`$
 
-$$
+```math
 y(t) = \underbrace{a_1y(t-1) + \dots + a_ny(t-n)}_{\text{AR part (past outputs)}} + \underbrace{c_0e(t) + c_1e(t-1) + \dots + c_me(t-m)}_{\text{MA part (current and past noise)}}
-$$
-Parameters: $a_1,\dots,a_n$, $c_0,\dots,c_m$. $n$ = order of the AR part, $m$ = order of the MA part.
+```
+Parameters: $`a_1,\dots,a_n`$, $`c_0,\dots,c_m`$. $`n`$ = order of the AR part, $`m`$ = order of the MA part.
 
-Usually we normalise $c_0 = 1$ and put the scale in the noise variance $\lambda^2$. Otherwise $(c_0, \lambda^2)$ are not identifiable separately: $c_0e(t)$ with variance $c_0^2\lambda^2$ is the same process. This normalisation is needed for the canonical representation .
+Usually we normalise $`c_0 = 1`$ and put the scale in the noise variance $`\lambda^2`$. Otherwise $`(c_0, \lambda^2)`$ are not identifiable separately: $`c_0e(t)`$ with variance $`c_0^2\lambda^2`$ is the same process. This normalisation is needed for the canonical representation .
 
-### Special cases: MA$(m)$ and AR$(n)$
+### Special cases: $`\text{MA}(m)`$ and $`\text{AR}(n)`$
 
-- **MA$(m)$** = ARMA$(0, m)$: $y(t) = c_0e(t) + c_1e(t-1) + \dots + c_me(t-m)$.
-- **AR$(n)$** = ARMA$(n, 0)$: $y(t) = a_1y(t-1) + \dots + a_ny(t-n) + c_0e(t)$.
+- **$`\text{MA}(m)`$** = $`\text{ARMA}(0, m)`$: $`y(t) = c_0e(t) + c_1e(t-1) + \dots + c_me(t-m)`$.
+- **$`\text{AR}(n)`$** = $`\text{ARMA}(n, 0)`$: $`y(t) = a_1y(t-1) + \dots + a_ny(t-n) + c_0e(t)`$.
 
 ### Nonlinear extension: N-ARMA
 
-$$
+```math
 y(t) = f\big(y(t-1),\dots,y(t-n),\ e(t), e(t-1),\dots,e(t-m);\ \theta\big),\qquad e\sim WN(0,\lambda^2)
-$$
-$f(\cdot;\theta)$ is a **static (memoryless), nonlinear** function with parameters $\theta$: polynomials, splines, wavelets, neural networks...
+```
+$`f(\cdot;\theta)`$ is a **static (memoryless), nonlinear** function with parameters $`\theta`$: polynomials, splines, wavelets, neural networks...
 
 All the dynamics come from feeding in delayed signals. The function itself has no memory. This "dynamics through regressors + static nonlinear map" pattern is exactly how neural networks are used for system identification (chapter 2.5).
 
-### Transfer-function representation of ARMA$(n,m)$
+### Transfer-function representation of $`\text{ARMA}(n,m)`$
 
-$$
+```math
 \big(1 - a_1z^{-1} - \dots - a_nz^{-n}\big)y(t) = \big(c_0 + c_1z^{-1} + \dots + c_mz^{-m}\big)e(t)
 \;\Rightarrow\;
 y(t) = \frac{C(z)}{A(z)}e(t)
-$$
-$C(z) = c_0 + c_1z^{-1} + \dots + c_mz^{-m}$ (its roots are the **zeros**); $A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}$ (its roots are the **poles**).
-With positive powers (multiply by $z^n$, assuming $n\ge m$; if $m > n$ multiply by $z^m$, adding $m-n$ poles at $z = 0$):
-$$
+```
+$`C(z) = c_0 + c_1z^{-1} + \dots + c_mz^{-m}`$ (its roots are the **zeros**); $`A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}`$ (its roots are the **poles**).
+With positive powers (multiply by $`z^n`$, assuming $`n\ge m`$; if $`m > n`$ multiply by $`z^m`$, adding $`m-n`$ poles at $`z = 0`$):
+```math
 y(t) = \frac{c_0z^n + c_1z^{n-1} + \dots + c_mz^{n-m}}{z^n - a_1z^{n-1} - \dots - a_n}\,e(t)
-$$
+```
 
 ### When is an ARMA process stationary?
 
-Reminder: $\{y(t)\}$ is **wide-sense stationary** if (i) $m_y(t) = m_y$ for all $t$ (constant mean), and (ii) $\gamma_y(t_1,t_2) = \gamma_y(\tau)$ depends only on the lag $\tau = t_1 - t_2$.
+Reminder: $`\{y(t)\}`$ is **wide-sense stationary** if (i) $`m_y(t) = m_y`$ for all $`t`$ (constant mean), and (ii) $`\gamma_y(t_1,t_2) = \gamma_y(\tau)`$ depends only on the lag $`\tau = t_1 - t_2`$.
 Checking this directly is complicated. We use a simple theoretical result instead (below).
 
 ### Stationarity via the system representation
 
-If $y(t) = W(z)v(t)$, then $y(t)$ is an SSP (at steady state) if **$v(t)$ is an SSP and $W(z)$ is asymptotically stable**.
+If $`y(t) = W(z)v(t)`$, then $`y(t)`$ is an SSP (at steady state) if **$`v(t)`$ is an SSP and $`W(z)`$ is asymptotically stable**.
 
-This is a *sufficient* condition. "At steady state" means after the effect of the initial conditions has died out, which happens because $W$ is stable.
+This is a *sufficient* condition. "At steady state" means after the effect of the initial conditions has died out, which happens because $`W`$ is stable.
 
 ### Stationarity of an ARMA process
 
-$e(t)\sim WN(0,\lambda^2)\to\dfrac{C(z)}{A(z)}\to y(t)$. White noise is an SSP by definition. So: **if all the poles (roots of $A(z)$, in positive powers) are strictly inside the unit circle, $y(t)$ is an SSP.**
+$`e(t)\sim WN(0,\lambda^2)\to\dfrac{C(z)}{A(z)}\to y(t)`$. White noise is an SSP by definition. So: **if all the poles (roots of $`A(z)`$, in positive powers) are strictly inside the unit circle, $`y(t)`$ is an SSP.**
 
 ### Example: MA(1)
 
-$y(t) = e(t) + \tfrac12e(t-1)$, $e\sim WN(0,1)$.
-$y(t) = (1 + \tfrac12z^{-1})e(t) = \dfrac{z + \tfrac12}{z}e(t)$: one zero at $z = -\tfrac12$, one pole at $z = 0$.
-The pole is inside the unit circle, so $y(t)$ is stationary.
+$`y(t) = e(t) + \tfrac12e(t-1)`$, $`e\sim WN(0,1)`$.
+$`y(t) = (1 + \tfrac12z^{-1})e(t) = \dfrac{z + \tfrac12}{z}e(t)`$: one zero at $`z = -\tfrac12`$, one pole at $`z = 0`$.
+The pole is inside the unit circle, so $`y(t)`$ is stationary.
 
-In negative powers $A(z) = 1$ has no roots, but the positive-power TF $\frac{z+1/2}{z}$ has one pole at $z = 0$: that's the one that matters for the pole-zero plot.
+In negative powers $`A(z) = 1`$ has no roots, but the positive-power TF $`\frac{z+1/2}{z}`$ has one pole at $`z = 0`$: that's the one that matters for the pole-zero plot.
 
 **Useful exam facts for MA(1)**
- $y(t) = e(t) + c\,e(t-1)$:
-$\gamma_y(0) = (1 + c^2)\lambda^2$, $\gamma_y(\pm1) = c\lambda^2$, $\gamma_y(\tau) = 0$ for $|\tau|\ge2$. Here: $\gamma(0) = 1.25$, $\gamma(1) = 0.5$.
+ $`y(t) = e(t) + c\,e(t-1)`$:
+$`\gamma_y(0) = (1 + c^2)\lambda^2`$, $`\gamma_y(\pm1) = c\lambda^2`$, $`\gamma_y(\tau) = 0`$ for $`|\tau|\ge2`$. Here: $`\gamma(0) = 1.25`$, $`\gamma(1) = 0.5`$.
 
 ### Example: AR(1)
 
-$y(t) = \tfrac12y(t-1) + e(t)$, $e\sim WN(0,1)$.
-$y(t)(1 - \tfrac12z^{-1}) = e(t) \Rightarrow y(t) = \dfrac{1}{1-\tfrac12z^{-1}}e(t) = \dfrac{z}{z - \tfrac12}e(t)$: zero at $z = 0$, pole at $z = \tfrac12$. Since $|\tfrac12| < 1$, the process is stationary.
+$`y(t) = \tfrac12y(t-1) + e(t)`$, $`e\sim WN(0,1)`$.
+$`y(t)(1 - \tfrac12z^{-1}) = e(t) \Rightarrow y(t) = \dfrac{1}{1-\tfrac12z^{-1}}e(t) = \dfrac{z}{z - \tfrac12}e(t)`$: zero at $`z = 0`$, pole at $`z = \tfrac12`$. Since $`|\tfrac12| < 1`$, the process is stationary.
 
 **Useful exam facts for AR(1)**
- $y(t) = a\,y(t-1) + e(t)$, $|a| < 1$:
-$\gamma_y(0) = \dfrac{\lambda^2}{1 - a^2}$, $\gamma_y(\tau) = a^{|\tau|}\gamma_y(0)$. Here: $\gamma(0) = \tfrac{1}{1 - 1/4} = \tfrac43$, $\gamma(1) = \tfrac23$, ...
-Derivation: square both sides and take expectations. Since $e(t)$ is uncorrelated with $y(t-1)$: $\gamma(0) = a^2\gamma(0) + \lambda^2$.
+ $`y(t) = a\,y(t-1) + e(t)`$, $`|a| < 1`$:
+$`\gamma_y(0) = \dfrac{\lambda^2}{1 - a^2}`$, $`\gamma_y(\tau) = a^{|\tau|}\gamma_y(0)`$. Here: $`\gamma(0) = \tfrac{1}{1 - 1/4} = \tfrac43`$, $`\gamma(1) = \tfrac23`$, ...
+Derivation: square both sides and take expectations. Since $`e(t)`$ is uncorrelated with $`y(t-1)`$: $`\gamma(0) = a^2\gamma(0) + \lambda^2`$.
 
 ### Transfer functions of MA and AR models
 
-| | MA$(m)$ | AR$(n)$ |
+| | $`\text{MA}(m)`$ | $`\text{AR}(n)`$ |
 |---|---|---|
-| TF (positive powers) | $\dfrac{c_0z^m + c_1z^{m-1} + \dots + c_m}{z^m}$ | $\dfrac{z^n}{z^n - a_1z^{n-1} - \dots - a_n}$ |
-| Zeros | $m$ (roots of $C$) | $n$ trivial zeros at $z = 0$ |
-| Poles | $m$ trivial poles at $z = 0$ | $n$ (roots of $A$), in general nonzero |
+| TF (positive powers) | $`\dfrac{c_0z^m + c_1z^{m-1} + \dots + c_m}{z^m}`$ | $`\dfrac{z^n}{z^n - a_1z^{n-1} - \dots - a_n}`$ |
+| Zeros | $`m`$ (roots of $`C`$) | $`n`$ trivial zeros at $`z = 0`$ |
+| Poles | $`m`$ trivial poles at $`z = 0`$ | $`n`$ (roots of $`A`$), in general nonzero |
 | Filter | **FIR** | **IIR** |
-| Stationary? | **always** | **not guaranteed**: only if all roots of $A$ are inside the unit circle |
+| Stationary? | **always** | **not guaranteed**: only if all roots of $`A`$ are inside the unit circle |
 
-### Computing the spectrum $\Gamma_y(\omega)$ of an ARMA process
+### Computing the spectrum $`\Gamma_y(\omega)`$ of an ARMA process
 
-Definition: $\Gamma_y(\omega) = \displaystyle\sum_{\tau=-\infty}^{+\infty}\gamma_y(\tau)e^{-j\omega\tau}$ (the transform of the covariance function, which is hard to compute directly).
-**Shortcut**: if $y(t) = W(z)v(t)$ with $W$ asymptotically stable and $v$ an SSP with spectrum $\Gamma_v(\omega)$:
-$$
+Definition: $`\Gamma_y(\omega) = \displaystyle\sum_{\tau=-\infty}^{+\infty}\gamma_y(\tau)e^{-j\omega\tau}`$ (the transform of the covariance function, which is hard to compute directly).
+**Shortcut**: if $`y(t) = W(z)v(t)`$ with $`W`$ asymptotically stable and $`v`$ an SSP with spectrum $`\Gamma_v(\omega)`$:
+```math
 \boxed{\Gamma_y(\omega) = \big|W(e^{j\omega})\big|^2\,\Gamma_v(\omega)}
-$$
-For ARMA: $v = e\sim WN(0,\lambda^2)$, so $\Gamma_v(\omega) = \lambda^2$ and $\Gamma_y(\omega) = \left|\dfrac{C(e^{j\omega})}{A(e^{j\omega})}\right|^2\lambda^2$.
+```
+For ARMA: $`v = e\sim WN(0,\lambda^2)`$, so $`\Gamma_v(\omega) = \lambda^2`$ and $`\Gamma_y(\omega) = \left|\dfrac{C(e^{j\omega})}{A(e^{j\omega})}\right|^2\lambda^2`$.
 
-This is the **fundamental theorem of spectral analysis**. Because $\Gamma$ is real, even, and $2\pi$-periodic, you only need to plot it on $[0,\pi]$. Example for AR(1): $\Gamma_y(\omega) = \dfrac{\lambda^2}{|1 - ae^{-j\omega}|^2} = \dfrac{\lambda^2}{1 + a^2 - 2a\cos\omega}$. For $a > 0$ it is low-pass (maximum at $\omega = 0$).
+This is the **fundamental theorem of spectral analysis**. Because $`\Gamma`$ is real, even, and $`2\pi`$-periodic, you only need to plot it on $`[0,\pi]`$. Example for AR(1): $`\Gamma_y(\omega) = \dfrac{\lambda^2}{|1 - ae^{-j\omega}|^2} = \dfrac{\lambda^2}{1 + a^2 - 2a\cos\omega}`$. For $`a > 0`$ it is low-pass (maximum at $`\omega = 0`$).
 
 ### Frequency response and related plots
 
 | | Continuous time | Discrete time |
 |---|---|---|
-| TF | $W(s)$ | $W(z)$ |
-| Frequency response | $W(j\omega)$: $s = j\omega$, $\omega\in\mathbb R$ (the imaginary axis) | $W(e^{j\omega})$: $z = e^{j\omega}$, $\omega\in[0,2\pi)$ or $[-\pi,\pi)$ (the unit circle) |
+| TF | $`W(s)`$ | $`W(z)`$ |
+| Frequency response | $`W(j\omega)`$: $`s = j\omega`$, $`\omega\in\mathbb R`$ (the imaginary axis) | $`W(e^{j\omega})`$: $`z = e^{j\omega}`$, $`\omega\in[0,2\pi)`$ or $`[-\pi,\pi)`$ (the unit circle) |
 
-- **Nyquist plot**: $\{W(e^{j\omega}) : \omega\in[0,2\pi)\}$ in the complex plane.
-- **Bode plots**: magnitude $|W(e^{j\omega})|$ (in dB) and phase $\angle W(e^{j\omega})$ against $\omega$.
+- **Nyquist plot**: $`\{W(e^{j\omega}) : \omega\in[0,2\pi)\}`$ in the complex plane.
+- **Bode plots**: magnitude $`|W(e^{j\omega})|`$ (in dB) and phase $`\angle W(e^{j\omega})`$ against $`\omega`$.
 
-In discrete time $\omega$ is a normalised frequency (rad/sample): plots stop at $\omega = \pi$ (the Nyquist frequency).
+In discrete time $`\omega`$ is a normalised frequency (rad/sample): plots stop at $`\omega = \pi`$ (the Nyquist frequency).
 
 ### Summary: four equivalent descriptions of an ARMA process
 
-1. **Time domain** (difference equation): $y(t) = a_1y(t-1) + \dots + a_ny(t-n) + c_0e(t) + \dots + c_me(t-m)$, $e\sim WN(0,\lambda^2)$.
-2. **Transfer function**: $y(t) = \frac{C(z)}{A(z)}e(t)$, $C(z) = c_0 + \dots + c_mz^{-m}$, $A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}$.
-3. **Probabilistic**: mean $m_y$ and covariance function $\gamma_y(\tau)$, $\tau\in\mathbb Z$.
-4. **Frequency domain**: mean $m_y$ and spectrum $\Gamma_y(\omega)$, $\omega\in[-\pi,\pi]$.
+1. **Time domain** (difference equation): $`y(t) = a_1y(t-1) + \dots + a_ny(t-n) + c_0e(t) + \dots + c_me(t-m)`$, $`e\sim WN(0,\lambda^2)`$.
+2. **Transfer function**: $`y(t) = \frac{C(z)}{A(z)}e(t)`$, $`C(z) = c_0 + \dots + c_mz^{-m}`$, $`A(z) = 1 - a_1z^{-1} - \dots - a_nz^{-n}`$.
+3. **Probabilistic**: mean $`m_y`$ and covariance function $`\gamma_y(\tau)`$, $`\tau\in\mathbb Z`$.
+4. **Frequency domain**: mean $`m_y`$ and spectrum $`\Gamma_y(\omega)`$, $`\omega\in[-\pi,\pi]`$.
 
 ### Diagram of the transformations between the four representations
 
-Time domain ⇄ TF (by $z$-operator algebra). Time domain → probabilistic (by computing $m_y$ and $\gamma_y(\tau)$, e.g. with the Yule–Walker equations). TF → frequency domain ($\Gamma_y = |W(e^{j\omega})|^2\lambda^2$). Probabilistic ⇄ frequency domain (Fourier transform pair: $\Gamma_y(\omega) = \sum_\tau\gamma_y(\tau)e^{-j\omega\tau}$).
+Time domain ⇄ TF (by $`z`$-operator algebra). Time domain → probabilistic (by computing $`m_y`$ and $`\gamma_y(\tau)`$, e.g. with the Yule–Walker equations). TF → frequency domain ($`\Gamma_y = |W(e^{j\omega})|^2\lambda^2`$). Probabilistic ⇄ frequency domain (Fourier transform pair: $`\Gamma_y(\omega) = \sum_\tau\gamma_y(\tau)e^{-j\omega\tau}`$).
 
-⚠️ **Sign conventions.** Both $A(z) = 1 - a_1z^{-1} - \dots$ and $A(z) = 1 + a_1z^{-1} + \dots$ are used in the course. Up to here we used the "−" form; **from the prediction section on, $A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}$.** Always check which one a formula assumes.
+⚠️ **Sign conventions.** Both $`A(z) = 1 - a_1z^{-1} - \dots`$ and $`A(z) = 1 + a_1z^{-1} + \dots`$ are used in the course. Up to here we used the "−" form; **from the prediction section on, $`A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}`$.** Always check which one a formula assumes.
 
 ## The prediction problem
 
 ### Prediction in time-series analysis
 
-Dataset $\{y(1),\dots,y(N)\}$; $N$ is the present. Prediction: $\hat y(N+k\mid N)$, where $N+k$ is the time being predicted, $N$ is the present time (the last available data point), and $k$ is the **prediction horizon**.
+Dataset $`\{y(1),\dots,y(N)\}`$; $`N`$ is the present. Prediction: $`\hat y(N+k\mid N)`$, where $`N+k`$ is the time being predicted, $`N`$ is the present time (the last available data point), and $`k`$ is the **prediction horizon**.
 
 ### Many reasonable ways to predict; what "optimal" means
 
-Example 1 (simple average): $\hat y(N+1\mid N) = \frac{y(N) + y(N-1) + y(N-2)}{3}$.
-Example 2 (weighted average): $\hat y(N+1\mid N) = \tfrac12y(N) + \tfrac13y(N-1) + \tfrac16y(N-2)$. ... and many more.
-**"Optimal" prediction** does **not** mean perfect (exact). It means that **no better prediction is possible** in a given sense. Here that sense is the **minimum variance of the prediction error**, $E[(y(t+k) - \hat y(t+k\mid t))^2]$.
+Example 1 (simple average): $`\hat y(N+1\mid N) = \frac{y(N) + y(N-1) + y(N-2)}{3}`$.
+Example 2 (weighted average): $`\hat y(N+1\mid N) = \tfrac12y(N) + \tfrac13y(N-1) + \tfrac16y(N-2)`$. ... and many more.
+**"Optimal" prediction** does **not** mean perfect (exact). It means that **no better prediction is possible** in a given sense. Here that sense is the **minimum variance of the prediction error**, $`E[(y(t+k) - \hat y(t+k\mid t))^2]`$.
 
 ### Optimal prediction of ARMA processes: two stages
 
-1. **Find the optimal model** for the dataset: $\{y(1),\dots,y(N)\}\to y(t) = \frac{C(z)}{A(z)}e(t)$. We use prediction theory: a model is optimal if it minimises the prediction error → **PEM (Prediction Error Minimisation) method**.
-2. **Use the model to compute the prediction** $\hat y(N+k\mid N)$.
+1. **Find the optimal model** for the dataset: $`\{y(1),\dots,y(N)\}\to y(t) = \frac{C(z)}{A(z)}e(t)`$. We use prediction theory: a model is optimal if it minimises the prediction error → **PEM (Prediction Error Minimisation) method**.
+2. **Use the model to compute the prediction** $`\hat y(N+k\mid N)`$.
 
 Two technical tools are needed to derive the optimal predictor: the **all-pass filter** and the **canonical representation** of an ARMA model.
 
@@ -206,268 +208,268 @@ Two technical tools are needed to derive the optimal predictor: the **all-pass f
 
 ### First-order all-pass filter
 
-$$
+```math
 T(z) = \frac1a\cdot\frac{z + a}{z + \frac1a},\qquad a\in\mathbb R,\ a\neq0
-$$
-Defined by one real number $a$. The zero ($z = -a$) and the pole ($z = -1/a$) are in **reciprocal positions**. Example: $T(z) = \frac13\frac{z + 3}{z + \frac13}$.
+```
+Defined by one real number $`a`$. The zero ($`z = -a`$) and the pole ($`z = -1/a`$) are in **reciprocal positions**. Example: $`T(z) = \frac13\frac{z + 3}{z + \frac13}`$.
 
-Reciprocal positions mean: if the zero is outside the unit circle ($|a| > 1$), the pole is inside, and vice versa. That is exactly what we need to **move a zero (or pole) from outside to inside the unit circle without changing the spectrum**.
+Reciprocal positions mean: if the zero is outside the unit circle ($`|a| > 1`$), the pole is inside, and vice versa. That is exactly what we need to **move a zero (or pole) from outside to inside the unit circle without changing the spectrum**.
 
-### Main property: $|T(e^{j\omega})| = 1$
+### Main property: $`|T(e^{j\omega})| = 1`$
 
-$$
+```math
 |T(e^{j\omega})|^2 = T(e^{j\omega})T(e^{-j\omega}) = \frac1{a^2}\frac{(e^{j\omega} + a)(e^{-j\omega} + a)}{(e^{j\omega} + \frac1a)(e^{-j\omega} + \frac1a)}
 = \frac1{a^2}\frac{1 + a^2 + 2a\cos\omega}{1 + \frac1{a^2} + \frac2a\cos\omega} = \frac{1 + a^2 + 2a\cos\omega}{a^2 + 1 + 2a\cos\omega} = 1
-$$
-for every $a\ne0$ and every $\omega$ (using $e^{j\omega} + e^{-j\omega} = 2\cos\omega$).
+```
+for every $`a\ne0`$ and every $`\omega`$ (using $`e^{j\omega} + e^{-j\omega} = 2\cos\omega`$).
 
 ### Input and output of an all-pass filter are spectrally equivalent
 
-$y(t) = T(z)v(t)$ ⇒ $\Gamma_y(\omega) = |T(e^{j\omega})|^2\Gamma_v(\omega) = \Gamma_v(\omega)$: $y$ and $v$ are **spectrally equivalent**.
-This **does not mean** $y(t) = v(t)$: the magnitude is 1, but the **phase shift is not zero**.
+$`y(t) = T(z)v(t)`$ ⇒ $`\Gamma_y(\omega) = |T(e^{j\omega})|^2\Gamma_v(\omega) = \Gamma_v(\omega)`$: $`y`$ and $`v`$ are **spectrally equivalent**.
+This **does not mean** $`y(t) = v(t)`$: the magnitude is 1, but the **phase shift is not zero**.
 
-For a real-coefficient filter the phase is an **odd** function of $\omega$ (0 at $\omega = 0$).
+For a real-coefficient filter the phase is an **odd** function of $`\omega`$ (0 at $`\omega = 0`$).
 
-In particular, if $v$ is white noise, $y = T(z)v$ is **also white noise with the same variance**. That's the key fact used to build the canonical representation.
+In particular, if $`v`$ is white noise, $`y = T(z)v`$ is **also white noise with the same variance**. That's the key fact used to build the canonical representation.
 
 ### Infinitely many equivalent representations of the same process
 
-The process $y(t) = \frac{C(z)}{A(z)}e(t)$ has infinitely many **spectrally equivalent** and **probabilistically equivalent** representations (same $\Gamma_y$, same $\gamma_y$).
-From our point of view **spectral equivalence is enough**, since $e(t)$ is not a real, measurable signal.
+The process $`y(t) = \frac{C(z)}{A(z)}e(t)`$ has infinitely many **spectrally equivalent** and **probabilistically equivalent** representations (same $`\Gamma_y`$, same $`\gamma_y`$).
+From our point of view **spectral equivalence is enough**, since $`e(t)`$ is not a real, measurable signal.
 
-Ways to obtain an equivalent representation: (i) multiply numerator and denominator by the same factor; (ii) multiply by an all-pass filter; (iii) scale $C$ by $\alpha$ and the noise variance by $1/\alpha^2$; (iv) time-shift the noise, $e(t)\to e(t-k)$. A *wide-sense* stationary process is fully characterised by $m_y$ and $\gamma_y$ (equivalently $\Gamma_y$), so all these models describe the same process. The canonical representation picks **one** of them.
+Ways to obtain an equivalent representation: (i) multiply numerator and denominator by the same factor; (ii) multiply by an all-pass filter; (iii) scale $`C`$ by $`\alpha`$ and the noise variance by $`1/\alpha^2`$; (iv) time-shift the noise, $`e(t)\to e(t-k)`$. A *wide-sense* stationary process is fully characterised by $`m_y`$ and $`\gamma_y`$ (equivalently $`\Gamma_y`$), so all these models describe the same process. The canonical representation picks **one** of them.
 
 ### Definition: canonical representation
 
-$y(t) = \frac{C(z)}{A(z)}e(t)$ is the **canonical representation** if:
-1. $C(z)$ and $A(z)$ have the **same degree** (relative degree 0);
-2. $C(z)$ and $A(z)$ are **monic**;
-3. $C(z)$ and $A(z)$ are **coprime** (no common factors);
-4. all the roots of $A(z)$ and $C(z)$ are **strictly inside the unit circle**.
+$`y(t) = \frac{C(z)}{A(z)}e(t)`$ is the **canonical representation** if:
+1. $`C(z)`$ and $`A(z)`$ have the **same degree** (relative degree 0);
+2. $`C(z)`$ and $`A(z)`$ are **monic**;
+3. $`C(z)`$ and $`A(z)`$ are **coprime** (no common factors);
+4. all the roots of $`A(z)`$ and $`C(z)`$ are **strictly inside the unit circle**.
 
 **The canonical representation is unique.**
 
 Why each condition:
-- (1) and (2): fix the arbitrary delay and scaling. With $C, A$ written as $1 + c_1z^{-1} + \dots$ and $1 + a_1z^{-1} + \dots$, the leading coefficient of the noise filter is $1$, so $e(t)$ enters $y(t)$ with gain 1 and no delay.
+- (1) and (2): fix the arbitrary delay and scaling. With $`C, A`$ written as $`1 + c_1z^{-1} + \dots`$ and $`1 + a_1z^{-1} + \dots`$, the leading coefficient of the noise filter is $`1`$, so $`e(t)`$ enters $`y(t)`$ with gain 1 and no delay.
 - (3): fixes the cancellation ambiguity (minimal order).
-- (4), poles: stationarity. (4), zeros: the inverse filter $\frac{A(z)}{C(z)}$ is stable, so $e(t)$ can be reconstructed from the past of $y$. This is essential for the predictor ($e(t)$ becomes the **innovation**).
+- (4), poles: stationarity. (4), zeros: the inverse filter $`\frac{A(z)}{C(z)}`$ is stable, so $`e(t)`$ can be reconstructed from the past of $`y`$. This is essential for the predictor ($`e(t)`$ becomes the **innovation**).
 (Some textbooks allow zeros *on* the unit circle. In this course they must be strictly inside.)
 
 ### Example: ARMA(1,3) — is it canonical?
 
-$$
+```math
 y(t) = \frac{1 + 3z^{-1}}{2 + z^{-1}}\,e(t-2),\quad e\sim WN(0,1)
 \;\Longleftrightarrow\;
 y(t) = -\tfrac12y(t-1) + \tfrac12e(t-2) + \tfrac32e(t-3)\quad\text{(ARMA(1,3))}
-$$
-Written as $y(t) = \frac{z^{-2} + 3z^{-3}}{2 + z^{-1}}e(t)$:
-- ❌ $C$ and $A$ do not have the same degree (there's a 2-step delay);
+```
+Written as $`y(t) = \frac{z^{-2} + 3z^{-3}}{2 + z^{-1}}e(t)`$:
+- ❌ $`C`$ and $`A`$ do not have the same degree (there's a 2-step delay);
 - ❌ the denominator is not monic (leading coefficient 2);
 - ✅ coprime;
-- ❌ $C(z)$ has a root **outside** the unit circle, at $z = -3$.
+- ❌ $`C(z)`$ has a root **outside** the unit circle, at $`z = -3`$.
 
 ### Find the canonical representation
 
-Factor and multiply by the all-pass filter $T(z) = \dfrac{3\,(1 + \frac13z^{-1})}{1 + 3z^{-1}}$, which has $|T(e^{j\omega})| = 1$:
-$$
+Factor and multiply by the all-pass filter $`T(z) = \dfrac{3\,(1 + \frac13z^{-1})}{1 + 3z^{-1}}`$, which has $`|T(e^{j\omega})| = 1`$:
+```math
 \frac{z^{-2}(1 + 3z^{-1})}{2(1 + \frac12z^{-1})}\cdot T(z) = \frac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\cdot\frac32z^{-2}
-$$
-Define the new driving noise $\eta(t) = \tfrac32z^{-2}e(t) = \tfrac32e(t-2)$:
-$E[\eta(t)] = \tfrac32E[e(t-2)] = 0$; $\operatorname{Var}[\eta(t)] = \tfrac94E[e(t-2)^2] = \tfrac94$. So $\eta(t)\sim WN(0,\tfrac94)$.
+```
+Define the new driving noise $`\eta(t) = \tfrac32z^{-2}e(t) = \tfrac32e(t-2)`$:
+$`E[\eta(t)] = \tfrac32E[e(t-2)] = 0`$; $`\operatorname{Var}[\eta(t)] = \tfrac94E[e(t-2)^2] = \tfrac94`$. So $`\eta(t)\sim WN(0,\tfrac94)`$.
 
-Multiplying by $T(z)$ gives a **different** TF that is only **spectrally equivalent** to the original one (write $\sim$, not $=$).
+Multiplying by $`T(z)`$ gives a **different** TF that is only **spectrally equivalent** to the original one (write $`\sim`$, not $`=`$).
 
 **General recipe to get the canonical form**
 
-1. Remove pure delays from the noise (shift the noise: $e(t-k)\to e(t)$; still white, same variance).
-2. Make $A$ and $C$ monic, moving the leading coefficients into the noise variance.
+1. Remove pure delays from the noise (shift the noise: $`e(t-k)\to e(t)`$; still white, same variance).
+2. Make $`A`$ and $`C`$ monic, moving the leading coefficients into the noise variance.
 3. Cancel common factors.
-4. Every zero/pole $z = -a$ outside the unit circle: replace the factor $(1 + az^{-1})$ by $a(1 + \frac1az^{-1})$ (an all-pass operation). The factor $a$ goes into the noise variance (multiplied by $a^2$).
+4. Every zero/pole $`z = -a`$ outside the unit circle: replace the factor $`(1 + az^{-1})`$ by $`a(1 + \frac1az^{-1})`$ (an all-pass operation). The factor $`a`$ goes into the noise variance (multiplied by $`a^2`$).
 
 ### Example (continued): result
 
-$$
+```math
 y(t) = \frac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t),\quad \eta\sim WN(0,\tfrac94)
 \quad\Longleftrightarrow\quad
 y(t) = -\tfrac12y(t-1) + \eta(t) + \tfrac13\eta(t-1)\quad\textbf{ARMA(1,1)}
-$$
+```
 All four conditions hold, so this is the **canonical representation**, which is also the minimal-order one.
 
-Check of the variance: originally $C$ had leading coefficient 1 (from $z^{-2}$) with $e\sim WN(0,1)$ and the denominator had leading coefficient 2, giving a factor $\tfrac12$. Flipping the zero at $-3$ to $-\tfrac13$ multiplies by 3. Total gain $\tfrac32$, so the variance is $\tfrac94$ ✓.
+Check of the variance: originally $`C`$ had leading coefficient 1 (from $`z^{-2}`$) with $`e\sim WN(0,1)`$ and the denominator had leading coefficient 2, giving a factor $`\tfrac12`$. Flipping the zero at $`-3`$ to $`-\tfrac13`$ multiplies by 3. Total gain $`\tfrac32`$, so the variance is $`\tfrac94`$ ✓.
 
 ### Remark: AR and MA representations
 
-Any ARMA (or AR) process with a stable $A(z)$ can be written as an equivalent **MA($\infty$)** process (any IIR filter = an FIR($\infty$) filter). Example, AR(1):
-$$
+Any ARMA (or AR) process with a stable $`A(z)`$ can be written as an equivalent **MA($`\infty`$)** process (any IIR filter = an FIR($`\infty`$) filter). Example, AR(1):
+```math
 y(t) = \frac1{1 - \frac12z^{-1}}e(t) = \sum_{k=0}^\infty\big(\tfrac12z^{-1}\big)^ke(t) = e(t) + \tfrac12e(t-1) + \tfrac14e(t-2) + \tfrac18e(t-3) + \dots
-$$
-which is the same as $y(t) = \tfrac12y(t-1) + e(t)$.
+```
+which is the same as $`y(t) = \tfrac12y(t-1) + e(t)`$.
 
-Likewise, an ARMA process with an invertible $C(z)$ (zeros inside the unit circle) can be written as AR($\infty$). This is the basis of the "high-order ARX approximates anything" idea.
+Likewise, an ARMA process with an invertible $`C(z)`$ (zeros inside the unit circle) can be written as AR($`\infty`$). This is the basis of the "high-order ARX approximates anything" idea.
 
 ## The optimal predictor
 
-### The prediction problem for an ARMA$(n,m)$ process
+### The prediction problem for an $`\text{ARMA}(n,m)`$ process
 
-Model: $y(t) = \dfrac{C(z)}{A(z)}e(t)$, $e\sim WN(0,\lambda^2)$, with
-$$
+Model: $`y(t) = \dfrac{C(z)}{A(z)}e(t)`$, $`e\sim WN(0,\lambda^2)`$, with
+```math
 C(z) = 1 + c_1z^{-1} + \dots + c_mz^{-m},\qquad A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}.
-$$
+```
 **Assumption**: the model is in **canonical representation**. Monic, same degree: guaranteed by construction (constant term 1 in negative powers). Coprime, roots inside the unit circle: depend on the coefficients and must be checked.
-**Problem**: find the optimal $k$-step-ahead predictor $\hat y(t+k\mid t)$.
+**Problem**: find the optimal $`k`$-step-ahead predictor $`\hat y(t+k\mid t)`$.
 
 ### Notation: prediction error
 
-$$
+```math
 \varepsilon(t+k) = y(t+k) - \hat y(t+k\mid t)
-$$
-(prediction error = true value at $t+k$ − prediction made at time $t$).
-Since all signals are stationary, we can shift everything by $k$:
-$$
+```
+(prediction error = true value at $`t+k`$ − prediction made at time $`t`$).
+Since all signals are stationary, we can shift everything by $`k`$:
+```math
 y(t+k) = \hat y(t+k\mid t) + \varepsilon(t+k)\quad\Longleftrightarrow\quad y(t) = \hat y(t\mid t-k) + \varepsilon(t)
-$$
+```
 
-A more precise notation is $\varepsilon_k(t)$, since the error depends on the horizon $k$.
+A more precise notation is $`\varepsilon_k(t)`$, since the error depends on the horizon $`k`$.
 
 ### Fundamental property of the optimal predictor
 
-$$
+```math
 E\big[\hat y(t+k\mid t)\,\varepsilon(t+k)\big] = 0
-$$
-The optimal predictor is **uncorrelated with its own prediction error**. If they were correlated, $\varepsilon$ would still contain useful information that the predictor hasn't used.
+```
+The optimal predictor is **uncorrelated with its own prediction error**. If they were correlated, $`\varepsilon`$ would still contain useful information that the predictor hasn't used.
 
-This is the **orthogonality principle** of minimum-variance estimation. More strongly: the optimal error is uncorrelated with **all** the data available at time $t$ (every $y(t-i)$, $i\ge0$). Geometrically, $\hat y$ is the orthogonal projection of $y(t+k)$ onto the space spanned by the past data.
+This is the **orthogonality principle** of minimum-variance estimation. More strongly: the optimal error is uncorrelated with **all** the data available at time $`t`$ (every $`y(t-i)`$, $`i\ge0`$). Geometrically, $`\hat y`$ is the orthogonal projection of $`y(t+k)`$ onto the space spanned by the past data.
 
-### The key step: $k$-step long division of $C(z)$ by $A(z)$
+### The key step: $`k`$-step long division of $`C(z)`$ by $`A(z)`$
 
-Do $k$ steps of long division of $C(z)$ by $A(z)$ (in powers of $z^{-1}$). The result is $E(z)$ (quotient) and $R(z)$ (remainder):
-$$
+Do $`k`$ steps of long division of $`C(z)`$ by $`A(z)`$ (in powers of $`z^{-1}`$). The result is $`E(z)`$ (quotient) and $`R(z)`$ (remainder):
+```math
 C(z) = A(z)E(z) + R(z)\quad\Longleftrightarrow\quad \frac{C(z)}{A(z)} = E(z) + \frac{R(z)}{A(z)}
-$$
-- $E(z) = e_0 + e_1z^{-1} + \dots + e_{k-1}z^{-(k-1)}$, with $e_0 = 1$: **$k$ terms**.
-- $R(z) = z^{-k}\tilde R(z)$: the remainder starts at $z^{-k}$.
+```
+- $`E(z) = e_0 + e_1z^{-1} + \dots + e_{k-1}z^{-(k-1)}`$, with $`e_0 = 1`$: **$`k`$ terms**.
+- $`R(z) = z^{-k}\tilde R(z)`$: the remainder starts at $`z^{-k}`$.
 
-**Example**: $y(t) = \frac{1 + \frac12z^{-1}}{1 + \frac13z^{-1}}e(t)$, $e\sim WN(0,1)$, canonical ARMA(1,1), $k = 2$:
-1. $1 + \tfrac12z^{-1}$ divided by $1 + \tfrac13z^{-1}$: quotient $1$, remainder $\tfrac16z^{-1}$.
-2. $\tfrac16z^{-1}$: quotient $\tfrac16z^{-1}$, remainder $-\tfrac1{18}z^{-2}$.
+**Example**: $`y(t) = \frac{1 + \frac12z^{-1}}{1 + \frac13z^{-1}}e(t)`$, $`e\sim WN(0,1)`$, canonical ARMA(1,1), $`k = 2`$:
+1. $`1 + \tfrac12z^{-1}`$ divided by $`1 + \tfrac13z^{-1}`$: quotient $`1`$, remainder $`\tfrac16z^{-1}`$.
+2. $`\tfrac16z^{-1}`$: quotient $`\tfrac16z^{-1}`$, remainder $`-\tfrac1{18}z^{-2}`$.
 
-So $E(z) = 1 + \tfrac16z^{-1}$, $R(z) = -\tfrac1{18}z^{-2}$, $\tilde R(z) = -\tfrac1{18}$.
+So $`E(z) = 1 + \tfrac16z^{-1}`$, $`R(z) = -\tfrac1{18}z^{-2}`$, $`\tilde R(z) = -\tfrac1{18}`$.
 
 ### Decomposition: past vs. future innovations
 
-$$
+```math
 y(t) = \underbrace{E(z)e(t)}_{e(t),\dots,e(t-k+1)} + \underbrace{\frac{\tilde R(z)}{A(z)}e(t-k)}_{e(t-k),\,e(t-k-1),\dots}
-$$
-Standing at time $t-k$ (the present), the first term is **totally unpredictable**: it depends only on future white-noise samples. The second term is **totally known**: it depends only on past noise.
+```
+Standing at time $`t-k`$ (the present), the first term is **totally unpredictable**: it depends only on future white-noise samples. The second term is **totally known**: it depends only on past noise.
 
 This is *the* idea of the whole derivation. White noise is unpredictable, so the best we can do for future noise samples is predict their mean, which is 0. What's left is the part driven by past noise, which is fully known.
 
 ### Optimal predictor "from noise"
 
-$$
+```math
 \hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}e(t-k)
-$$
-**Optimality check**: $\varepsilon(t) = y(t) - \hat y(t\mid t-k) = E(z)e(t)$, which depends on $e(t),\dots,e(t-k+1)$. The predictor depends on $e(t-k), e(t-k-1),\dots$ These sets don't overlap, and $e$ is white, so $E[\varepsilon(t)\hat y(t\mid t-k)] = 0$ ⇒ optimal.
-But it is **useless in practice**: it needs $e(t)$, which can't be measured.
+```
+**Optimality check**: $`\varepsilon(t) = y(t) - \hat y(t\mid t-k) = E(z)e(t)`$, which depends on $`e(t),\dots,e(t-k+1)`$. The predictor depends on $`e(t-k), e(t-k-1),\dots`$ These sets don't overlap, and $`e`$ is white, so $`E[\varepsilon(t)\hat y(t\mid t-k)] = 0`$ ⇒ optimal.
+But it is **useless in practice**: it needs $`e(t)`$, which can't be measured.
 
 ### Optimal predictor "from data" (the final formula)
 
-From the canonical form, the inverse filter is stable: $e(t) = \dfrac{A(z)}{C(z)}y(t)$. Substitute it into the predictor from noise:
-$$
+From the canonical form, the inverse filter is stable: $`e(t) = \dfrac{A(z)}{C(z)}y(t)`$. Substitute it into the predictor from noise:
+```math
 \hat y(t\mid t-k) = \frac{\tilde R(z)}{A(z)}z^{-k}\frac{A(z)}{C(z)}y(t)
 \;\Longrightarrow\;
 \boxed{\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}\,y(t-k)}
 \quad\Longleftrightarrow\quad
 \hat y(t+k\mid t) = \frac{\tilde R(z)}{C(z)}\,y(t)
-$$
+```
 
 **This is the formula to know by heart.** Recipe for exercises:
 1. Put the model in canonical form.
-2. Do $k$ steps of long division of $C$ by $A$ → $E$, $\tilde R$.
-3. $\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}y(t-k)$; convert to the time domain if needed.
-4. Error variance: $\operatorname{Var}[\varepsilon] = (e_0^2 + e_1^2 + \dots + e_{k-1}^2)\lambda^2$.
+2. Do $`k`$ steps of long division of $`C`$ by $`A`$ → $`E`$, $`\tilde R`$.
+3. $`\hat y(t\mid t-k) = \frac{\tilde R(z)}{C(z)}y(t-k)`$; convert to the time domain if needed.
+4. Error variance: $`\operatorname{Var}[\varepsilon] = (e_0^2 + e_1^2 + \dots + e_{k-1}^2)\lambda^2`$.
 
-### Remarks: stationarity, the error, and the case $k = 1$
+### Remarks: stationarity, the error, and the case $`k = 1`$
 
-- From noise: $\hat y = \frac{\tilde R}{A}e(t-k)$ (poles = roots of $A$). From data: $\hat y = \frac{\tilde R}{C}y(t-k)$ (poles = roots of $C$). **Thanks to condition 4** of the canonical representation, both are stable, so the predictor is stationary.
-- $\varepsilon(t) = E(z)e(t)$: the prediction error is an **MA$(k-1)$** process.
-- **Special case $k = 1$**: the division stops after one step, so $E(z) = 1$ and $R(z) = C(z) - A(z)$ (this already contains the factor $z^{-1}$):
-$$
+- From noise: $`\hat y = \frac{\tilde R}{A}e(t-k)`$ (poles = roots of $`A`$). From data: $`\hat y = \frac{\tilde R}{C}y(t-k)`$ (poles = roots of $`C`$). **Thanks to condition 4** of the canonical representation, both are stable, so the predictor is stationary.
+- $`\varepsilon(t) = E(z)e(t)`$: the prediction error is an **$`\text{MA}(k-1)`$** process.
+- **Special case $`k = 1`$**: the division stops after one step, so $`E(z) = 1`$ and $`R(z) = C(z) - A(z)`$ (this already contains the factor $`z^{-1}`$):
+```math
 \boxed{\hat y(t\mid t-1) = \frac{C(z) - A(z)}{C(z)}\,y(t)}
-$$
-and $\varepsilon(t) = e(t)$, so $\operatorname{Var}[\varepsilon] = \lambda^2$.
+```
+and $`\varepsilon(t) = e(t)`$, so $`\operatorname{Var}[\varepsilon] = \lambda^2`$.
 
-The one-step error *is* the white noise $e(t)$. That's why $e(t)$ is called the **innovation**: it is exactly the part of $y(t)$ that could not be predicted from the past.
+The one-step error *is* the white noise $`e(t)`$. That's why $`e(t)`$ is called the **innovation**: it is exactly the part of $`y(t)`$ that could not be predicted from the past.
 
 ## Worked example: predictor of an ARMA(1,1)
 
 ### Example: canonical representation of an ARMA(1,1)
 
-$y(t) = \dfrac{z + 3}{2z + 1}e(t-1)$, $e\sim WN(0,1)$. Compute $\hat y(t\mid t-1)$ and $\hat y(t\mid t-2)$ from data, with the error variances.
-- SSP? **Yes**: the pole $z = -\tfrac12$ is inside the unit circle.
-- Canonical? **No**: zero at $z = -3$ (outside), not monic, delay.
+$`y(t) = \dfrac{z + 3}{2z + 1}e(t-1)`$, $`e\sim WN(0,1)`$. Compute $`\hat y(t\mid t-1)`$ and $`\hat y(t\mid t-2)`$ from data, with the error variances.
+- SSP? **Yes**: the pole $`z = -\tfrac12`$ is inside the unit circle.
+- Canonical? **No**: zero at $`z = -3`$ (outside), not monic, delay.
 
-Write $y(t) = \dfrac{z + 3}{2(z + \frac12)}z^{-1}e(t)$ and multiply by the all-pass filter $\dfrac{3(z + \frac13)}{z + 3}$:
-$$
+Write $`y(t) = \dfrac{z + 3}{2(z + \frac12)}z^{-1}e(t)`$ and multiply by the all-pass filter $`\dfrac{3(z + \frac13)}{z + 3}`$:
+```math
 y(t) = \frac{z + \frac13}{z + \frac12}\,\eta(t),\qquad \eta(t) = \tfrac32e(t-1)\sim WN\big(0, \tfrac94\big)\qquad\text{(canonical, ARMA(1,1))}
-$$
+```
 
-### Predictor for $k = 1$ and error variance
+### Predictor for $`k = 1`$ and error variance
 
-- $m_y = E[y(t)] = 0$; $\gamma_y(0) = E[y(t)^2] = \tfrac73$.
-- Negative powers: $y(t) = \dfrac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t)$, so $C(z) = 1 + \tfrac13z^{-1}$, $A(z) = 1 + \tfrac12z^{-1}$.
-- $k = 1$: $\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) = \dfrac{-\frac16z^{-1}}{1 + \frac13z^{-1}}y(t)$, i.e. in the time domain
-$$
+- $`m_y = E[y(t)] = 0`$; $`\gamma_y(0) = E[y(t)^2] = \tfrac73`$.
+- Negative powers: $`y(t) = \dfrac{1 + \frac13z^{-1}}{1 + \frac12z^{-1}}\eta(t)`$, so $`C(z) = 1 + \tfrac13z^{-1}`$, $`A(z) = 1 + \tfrac12z^{-1}`$.
+- $`k = 1`$: $`\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) = \dfrac{-\frac16z^{-1}}{1 + \frac13z^{-1}}y(t)`$, i.e. in the time domain
+```math
 \hat y(t\mid t-1) = -\tfrac13\hat y(t-1\mid t-2) - \tfrac16y(t-1).
-$$
-- Error: $\varepsilon(t) = E(z)\eta(t) = \eta(t)$ ($E = 1$), $\operatorname{Var}[\varepsilon] = \tfrac94$.
+```
+- Error: $`\varepsilon(t) = E(z)\eta(t) = \eta(t)`$ ($`E = 1`$), $`\operatorname{Var}[\varepsilon] = \tfrac94`$.
 
-**Computing $\gamma_y(0)$**
- for $y(t) = -\tfrac12y(t-1) + \eta(t) + \tfrac13\eta(t-1)$:
-square both sides and take expectations. Use $E[y(t-1)\eta(t)] = 0$ and $E[y(t-1)\eta(t-1)] = \lambda^2$:
-$\gamma(0) = \tfrac14\gamma(0) + \lambda^2 + \tfrac19\lambda^2 + 2(-\tfrac12)(\tfrac13)\lambda^2 = \tfrac14\gamma(0) + \tfrac79\lambda^2$
-⇒ $\gamma(0) = \tfrac43\cdot\tfrac79\cdot\tfrac94 = \tfrac73$ ✓.
+**Computing $`\gamma_y(0)`$**
+ for $`y(t) = -\tfrac12y(t-1) + \eta(t) + \tfrac13\eta(t-1)`$:
+square both sides and take expectations. Use $`E[y(t-1)\eta(t)] = 0`$ and $`E[y(t-1)\eta(t-1)] = \lambda^2`$:
+$`\gamma(0) = \tfrac14\gamma(0) + \lambda^2 + \tfrac19\lambda^2 + 2(-\tfrac12)(\tfrac13)\lambda^2 = \tfrac14\gamma(0) + \tfrac79\lambda^2`$
+⇒ $`\gamma(0) = \tfrac43\cdot\tfrac79\cdot\tfrac94 = \tfrac73`$ ✓.
 
-### Case $k = 2$: 2-step predictor
+### Case $`k = 2`$: 2-step predictor
 
-Division of $C = 1 + \tfrac13z^{-1}$ by $A = 1 + \tfrac12z^{-1}$:
-1. quotient $1$, remainder $-\tfrac16z^{-1}$;
-2. quotient $-\tfrac16z^{-1}$, remainder $-\tfrac16z^{-1} - \big(-\tfrac16z^{-1} - \tfrac1{12}z^{-2}\big) = +\tfrac1{12}z^{-2}$.
+Division of $`C = 1 + \tfrac13z^{-1}`$ by $`A = 1 + \tfrac12z^{-1}`$:
+1. quotient $`1`$, remainder $`-\tfrac16z^{-1}`$;
+2. quotient $`-\tfrac16z^{-1}`$, remainder $`-\tfrac16z^{-1} - \big(-\tfrac16z^{-1} - \tfrac1{12}z^{-2}\big) = +\tfrac1{12}z^{-2}`$.
 
-$E(z) = 1 - \tfrac16z^{-1}$, $R(z) = \tfrac1{12}z^{-2}$, $\tilde R = \tfrac1{12}$:
-$$
+$`E(z) = 1 - \tfrac16z^{-1}`$, $`R(z) = \tfrac1{12}z^{-2}`$, $`\tilde R = \tfrac1{12}`$:
+```math
 \hat y(t\mid t-2) = \frac{1/12}{1 + \frac13z^{-1}}y(t-2)\quad\Longleftrightarrow\quad\hat y(t\mid t-2) = -\tfrac13\hat y(t-1\mid t-3) + \tfrac1{12}y(t-2)
-$$
-Error: $\varepsilon(t) = \eta(t) - \tfrac16\eta(t-1)$, so $E[\varepsilon^2] = \big(1 + \tfrac1{36}\big)\tfrac94 = \tfrac{37}{16}$.
+```
+Error: $`\varepsilon(t) = \eta(t) - \tfrac16\eta(t-1)`$, so $`E[\varepsilon^2] = \big(1 + \tfrac1{36}\big)\tfrac94 = \tfrac{37}{16}`$.
 
-### Variance of the prediction error as a function of $k$
+### Variance of the prediction error as a function of $`k`$
 
-$\operatorname{Var}[y(t) - \hat y(t\mid t-k)]$: $0$ for $k = 0$, $\tfrac94 = 2.25$ for $k = 1$, $\tfrac{37}{16} \approx 2.31$ for $k = 2$, ... → $\gamma_y(0) = \tfrac73\approx 2.33$ as $k\to\infty$.
+$`\operatorname{Var}[y(t) - \hat y(t\mid t-k)]`$: $`0`$ for $`k = 0`$, $`\tfrac94 = 2.25`$ for $`k = 1`$, $`\tfrac{37}{16} \approx 2.31`$ for $`k = 2`$, ... → $`\gamma_y(0) = \tfrac73\approx 2.33`$ as $`k\to\infty`$.
 
-### Properties of $\operatorname{Var}[y(t) - \hat y(t\mid t-k)]$
+### Properties of $`\operatorname{Var}[y(t) - \hat y(t\mid t-k)]`$
 
-- $k = 0$: it is 0 (trivial).
-- $k = 1$: it equals $\lambda^2$ (the WN variance).
-- **Monotonically non-decreasing** in $k$: $\operatorname{Var}[y(t) - \hat y(t\mid t-k)] \ge \operatorname{Var}[y(t) - \hat y(t\mid t-k+1)]$. The longer the horizon, the bigger the error.
-- $k\to\infty$: $\hat y(t\mid t-k)\to m_y$ and the error variance → $\operatorname{Var}[y(t)] = \gamma_y(0)$.
+- $`k = 0`$: it is 0 (trivial).
+- $`k = 1`$: it equals $`\lambda^2`$ (the WN variance).
+- **Monotonically non-decreasing** in $`k`$: $`\operatorname{Var}[y(t) - \hat y(t\mid t-k)] \ge \operatorname{Var}[y(t) - \hat y(t\mid t-k+1)]`$. The longer the horizon, the bigger the error.
+- $`k\to\infty`$: $`\hat y(t\mid t-k)\to m_y`$ and the error variance → $`\operatorname{Var}[y(t)] = \gamma_y(0)`$.
 
-The inequality $\operatorname{Var}[\cdot\mid t-k] \le \operatorname{Var}[\cdot\mid t-k-1]$ is correct: $t-k-1$ means horizon $k+1$. Proof: $\operatorname{Var}_k = \lambda^2\sum_{i=0}^{k-1}e_i^2$, and going from $k$ to $k+1$ only **adds** the non-negative term $e_k^2\lambda^2$ (the first $k$ coefficients of the long division don't change).
+The inequality $`\operatorname{Var}[\cdot\mid t-k] \le \operatorname{Var}[\cdot\mid t-k-1]`$ is correct: $`t-k-1`$ means horizon $`k+1`$. Proof: $`\operatorname{Var}_k = \lambda^2\sum_{i=0}^{k-1}e_i^2`$, and going from $`k`$ to $`k+1`$ only **adds** the non-negative term $`e_k^2\lambda^2`$ (the first $`k`$ coefficients of the long division don't change).
 
 ### Error-to-Signal Ratio (ESR)
 
-$$
+```math
 ESR(k) = \frac{\operatorname{Var}[y(t) - \hat y(t\mid t-k)]}{\operatorname{Var}[y(t)]},\qquad 0\le ESR(k)\le1
-$$
-$0$ = perfect prediction; $1$ = no better than the trivial prediction $m_y$.
-In our case: $ESR(1) = \dfrac{9/4}{7/3} = \dfrac{27}{28}\approx 0.96$ (96%). A **very bad** prediction, but it's not our fault: it's the *optimal* one.
+```
+$`0`$ = perfect prediction; $`1`$ = no better than the trivial prediction $`m_y`$.
+In our case: $`ESR(1) = \dfrac{9/4}{7/3} = \dfrac{27}{28}\approx 0.96`$ (96%). A **very bad** prediction, but it's not our fault: it's the *optimal* one.
 
 ### Why is the one-step prediction so poor here?
 
-$y(t) = \dfrac{z + \frac13}{z + \frac12}\eta(t)$: the zero at $-\tfrac13$ and the pole at $-\tfrac12$ almost cancel.
-$$
+$`y(t) = \dfrac{z + \frac13}{z + \frac12}\eta(t)`$: the zero at $`-\tfrac13`$ and the pole at $`-\tfrac12`$ almost cancel.
+```math
 \Gamma_y(\omega) = \left|\frac{1 + \frac13e^{-j\omega}}{1 + \frac12e^{-j\omega}}\right|^{\mathbf 2}\cdot\frac94
-$$
-The spectrum is relatively flat ($\Gamma_y(0) = \tfrac{16}9\approx1.78$, $\Gamma_y(\pi) = 4$), so $y(t)$ is **almost white noise**, and white noise is unpredictable.
+```
+The spectrum is relatively flat ($`\Gamma_y(0) = \tfrac{16}9\approx1.78`$, $`\Gamma_y(\pi) = 4`$), so $`y(t)`$ is **almost white noise**, and white noise is unpredictable.
 
 General lesson: **predictability ↔ "colour" of the spectrum**. A process with a strongly peaked spectrum (poles close to the unit circle, not cancelled by zeros) is very predictable (low ESR). A process with a flat spectrum is not.
 
@@ -475,277 +477,277 @@ General lesson: **predictability ↔ "colour" of the spectrum**. A process with 
 
 ### Can we always find the canonical form?
 
-**No**, not if there are zeros and/or poles **on** the unit circle. The reciprocal trick doesn't move them ($|z| = 1 \Rightarrow |1/z| = 1$).
+**No**, not if there are zeros and/or poles **on** the unit circle. The reciprocal trick doesn't move them ($`|z| = 1 \Rightarrow |1/z| = 1`$).
 
-### ARIMA models: roots at $+1$
+### ARIMA models: roots at $`+1`$
 
-If $A(z)$ has roots at $z = +1$: the special class **ARIMA** ("I" = integrator)
-$$
+If $`A(z)`$ has roots at $`z = +1`$: the special class **ARIMA** ("I" = integrator)
+```math
 y(t) = \frac{C(z)}{A(z)(1 - z^{-1})^{\alpha}}e(t),\qquad \text{ARIMA}(n, \alpha, m)
-$$
-($n$ = AR order, $\alpha$ = number of integrators, $m$ = MA order).
+```
+($`n`$ = AR order, $`\alpha`$ = number of integrators, $`m`$ = MA order).
 
 ### Special case: ARIMA(0,1,0) = random walk
 
-$y(t) = \dfrac{z}{z-1}e(t) = \dfrac1{1 - z^{-1}}e(t) \Leftrightarrow y(t) = y(t-1) + e(t)$ (integrator of white noise = **random walk**).
-**Not stationary** (pole at $z = 1$, its variance grows with $t$), but it can still be predicted from past data, because $C(z) = 1$ is trivially invertible:
-$$
+$`y(t) = \dfrac{z}{z-1}e(t) = \dfrac1{1 - z^{-1}}e(t) \Leftrightarrow y(t) = y(t-1) + e(t)`$ (integrator of white noise = **random walk**).
+**Not stationary** (pole at $`z = 1`$, its variance grows with $`t`$), but it can still be predicted from past data, because $`C(z) = 1`$ is trivially invertible:
+```math
 \hat y(t\mid t-1) = y(t-1)\quad\text{("tomorrow = today")},\qquad \operatorname{Var}[\varepsilon] = \lambda^2.
-$$
+```
 
 ## Toy example: same data, two models
 
 ### A toy example: practical situation
 
-The last 5 samples of a zero-mean SSP: $y(1) = 1,\ y(2) = \tfrac12,\ y(3) = -\tfrac12,\ y(4) = 0,\ y(5) = -\tfrac12$. **Find $\hat y(6\mid5)$.**
+The last 5 samples of a zero-mean SSP: $`y(1) = 1,\ y(2) = \tfrac12,\ y(3) = -\tfrac12,\ y(4) = 0,\ y(5) = -\tfrac12`$. **Find $`\hat y(6\mid5)`$.**
 
 ### Choosing the "right" model
 
 We need a model (we can't identify one from 5 samples yet). Consider two:
-- **A**: $y(t) = \tfrac12y(t-1) + \tfrac14y(t-2) + e(t)$, $e\sim WN(0,\lambda^2)$;
-- **B**: $y(t) = e(t) + \tfrac12e(t-1)$, $e\sim WN(0,\lambda^2)$.
+- **A**: $`y(t) = \tfrac12y(t-1) + \tfrac14y(t-2) + e(t)`$, $`e\sim WN(0,\lambda^2)`$;
+- **B**: $`y(t) = e(t) + \tfrac12e(t-1)`$, $`e\sim WN(0,\lambda^2)`$.
 
-$\lambda^2$ isn't needed for the *prediction* (only for its error variance). Which is right? We don't know: try both.
+$`\lambda^2`$ isn't needed for the *prediction* (only for its error variance). Which is right? We don't know: try both.
 
 ### Using model A (AR(2))
 
-$y(t) = \dfrac{1}{1 - \frac12z^{-1} - \frac14z^{-2}}e(t)$: AR(2) in canonical form (roots of $z^2 - \tfrac12z - \tfrac14$ are $z = \frac{1\pm\sqrt5}{4}\approx 0.81, -0.31$, both inside the unit circle ✓).
-$k = 1$: $\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) = \big(\tfrac12z^{-1} + \tfrac14z^{-2}\big)y(t)$, i.e.
-$$
+$`y(t) = \dfrac{1}{1 - \frac12z^{-1} - \frac14z^{-2}}e(t)`$: AR(2) in canonical form (roots of $`z^2 - \tfrac12z - \tfrac14`$ are $`z = \frac{1\pm\sqrt5}{4}\approx 0.81, -0.31`$, both inside the unit circle ✓).
+$`k = 1`$: $`\hat y(t\mid t-1) = \dfrac{C - A}{C}y(t) = \big(\tfrac12z^{-1} + \tfrac14z^{-2}\big)y(t)`$, i.e.
+```math
 \hat y(t\mid t-1) = \tfrac12y(t-1) + \tfrac14y(t-2)\qquad(\text{no recursive part since } C = 1)
-$$
-$\hat y(6\mid5) = \tfrac12\cdot(-\tfrac12) + \tfrac14\cdot0 = -\tfrac14$.
+```
+$`\hat y(6\mid5) = \tfrac12\cdot(-\tfrac12) + \tfrac14\cdot0 = -\tfrac14`$.
 
 **AR models give an FIR predictor**: no past predictions are needed, and no initial conditions.
 
 ### Using model B (MA(1))
 
-$y(t) = (1 + \tfrac12z^{-1})e(t)$: MA(1), canonical (zero at $-\tfrac12$).
-$$
+$`y(t) = (1 + \tfrac12z^{-1})e(t)`$: MA(1), canonical (zero at $`-\tfrac12`$).
+```math
 \hat y(t\mid t-1) = \frac{C - A}{C}y(t) = \frac{\frac12z^{-1}}{1 + \frac12z^{-1}}y(t)
 \;\Longleftrightarrow\;
 \hat y(t\mid t-1) = -\tfrac12\hat y(t-1\mid t-2) + \tfrac12y(t-1)
-$$
-This is **recursive**: we need past predictions. $\hat y(6\mid5) = -\tfrac12\hat y(5\mid4) + \tfrac12y(5)$, so we need $\hat y(5\mid4)$.
+```
+This is **recursive**: we need past predictions. $`\hat y(6\mid5) = -\tfrac12\hat y(5\mid4) + \tfrac12y(5)`$, so we need $`\hat y(5\mid4)`$.
 
 ### Compute everything starting from an initial condition
 
-Initial condition for the predictor: $\hat y(1\mid0) = 0$ (= $m_y$).
-- $\hat y(2\mid1) = -\tfrac12\cdot0 + \tfrac12\cdot1 = \tfrac12$
-- $\hat y(3\mid2) = -\tfrac12\cdot\tfrac12 + \tfrac12\cdot\tfrac12 = 0$
-- $\hat y(4\mid3) = -\tfrac12\cdot0 + \tfrac12\cdot(-\tfrac12) = -\tfrac14$
-- $\hat y(5\mid4) = -\tfrac12\cdot(-\tfrac14) + \tfrac12\cdot0 = \tfrac18$
-- $\hat y(6\mid5) = -\tfrac12\cdot\tfrac18 + \tfrac12\cdot(-\tfrac12) = -\tfrac5{16}$
+Initial condition for the predictor: $`\hat y(1\mid0) = 0`$ (= $`m_y`$).
+- $`\hat y(2\mid1) = -\tfrac12\cdot0 + \tfrac12\cdot1 = \tfrac12`$
+- $`\hat y(3\mid2) = -\tfrac12\cdot\tfrac12 + \tfrac12\cdot\tfrac12 = 0`$
+- $`\hat y(4\mid3) = -\tfrac12\cdot0 + \tfrac12\cdot(-\tfrac12) = -\tfrac14`$
+- $`\hat y(5\mid4) = -\tfrac12\cdot(-\tfrac14) + \tfrac12\cdot0 = \tfrac18`$
+- $`\hat y(6\mid5) = -\tfrac12\cdot\tfrac18 + \tfrac12\cdot(-\tfrac12) = -\tfrac5{16}`$
 
-Because $C(z)$ is stable, the effect of the initial condition $\hat y(1\mid0)$ dies out exponentially (here like $(-\tfrac12)^t$).
+Because $`C(z)`$ is stable, the effect of the initial condition $`\hat y(1\mid0)`$ dies out exponentially (here like $`(-\tfrac12)^t`$).
 
 ### Final results
 
-Model A → $\hat y(6\mid5) = -\tfrac14$; model B → $\hat y(6\mid5) = -\tfrac5{16}$. Different models give different predictions, hence we need a systematic way to **choose the model from data** (next section).
+Model A → $`\hat y(6\mid5) = -\tfrac14`$; model B → $`\hat y(6\mid5) = -\tfrac5{16}`$. Different models give different predictions, hence we need a systematic way to **choose the model from data** (next section).
 
 ## Identification: the PEM procedure
 
 ### Next sub-chapter: identification of ARMA models from data (4-step procedure)
 
 A classical **parametric approach** (supervised learning with optimisation), unlike chapter 2.1.
-**Step 1 — data collection and cleaning**: $\{y(1), y(2), \dots, y(N)\}$. Pre-processing: cleaning, outlier removal, **detrending**, **de-seasoning**.
+**Step 1 — data collection and cleaning**: $`\{y(1), y(2), \dots, y(N)\}`$. Pre-processing: cleaning, outlier removal, **detrending**, **de-seasoning**.
 
 ARMA models describe **zero-mean stationary** processes. Trends and seasonalities (deterministic components) must be removed first: subtract the mean, fit and remove a linear trend, remove periodic components. Otherwise the identified model is meaningless.
 
 ### Step 2: choose (a priori) a parametric model class
 
-$$
+```math
 \mathcal M(\theta):\ y(t) = \frac{1 + c_1z^{-1} + \dots + c_mz^{-m}}{1 + a_1z^{-1} + \dots + a_nz^{-n}}e(t),\quad e\sim WN(0,\lambda^2)
-$$
-$\theta = [a_1, \dots, a_n, c_1, \dots, c_m]^\top$, $n_\theta = n + m$ parameters: the ARMA$(n,m)$ model class.
+```
+$`\theta = [a_1, \dots, a_n, c_1, \dots, c_m]^\top`$, $`n_\theta = n + m`$ parameters: the $`\text{ARMA}(n,m)`$ model class.
 
-$\lambda^2$ is not in $\theta$: it is estimated afterwards as the minimum value of the cost (the variance of the residuals).
+$`\lambda^2`$ is not in $`\theta`$: it is estimated afterwards as the minimum value of the cost (the variance of the residuals).
 
-### Step 3: choose a performance index $J(\theta)\ge0$
+### Step 3: choose a performance index $`J(\theta)\ge0`$
 
-$J:\mathbb R^{n_\theta}\to\mathbb R^+$ gives a quantitative assessment of the **quality** of a model.
-$\mathcal M(\theta_1)$ is **better** than $\mathcal M(\theta_2)$ if $J(\theta_1) < J(\theta_2)$. So $J$ lets us **rank** models.
+$`J:\mathbb R^{n_\theta}\to\mathbb R^+`$ gives a quantitative assessment of the **quality** of a model.
+$`\mathcal M(\theta_1)`$ is **better** than $`\mathcal M(\theta_2)`$ if $`J(\theta_1) < J(\theta_2)`$. So $`J`$ lets us **rank** models.
 
 ### Our choice: the Prediction Error Method (PEM)
 
-$$
+```math
 J_N(\theta) = \frac1N\sum_{t=1}^N\big(y(t) - \hat y(t\mid t-1;\theta)\big)^2
-$$
-$N$ data points, the whole dataset used for training. $y(t)$ is the measured output; $\hat y(t\mid t-1;\theta)$ is the one-step prediction made at $t-1$ by the model with parameters $\theta$.
-$J_N(\theta)$ is the **sample variance of the one-step prediction error** of model $\mathcal M(\theta)$ on the dataset.
+```
+$`N`$ data points, the whole dataset used for training. $`y(t)`$ is the measured output; $`\hat y(t\mid t-1;\theta)`$ is the one-step prediction made at $`t-1`$ by the model with parameters $`\theta`$.
+$`J_N(\theta)`$ is the **sample variance of the one-step prediction error** of model $`\mathcal M(\theta)`$ on the dataset.
 **PEM idea: a good model gives good predictions.**
 
-Why the one-step error? If the model is correct ($\theta = \theta^0$), the one-step error is exactly the white noise $e(t)$: its variance $\lambda^2$ is the smallest achievable, and it is unpredictable. Any wrong $\theta$ leaves some predictable structure in the error, which increases its variance. So, asymptotically, minimising $J_N$ picks the true model.
+Why the one-step error? If the model is correct ($`\theta = \theta^0`$), the one-step error is exactly the white noise $`e(t)`$: its variance $`\lambda^2`$ is the smallest achievable, and it is unpredictable. Any wrong $`\theta`$ leaves some predictable structure in the error, which increases its variance. So, asymptotically, minimising $`J_N`$ picks the true model.
 
 ### Step 4: optimisation
 
-$$
+```math
 \hat\theta_N = \arg\min_\theta J_N(\theta)\ \Rightarrow\ \text{optimal model }\mathcal M(\hat\theta_N)
-$$
-**Step 5: validation**: a final check that $\mathcal M(\hat\theta_N)$ is really good (whiteness test on the residuals, cross-validation...).
+```
+**Step 5: validation**: a final check that $`\mathcal M(\hat\theta_N)`$ is really good (whiteness test on the residuals, cross-validation...).
 
-### Three possible shapes of $J_N(\theta)$
+### Three possible shapes of $`J_N(\theta)`$
 
-1. **Quadratic** in $\theta$ (simplest): a unique minimum (unless the problem is degenerate), found with an **explicit formula** (least squares).
+1. **Quadratic** in $`\theta`$ (simplest): a unique minimum (unless the problem is degenerate), found with an **explicit formula** (least squares).
 2. **Not quadratic but convex**: a unique minimum, but no closed form, so we need an **iterative** method (gradient, Newton...).
 3. **Not quadratic and not convex**: **local minima**. We need iterative optimisation with **random, multiple initialisations**. The global minimum is **not guaranteed**.
 
 ### Which case applies to AR and ARMA
 
-- $\mathcal M(\theta)$ = **AR** ⇒ optimisation problem of **type 1** (quadratic).
-- $\mathcal M(\theta)$ = **ARMA** (or **MA**) ⇒ **type 3** (non-convex in general).
+- $`\mathcal M(\theta)`$ = **AR** ⇒ optimisation problem of **type 1** (quadratic).
+- $`\mathcal M(\theta)`$ = **ARMA** (or **MA**) ⇒ **type 3** (non-convex in general).
 So we split the presentation into identification of **AR** models and identification of **ARMA** models.
 
 ## Identification of AR models (least squares)
 
 ### Estimating AR models from data
 
-1. Dataset $\{y(1),\dots,y(N)\}$.
-2. AR$(n)$ class: $y(t) = \frac1{A(z)}e(t)$, $A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}$, $e\sim WN(0,\lambda^2)$, $\theta = [a_1,\dots,a_n]^\top$, $n_\theta = n$.
-3. PEM criterion: $J_N(\theta) = \frac1N\sum_t[y(t) - \hat y(t\mid t-1;\theta)]^2$.
+1. Dataset $`\{y(1),\dots,y(N)\}`$.
+2. $`\text{AR}(n)`$ class: $`y(t) = \frac1{A(z)}e(t)`$, $`A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}`$, $`e\sim WN(0,\lambda^2)`$, $`\theta = [a_1,\dots,a_n]^\top`$, $`n_\theta = n`$.
+3. PEM criterion: $`J_N(\theta) = \frac1N\sum_t[y(t) - \hat y(t\mid t-1;\theta)]^2`$.
 
-### AR$(n)$: one-step predictor
+### $`\text{AR}(n)`$: one-step predictor
 
-$C(z) = 1$, so $\hat y(t\mid t-1;\theta) = \frac{C - A}{C}y(t) = [1 - A(z)]y(t) = -(a_1z^{-1} + \dots + a_nz^{-n})y(t)$:
-$$
+$`C(z) = 1`$, so $`\hat y(t\mid t-1;\theta) = \frac{C - A}{C}y(t) = [1 - A(z)]y(t) = -(a_1z^{-1} + \dots + a_nz^{-n})y(t)`$:
+```math
 \hat y(t\mid t-1;\theta) = -a_1y(t-1) - a_2y(t-2) - \dots - a_ny(t-n)
-$$
+```
 - **No recursive term**: only measured past outputs are used, no past predictions.
-- **Linear in the parameters**: for fixed data, the prediction is a linear function of $\theta$.
+- **Linear in the parameters**: for fixed data, the prediction is a linear function of $`\theta`$.
 
 ### Regression form; quadratic index
 
-$$
+```math
 \varphi(t) = \begin{bmatrix}-y(t-1)\\-y(t-2)\\\vdots\\-y(t-n)\end{bmatrix}\in\mathbb R^n,\qquad
 \hat y(t\mid t-1;\theta) = \varphi^\top(t)\theta,\qquad
 J_N(\theta) = \frac1N\sum_{t=1}^N\big[y(t) - \varphi^\top(t)\theta\big]^2
-$$
-Quadratic in $\theta$ (the regressor is known from the data). Minimise with $\nabla_\theta J_N\big|_{\hat\theta_N} = 0$: a **linear least-squares problem**.
+```
+Quadratic in $`\theta`$ (the regressor is known from the data). Minimise with $`\nabla_\theta J_N\big|_{\hat\theta_N} = 0`$: a **linear least-squares problem**.
 
 ### From the gradient to the normal equations
 
-$$
+```math
 \nabla_\theta J_N(\theta) = -\frac2N\sum_{t=1}^N\varphi(t)\big[y(t) - \varphi^\top(t)\theta\big] = 0
 \;\Longrightarrow\;
 \Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]\theta = \sum_{t=1}^N\varphi(t)y(t)
-$$
-These are the **normal equations**: a square linear system in $n$ unknowns.
+```
+These are the **normal equations**: a square linear system in $`n`$ unknowns.
 
 **Derivation step by step**
 
-$\dfrac{\partial}{\partial\theta}\big[y - \varphi^\top\theta\big]^2 = 2\big[y - \varphi^\top\theta\big]\cdot(-\varphi)$.
-Set the sum to zero: $\sum\varphi y = \sum\varphi\varphi^\top\theta$.
+$`\dfrac{\partial}{\partial\theta}\big[y - \varphi^\top\theta\big]^2 = 2\big[y - \varphi^\top\theta\big]\cdot(-\varphi)`$.
+Set the sum to zero: $`\sum\varphi y = \sum\varphi\varphi^\top\theta`$.
 
 ### The least-squares estimate: unique and explicit
 
-$$
+```math
 S_N\theta = r_N,\quad S_N = \sum_{t=1}^N\varphi(t)\varphi^\top(t)\ (n\times n),\quad r_N = \sum_{t=1}^N\varphi(t)y(t)\ (n\times1)
-$$
-**Uniqueness**: $\det(S_N)\ne0$ (equivalently, the regression matrix $\Phi = [\varphi(1),\dots,\varphi(N)]^\top$ has full column rank). Then:
-$$
+```
+**Uniqueness**: $`\det(S_N)\ne0`$ (equivalently, the regression matrix $`\Phi = [\varphi(1),\dots,\varphi(N)]^\top`$ has full column rank). Then:
+```math
 \boxed{\hat\theta_N = \Big[\sum_{t=1}^N\varphi(t)\varphi^\top(t)\Big]^{-1}\Big[\sum_{t=1}^N\varphi(t)y(t)\Big]}
-$$
+```
 One-shot computation: no iterative nonlinear optimisation.
 
-- $S_N$ is always symmetric and **positive semidefinite**, so $J_N$ is convex. If $S_N$ is invertible, it is positive definite and the minimum is unique.
-- $\frac1NS_N\to$ the covariance matrix of the regressors, built from $\gamma_y(0), \dots, \gamma_y(n-1)$ (a Toeplitz matrix). It is non-singular whenever $y$ is not a deterministic signal of low complexity: the data must be **"rich enough"** (persistent excitation).
-- In practice the sums start at $t = n+1$, since $y(0), y(-1), \dots$ are not available.
+- $`S_N`$ is always symmetric and **positive semidefinite**, so $`J_N`$ is convex. If $`S_N`$ is invertible, it is positive definite and the minimum is unique.
+- $`\frac1NS_N\to`$ the covariance matrix of the regressors, built from $`\gamma_y(0), \dots, \gamma_y(n-1)`$ (a Toeplitz matrix). It is non-singular whenever $`y`$ is not a deterministic signal of low complexity: the data must be **"rich enough"** (persistent excitation).
+- In practice the sums start at $`t = n+1`$, since $`y(0), y(-1), \dots`$ are not available.
 
 ### Toy example: a complete estimation exercise
 
-Five zero-mean samples of an SSP: $y(1) = \tfrac12,\ y(2) = 0,\ y(3) = -1,\ y(4) = -\tfrac12,\ y(5) = \tfrac14$. **Goal**: estimate a model and predict $\hat y(6\mid5)$.
+Five zero-mean samples of an SSP: $`y(1) = \tfrac12,\ y(2) = 0,\ y(3) = -1,\ y(4) = -\tfrac12,\ y(5) = \tfrac14`$. **Goal**: estimate a model and predict $`\hat y(6\mid5)`$.
 
 ### Model class AR(1)
 
-$y(t) = \dfrac{1}{1 - az^{-1}}e(t)$, $e\sim WN(0,\lambda^2)$, $\theta = [a]$, with $|a| < 1$ for the canonical form.
-$\hat y(t\mid t-1;a) = a\,y(t-1)$: no auto-regression on $\hat y$, linear in $a$.
+$`y(t) = \dfrac{1}{1 - az^{-1}}e(t)`$, $`e\sim WN(0,\lambda^2)`$, $`\theta = [a]`$, with $`|a| < 1`$ for the canonical form.
+$`\hat y(t\mid t-1;a) = a\,y(t-1)`$: no auto-regression on $`\hat y`$, linear in $`a`$.
 
 ### Compute the performance index
 
-The sum starts at $t = 2$ ($y(0)$ is not available), so there are **4** terms:
-$$
+The sum starts at $`t = 2`$ ($`y(0)`$ is not available), so there are **4** terms:
+```math
 J(a) = \frac14\sum_{t=2}^5\big(y(t) - a\,y(t-1)\big)^2 = \frac14\Big[\big(0 - \tfrac a2\big)^2 + (-1 - 0)^2 + \big(-\tfrac12 + a\big)^2 + \big(\tfrac14 + \tfrac a2\big)^2\Big]
 = \frac14\Big(\tfrac32a^2 - \tfrac34a + \tfrac{21}{16}\Big)
-$$
-Quadratic in $a$, minimised in closed form.
+```
+Quadratic in $`a`$, minimised in closed form.
 
 ### Minimisation and optimal estimate
 
-$\dfrac{dJ}{da} = \tfrac14\big(3a - \tfrac34\big) = 0\Rightarrow\boxed{\hat a = \tfrac14}$. Unique minimiser (convex quadratic).
-Model: $y(t) = \frac{1}{1 - \frac14z^{-1}}e(t)$; predictor $\hat y(t\mid t-1) = \tfrac14y(t-1)$; prediction $\hat y(6\mid5) = \tfrac14\cdot\tfrac14 = \tfrac1{16}$.
+$`\dfrac{dJ}{da} = \tfrac14\big(3a - \tfrac34\big) = 0\Rightarrow\boxed{\hat a = \tfrac14}`$. Unique minimiser (convex quadratic).
+Model: $`y(t) = \frac{1}{1 - \frac14z^{-1}}e(t)`$; predictor $`\hat y(t\mid t-1) = \tfrac14y(t-1)`$; prediction $`\hat y(6\mid5) = \tfrac14\cdot\tfrac14 = \tfrac1{16}`$.
 
 **The same result with the LS formula**
 
-$\hat a = \dfrac{\sum_{t=2}^5y(t)y(t-1)}{\sum_{t=2}^5y(t-1)^2} = \dfrac{0 + 0 + \frac12 - \frac18}{\frac14 + 0 + 1 + \frac14} = \dfrac{3/8}{3/2} = \tfrac14$ ✓
+$`\hat a = \dfrac{\sum_{t=2}^5y(t)y(t-1)}{\sum_{t=2}^5y(t-1)^2} = \dfrac{0 + 0 + \frac12 - \frac18}{\frac14 + 0 + 1 + \frac14} = \dfrac{3/8}{3/2} = \tfrac14`$ ✓
 
 ### Estimating the noise variance
 
-$$
+```math
 \hat\lambda^2 = J_N(\hat\theta_N) = \frac1N\sum_t\big(y(t) - \hat y(t\mid t-1;\hat\theta_N)\big)^2
-$$
-It estimates the variance of the prediction error $e(t)$, and it equals the minimum value of the cost.
+```
+It estimates the variance of the prediction error $`e(t)`$, and it equals the minimum value of the cost.
 Toy data:
-$$
+```math
 \hat\lambda^2 = J\big(\tfrac14\big) = \frac14\Big(\frac32\cdot\frac1{16} - \frac34\cdot\frac14 + \frac{21}{16}\Big) = \frac14\cdot\frac{3 - 6 + 42}{32} = \frac{39}{128}\approx0.305
-$$
+```
 
 ### Choosing the model class: the optimal order
 
-Which order $n$? Typical approach: fit models of increasing order and compare a performance index ($J_N$ on validation data, or **information criteria**: FPE, AIC, MDL/BIC).
+Which order $`n`$? Typical approach: fit models of increasing order and compare a performance index ($`J_N`$ on validation data, or **information criteria**: FPE, AIC, MDL/BIC).
 
-$J_N(\hat\theta_N)$ on the **training** data always decreases as $n$ grows (more parameters = more flexibility), so it **can't** be used alone: that leads to over-fitting. Classical criteria (from MIDA 1):
-- **FPE** $= \frac{N + n}{N - n}J_N(\hat\theta_N)$
-- **AIC** $= \frac{2n}{N} + \ln J_N(\hat\theta_N)$
-- **MDL** $= \frac{\ln N}{N}n + \ln J_N(\hat\theta_N)$ (more parsimonious, consistent)
+$`J_N(\hat\theta_N)`$ on the **training** data always decreases as $`n`$ grows (more parameters = more flexibility), so it **can't** be used alone: that leads to over-fitting. Classical criteria (from MIDA 1):
+- **FPE** $`= \frac{N + n}{N - n}J_N(\hat\theta_N)`$
+- **AIC** $`= \frac{2n}{N} + \ln J_N(\hat\theta_N)`$
+- **MDL** $`= \frac{\ln N}{N}n + \ln J_N(\hat\theta_N)`$ (more parsimonious, consistent)
 
-Or **cross-validation**: compute $J$ on data not used for training.
+Or **cross-validation**: compute $`J`$ on data not used for training.
 
 ## Identification of ARMA models (iterative)
 
-### Identification of ARMA$(n,m)$ models
+### Identification of $`\text{ARMA}(n,m)`$ models
 
-1. Dataset $D_N = \{y(1),\dots,y(N)\}$.
-2. Model class: $y(t) = \frac{C(z)}{A(z)}e(t)$, assumed canonical, $\theta = [a_1..a_n, c_1..c_m]^\top$, $n_\theta = n + m$.
-3. PEM: $J_N(\theta) = \frac1N\sum_t\big(y(t) - \hat y(t\mid t-1;\theta)\big)^2$.
+1. Dataset $`D_N = \{y(1),\dots,y(N)\}`$.
+2. Model class: $`y(t) = \frac{C(z)}{A(z)}e(t)`$, assumed canonical, $`\theta = [a_1..a_n, c_1..c_m]^\top`$, $`n_\theta = n + m`$.
+3. PEM: $`J_N(\theta) = \frac1N\sum_t\big(y(t) - \hat y(t\mid t-1;\theta)\big)^2`$.
 
 ### ARMA one-step predictor and PEM
 
-$$
+```math
 \hat y(t\mid t-1;\theta) = \frac{C(z;\theta) - A(z;\theta)}{C(z;\theta)}y(t),\qquad
 \varepsilon(t;\theta) = \frac{A(z;\theta)}{C(z;\theta)}y(t),\qquad
 J_N(\theta) = \frac1N\sum_{t=1}^N\Big[\frac{A(z;\theta)}{C(z;\theta)}y(t)\Big]^2
-$$
-$A/C$ is the model-dependent **whitening filter**. Since $C(z;\theta)$ appears in the **denominator**, $J_N(\theta)$ is in general **not quadratic** in $\theta$: no one-shot LS formula.
+```
+$`A/C`$ is the model-dependent **whitening filter**. Since $`C(z;\theta)`$ appears in the **denominator**, $`J_N(\theta)`$ is in general **not quadratic** in $`\theta`$: no one-shot LS formula.
 
-Derivation of the error: $\varepsilon = y - \frac{C - A}{C}y = \frac{A}{C}y$. If the model is right, $\frac AC y = e$ (white): the filter "whitens" the data.
+Derivation of the error: $`\varepsilon = y - \frac{C - A}{C}y = \frac{A}{C}y`$. If the model is right, $`\frac AC y = e`$ (white): the filter "whitens" the data.
 
 ### Minimising the ARMA prediction-error index
 
-Nonlinear optimisation: an iterative sequence $\theta^{(1)}\to\theta^{(2)}\to\dots\to\hat\theta_N$. At each iteration: evaluate the current model, compute a search direction, update the parameters, repeat until convergence.
+Nonlinear optimisation: an iterative sequence $`\theta^{(1)}\to\theta^{(2)}\to\dots\to\hat\theta_N`$. At each iteration: evaluate the current model, compute a search direction, update the parameters, repeat until convergence.
 
-### Computing the $i$-th step: local quadratic approximation
+### Computing the $`i`$-th step: local quadratic approximation
 
-At each iteration: (1) build a **local quadratic approximation** of $J_N(\theta)$ around $\theta^{(i)}$; (2) take its minimiser as $\theta^{(i+1)}$.
+At each iteration: (1) build a **local quadratic approximation** of $`J_N(\theta)`$ around $`\theta^{(i)}`$; (2) take its minimiser as $`\theta^{(i+1)}`$.
 ⚠️ If the approximation is built around a point where the curvature is **negative** (concave), its stationary point is a maximum, and the "step" goes the wrong way (back up the hill).
 
 ### Newton's method; quasi-Newton
 
 **Newton's method**:
-$$
+```math
 \theta^{(i+1)} = \theta^{(i)} - \big[\nabla^2J_N(\theta^{(i)})\big]^{-1}\nabla J_N(\theta^{(i)})
-$$
+```
 - ✅ **Faster** than a simple gradient method (e.g. back-propagation in neural networks).
 - ⚠️ Convergence **not guaranteed**: if the second derivative (Hessian) is not positive definite, it can step backwards.
 
-**Quasi-Newton**: replace the Hessian with a **positive-definite approximation**. Then $\theta^{(i+1)} = \theta^{(i)} + \alpha^{(i)}d^{(i)}$, with $d^{(i)} = -\tilde H^{-1}\nabla J_N$ a descent direction and $\alpha^{(i)}$ a step size.
+**Quasi-Newton**: replace the Hessian with a **positive-definite approximation**. Then $`\theta^{(i+1)} = \theta^{(i)} + \alpha^{(i)}d^{(i)}`$, with $`d^{(i)} = -\tilde H^{-1}\nabla J_N`$ a descent direction and $`\alpha^{(i)}`$ a step size.
 
 **How it is done for PEM (Gauss–Newton)**
 
-Since $J_N = \frac1N\sum\varepsilon^2$:
-$\nabla J_N = \frac2N\sum\varepsilon(t)\nabla\varepsilon(t)$,
-$\nabla^2J_N = \frac2N\sum\nabla\varepsilon\nabla\varepsilon^\top + \underbrace{\frac2N\sum\varepsilon\nabla^2\varepsilon}_{\text{neglected}}$.
-Keeping only the first term gives an approximate Hessian that is **always positive semidefinite**. This is the quasi-Newton method used in practice (MIDA 1). The gradient $\nabla\varepsilon(t;\theta)$ is computed by filtering the data through $1/C(z)$:
-$\partial\varepsilon/\partial a_i = \frac{1}{C}y(t-i)$, $\partial\varepsilon/\partial c_i = -\frac1C\varepsilon(t-i)$.
+Since $`J_N = \frac1N\sum\varepsilon^2`$:
+$`\nabla J_N = \frac2N\sum\varepsilon(t)\nabla\varepsilon(t)`$,
+$`\nabla^2J_N = \frac2N\sum\nabla\varepsilon\nabla\varepsilon^\top + \underbrace{\frac2N\sum\varepsilon\nabla^2\varepsilon}_{\text{neglected}}`$.
+Keeping only the first term gives an approximate Hessian that is **always positive semidefinite**. This is the quasi-Newton method used in practice (MIDA 1). The gradient $`\nabla\varepsilon(t;\theta)`$ is computed by filtering the data through $`1/C(z)`$:
+$`\partial\varepsilon/\partial a_i = \frac{1}{C}y(t-i)`$, $`\partial\varepsilon/\partial c_i = -\frac1C\varepsilon(t-i)`$.
 
 ### Local minima: multiple restarts
 
@@ -755,44 +757,44 @@ With multiple local minima: run the iterative algorithm **several times from ran
 
 ### Optimal choice of the model order: balanced ARMA models
 
-General idea: try many model orders and choose the best. Use a sequence of **balanced** ARMA models: ARMA(1,0) ($n_\theta = 1$), ARMA(1,1) (2), ARMA(2,1) (3), ARMA(2,2) (4), ... up to ARMA$(M,M)$ ($n_\theta = 2M$).
-Unless there's a specific reason to use pure AR or MA, there's no reason to keep $n$ and $m$ very different (e.g. ARMA(3,3) rather than ARMA(1,5)).
-$2M$ can be large (e.g. 50), but it must satisfy **$2M\ll N$** (e.g. $N = 1000$).
+General idea: try many model orders and choose the best. Use a sequence of **balanced** ARMA models: ARMA(1,0) ($`n_\theta = 1`$), ARMA(1,1) (2), ARMA(2,1) (3), ARMA(2,2) (4), ... up to $`\text{ARMA}(M,M)`$ ($`n_\theta = 2M`$).
+Unless there's a specific reason to use pure AR or MA, there's no reason to keep $`n`$ and $`m`$ very different (e.g. ARMA(3,3) rather than ARMA(1,5)).
+$`2M`$ can be large (e.g. 50), but it must satisfy **$`2M\ll N`$** (e.g. $`N = 1000`$).
 
 ### Model selection by full identification for every order
 
-1. For each of the $2M$ classes, run a full identification → $2M$ models, each optimal within its class.
-2. Naive idea: pick the one with the minimum residual error $J_N(\hat\theta_N; n_\theta)$. ⚠️ **That always picks the maximum order**: $J_N$ on the training data is non-increasing in $n_\theta$ (the model classes are nested).
+1. For each of the $`2M`$ classes, run a full identification → $`2M`$ models, each optimal within its class.
+2. Naive idea: pick the one with the minimum residual error $`J_N(\hat\theta_N; n_\theta)`$. ⚠️ **That always picks the maximum order**: $`J_N`$ on the training data is non-increasing in $`n_\theta`$ (the model classes are nested).
 
 ### Model selection via cross-validation
 
 The best model has to balance **error on the training data** against **ability to generalise**. Classical approach: **cross-validation**. Split the data into
-$$
+```math
 \underbrace{\{y(1),\dots,y(N/2)\}}_{\text{training set } \mathcal D_T}\quad\underbrace{\{y(N/2+1),\dots,y(N)\}}_{\text{validation set } \mathcal D_V}
-$$
-and run the identification for $n_\theta = 1,\dots,2M$.
+```
+and run the identification for $`n_\theta = 1,\dots,2M`$.
 
 ### Cross-validation procedure
 
-For each $n_\theta = 1, 2, \dots, 2M$:
-1. Find $\hat\theta_{N/2}$ by minimising $J_{N/2}(\theta; n_\theta; \mathcal D_T)$ (training set only).
-2. Compute **both** $J_{N/2}(\hat\theta_{N/2}; n_\theta; \mathcal D_T)$ (training error) and $J_{N/2}(\hat\theta_{N/2}; n_\theta; \mathcal D_V)$ (validation error), using the **same** $\hat\theta_{N/2}$ obtained from the training set.
+For each $`n_\theta = 1, 2, \dots, 2M`$:
+1. Find $`\hat\theta_{N/2}`$ by minimising $`J_{N/2}(\theta; n_\theta; \mathcal D_T)`$ (training set only).
+2. Compute **both** $`J_{N/2}(\hat\theta_{N/2}; n_\theta; \mathcal D_T)`$ (training error) and $`J_{N/2}(\hat\theta_{N/2}; n_\theta; \mathcal D_V)`$ (validation error), using the **same** $`\hat\theta_{N/2}`$ obtained from the training set.
 
 ### Result: training vs. validation cost
 
-- Training cost (blue) **decreases monotonically** with $n_\theta$.
+- Training cost (blue) **decreases monotonically** with $`n_\theta`$.
 - Validation cost (red) decreases, then **increases again**.
-- **Optimal order** $n_\theta^*$ = the **minimiser of the validation cost**.
-- Left of $n_\theta^*$: **under-fitting** (order too small). Right: **over-fitting** (order too large; the model fits the noise of the training data and doesn't generalise).
+- **Optimal order** $`n_\theta^*`$ = the **minimiser of the validation cost**.
+- Left of $`n_\theta^*`$: **under-fitting** (order too small). Right: **over-fitting** (order too large; the model fits the noise of the training data and doesn't generalise).
 
 ### Naive picture of under-/over-fitting
 
-Fitting the letter "A" with an increasing number of strokes: $n_\theta = 1$ (one stroke) and $2$ under-fit; $n_\theta = 3$ is correct; $n_\theta = 4, 5$ start fitting irrelevant details of the training drawing (noise), so the validation error goes up.
+Fitting the letter "A" with an increasing number of strokes: $`n_\theta = 1`$ (one stroke) and $`2`$ under-fit; $`n_\theta = 3`$ is correct; $`n_\theta = 4, 5`$ start fitting irrelevant details of the training drawing (noise), so the validation error goes up.
 
 ### Final validation: whiteness test on the residuals
 
-Compute $\varepsilon(t) = y(t) - \hat y(t\mid t-1;\hat\theta_N;\hat n_\theta)$, $t = 1,\dots,N$.
-If the model is **really optimal**, $\varepsilon$ must be **white**: $\hat\gamma_\varepsilon(\tau)\simeq0$ for $\tau\neq0$. Use a **whiteness test** (e.g. Anderson's test: check that the normalised sample correlations $\hat\gamma_\varepsilon(\tau)/\hat\gamma_\varepsilon(0)$ stay inside the confidence band $\pm\beta/\sqrt N$, with $\beta \approx 1.96$ for 95%).
+Compute $`\varepsilon(t) = y(t) - \hat y(t\mid t-1;\hat\theta_N;\hat n_\theta)`$, $`t = 1,\dots,N`$.
+If the model is **really optimal**, $`\varepsilon`$ must be **white**: $`\hat\gamma_\varepsilon(\tau)\simeq0`$ for $`\tau\neq0`$. Use a **whiteness test** (e.g. Anderson's test: check that the normalised sample correlations $`\hat\gamma_\varepsilon(\tau)/\hat\gamma_\varepsilon(0)`$ stay inside the confidence band $`\pm\beta/\sqrt N`$, with $`\beta \approx 1.96`$ for 95%).
 
 ### Whiteness test: decision
 
@@ -804,26 +806,26 @@ Other possible causes of a failed test before going nonlinear: order too low, a 
 
 ### So far: time series. Can PEM be used for I/O models?
 
-Time-series model: $e(t)\to\frac{C(z)}{A(z)}\to y(t)$. Now the dataset is $\{u(1..N)\}, \{y(1..N)\}$ and we want $W(z)$ from $u$ to $y$.
+Time-series model: $`e(t)\to\frac{C(z)}{A(z)}\to y(t)`$. Now the dataset is $`\{u(1..N)\}, \{y(1..N)\}`$ and we want $`W(z)`$ from $`u`$ to $`y`$.
 
 ### A simple parametric PEM approach (ARX without noise modelling)
 
-Model class: $y(t) = \dfrac{B(z)}{A(z)}z^{-1}u(t)$, with $A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}$, $B(z) = b_0 + b_1z^{-1} + \dots + b_pz^{-p}$; $\theta = [a_1..a_n, b_0..b_p]^\top$.
-- $z^{-1}$: at least a one-step delay (strictly proper system).
-- $u(t)$ is a **real, measurable** signal, so the canonical-representation "trick" (spectral equivalence) **does not apply** to $B(z)$: a different $B$ gives a different real output, not an equivalent one. That's why $b_0$ is free (not normalised to 1).
+Model class: $`y(t) = \dfrac{B(z)}{A(z)}z^{-1}u(t)`$, with $`A(z) = 1 + a_1z^{-1} + \dots + a_nz^{-n}`$, $`B(z) = b_0 + b_1z^{-1} + \dots + b_pz^{-p}`$; $`\theta = [a_1..a_n, b_0..b_p]^\top`$.
+- $`z^{-1}`$: at least a one-step delay (strictly proper system).
+- $`u(t)`$ is a **real, measurable** signal, so the canonical-representation "trick" (spectral equivalence) **does not apply** to $`B(z)`$: a different $`B`$ gives a different real output, not an equivalent one. That's why $`b_0`$ is free (not normalised to 1).
 
-Time domain (present time $t-1$; everything on the right is known):
-$$
+Time domain (present time $`t-1`$; everything on the right is known):
+```math
 y(t) = -a_1y(t-1) - \dots - a_ny(t-n) + b_0u(t-1) + \dots + b_pu(t-p-1)
-$$
+```
 
 ### Prediction and optimisation
 
-$$
+```math
 \hat y(t\mid t-1) = -a_1y(t-1) - \dots - a_ny(t-n) + b_0u(t-1) + \dots + b_pu(t-p-1) = \varphi^\top(t)\theta
-$$
-$J_N(\theta)$ is **quadratic** in $\theta$ (type 1) ⇒ unique explicit LS solution, the same least-squares formula as for AR models, with
-$\varphi(t) = [-y(t-1),\dots,-y(t-n),\ u(t-1),\dots,u(t-p-1)]^\top$.
+```
+$`J_N(\theta)`$ is **quadratic** in $`\theta`$ (type 1) ⇒ unique explicit LS solution, the same least-squares formula as for AR models, with
+$`\varphi(t) = [-y(t-1),\dots,-y(t-n),\ u(t-1),\dots,u(t-p-1)]^\top`$.
 
 ### Noise in real data
 
@@ -831,118 +833,118 @@ On real data the procedure above gives a **badly wrong** model: we **ignored the
 - Chapter 2.1 approach: **clean** the data from noise (SVD).
 - Here: **include a noise model** in the identification problem → **ARMAX** models.
 
-Precisely: the equation $y(t) = \varphi^\top(t)\theta$ isn't exactly satisfied by real data. If you write $y = \varphi^\top\theta + \text{residual}$ and the residual is **coloured** (not white), the LS estimate is **biased**: the residual is correlated with the past $y$'s inside $\varphi$. The ARX model $A(z)y(t) = B(z)u(t-1) + e(t)$ with **white** $e$ is unbiased. ARMAX adds a $C(z)$ to model coloured noise.
+Precisely: the equation $`y(t) = \varphi^\top(t)\theta`$ isn't exactly satisfied by real data. If you write $`y = \varphi^\top\theta + \text{residual}`$ and the residual is **coloured** (not white), the LS estimate is **biased**: the residual is correlated with the past $`y`$'s inside $`\varphi`$. The ARX model $`A(z)y(t) = B(z)u(t-1) + e(t)`$ with **white** $`e`$ is unbiased. ARMAX adds a $`C(z)`$ to model coloured noise.
 
 ### ARMAX: a new class of models for I/O systems
 
-$$
+```math
 y(t) = a_1y(t-1) + \dots + a_ny(t-n) + e(t) + c_1e(t-1) + \dots + c_me(t-m) + b_0u(t-k) + \dots + b_pu(t-k-p),\quad e\sim WN(0,\lambda^2)
-$$
-**ARMAX$(n, m, p + k)$**: AR order $n$, MA order $m$, exogenous (X) part with $p+1$ coefficients and **pure delay $k$**.
+```
+**$`\text{ARMAX}(n, m, p + k)`$**: AR order $`n`$, MA order $`m`$, exogenous (X) part with $`p+1`$ coefficients and **pure delay $`k`$**.
 
 ### I/O model with additive noise
 
-$$
+```math
 y(t) = \frac{B(z)}{A(z)}u(t-k) + \frac{C(z)}{A(z)}e(t)
-$$
-An I/O model from $u$ to $y$, plus an **additive** noise model (coloured noise built from white noise). Note that the two TFs share the denominator $A(z)$.
+```
+An I/O model from $`u`$ to $`y`$, plus an **additive** noise model (coloured noise built from white noise). Note that the two TFs share the denominator $`A(z)`$.
 
-The common $A(z)$ is a modelling *choice* (the noise passes through the same dynamics as the input). Models with different denominators exist too (Box–Jenkins, Output-Error), but they aren't covered here.
+The common $`A(z)`$ is a modelling *choice* (the noise passes through the same dynamics as the input). Models with different denominators exist too (Box–Jenkins, Output-Error), but they aren't covered here.
 
 ### Prediction for an ARMAX model
 
-Assumption: the noise part $\frac{C(z)}{A(z)}$ is in **canonical form**. We **cannot** require a canonical form for the exogenous part, because $u$ is a real signal.
-With a delay $k$, the meaningful horizon (e.g. for control design) is $k$ → we study the **$k$-step-ahead** predictor.
+Assumption: the noise part $`\frac{C(z)}{A(z)}`$ is in **canonical form**. We **cannot** require a canonical form for the exogenous part, because $`u`$ is a real signal.
+With a delay $`k`$, the meaningful horizon (e.g. for control design) is $`k`$ → we study the **$`k`$-step-ahead** predictor.
 
-### Splitting $C(z)/A(z)$ and the optimal predictor from noise
+### Splitting $`C(z)/A(z)`$ and the optimal predictor from noise
 
-$k$ steps of long division: $\frac{C}{A} = E + \frac{\tilde R z^{-k}}{A}$. Then
-$$
+$`k`$ steps of long division: $`\frac{C}{A} = E + \frac{\tilde R z^{-k}}{A}`$. Then
+```math
 y(t) = \underbrace{\frac{B}{A}u(t-k)}_{\text{known at } t-k} + \underbrace{E(z)e(t)}_{\text{unpredictable at } t-k} + \underbrace{\frac{\tilde R(z)}{A(z)}e(t-k)}_{\text{known at } t-k}
-$$
-$$
+```
+```math
 \hat y(t\mid t-k) = \frac{B(z)}{A(z)}u(t-k) + \frac{\tilde R(z)}{A(z)}e(t-k)\qquad\text{(from noise)}
-$$
+```
 
-(The noise term can also be written $\frac{\tilde R(z)z^{-k}}{A(z)}e(t)$: it involves only **past** noise, $e(t-k)$ and before.)
+(The noise term can also be written $`\frac{\tilde R(z)z^{-k}}{A(z)}e(t)`$: it involves only **past** noise, $`e(t-k)`$ and before.)
 
 ### Predictor from data (eliminate the noise)
 
-From the model, $e(t) = \frac{A}{C}y(t) - \frac{B}{C}u(t-k)$. Substitute (with $R(z) = \tilde R(z)z^{-k}$):
-$$
+From the model, $`e(t) = \frac{A}{C}y(t) - \frac{B}{C}u(t-k)`$. Substitute (with $`R(z) = \tilde R(z)z^{-k}`$):
+```math
 \hat y(t\mid t-k) = \frac BAu(t-k) + \frac RA\Big[\frac ACy(t) - \frac BCu(t-k)\Big]
 = \frac{B(C - R)}{AC}u(t-k) + \frac RCy(t)
-$$
-Using $C - R = AE$:
-$$
+```
+Using $`C - R = AE`$:
+```math
 \boxed{\hat y(t\mid t-k) = \frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde R(z)}{C(z)}y(t-k)}
-$$
+```
 
 ### Optimal predictor (from data) and prediction error
 
-$$
+```math
 \hat y(t\mid t-k) = \frac{B(z)E(z)}{C(z)}u(t-k) + \frac{\tilde R(z)}{C(z)}y(t-k)
-$$
-- Remove the X part ($B = 0$) and you get exactly the ARMA predictor.
-- $\varepsilon(t) = y(t) - \hat y(t\mid t-k) = E(z)e(t)$: **the same error as the ARMA part**. The X part adds no uncertainty, since it is deterministic (known).
+```
+- Remove the X part ($`B = 0`$) and you get exactly the ARMA predictor.
+- $`\varepsilon(t) = y(t) - \hat y(t\mid t-k) = E(z)e(t)`$: **the same error as the ARMA part**. The X part adds no uncertainty, since it is deterministic (known).
 
-### Special case $k = 1$
+### Special case $`k = 1`$
 
-$k = 1\Rightarrow E(z) = 1\Rightarrow\varepsilon(t) = e(t)$:
-$$
+$`k = 1\Rightarrow E(z) = 1\Rightarrow\varepsilon(t) = e(t)`$:
+```math
 \boxed{\hat y(t\mid t-1) = \frac{B(z)}{C(z)}u(t-1) + \frac{C(z) - A(z)}{C(z)}y(t)}
-$$
+```
 
 **Sanity check on ARX**
- ($C = 1$): $\hat y(t\mid t-1) = B(z)u(t-1) + (1 - A(z))y(t)$. That is exactly the ARX linear regression seen before ✓.
+ ($`C = 1`$): $`\hat y(t\mid t-1) = B(z)u(t-1) + (1 - A(z))y(t)`$. That is exactly the ARX linear regression seen before ✓.
 
 ### Identification of ARMAX models
 
-Dataset $\{u(1..N)\}, \{y(1..N)\}$. Model class:
-$$
+Dataset $`\{u(1..N)\}, \{y(1..N)\}`$. Model class:
+```math
 y(t) = \frac{B(z)}{A(z)}u(t-1) + \frac{C(z)}{A(z)}e(t),\quad
 \theta = [a_1..a_n,\ b_0..b_p,\ c_1..c_m]^\top,\ n_\theta = n + m + p + 1
-$$
-(noise part assumed canonical). Generic model: **ARMAX$(n, m, p+1)$**.
+```
+(noise part assumed canonical). Generic model: **$`\text{ARMAX}(n, m, p+1)`$**.
 
-### Using $k = 1$ doesn't lose generality
+### Using $`k = 1`$ doesn't lose generality
 
-$k = 1$ is the **most general** case. If the true system has delay $k = 3$, i.e. $y(t) = \frac BAu(t-3) + \frac CAe(t)$, identifying with $k = 1$ (and a large enough $p$) gives $\hat b_0\simeq0$, $\hat b_1\simeq0$, so the **true delay is $k = 3$**. The identification tells us the delay; the model assumes only the minimum possible delay, $k = 1$.
+$`k = 1`$ is the **most general** case. If the true system has delay $`k = 3`$, i.e. $`y(t) = \frac BAu(t-3) + \frac CAe(t)`$, identifying with $`k = 1`$ (and a large enough $`p`$) gives $`\hat b_0\simeq0`$, $`\hat b_1\simeq0`$, so the **true delay is $`k = 3`$**. The identification tells us the delay; the model assumes only the minimum possible delay, $`k = 1`$.
 
 ### Performance index (PEM) for ARMAX
 
-$$
+```math
 J_N(\theta) = \frac1N\sum_{t=1}^N\Big(\frac{A(z;\theta)}{C(z;\theta)}y(t) - \frac{B(z;\theta)}{C(z;\theta)}u(t-1)\Big)^2
-$$
-$C(z;\theta)$ is in the **denominator** ⇒ not quadratic in general.
+```
+$`C(z;\theta)`$ is in the **denominator** ⇒ not quadratic in general.
 
 ### Optimisation, model types, and validation
 
-| Model | $J_N(\theta)$ | Optimisation |
+| Model | $`J_N(\theta)`$ | Optimisation |
 |---|---|---|
-| **ARX** ($C = 1$) | quadratic | type 1: one-shot **least squares** |
-| **ARMAX / MAX** ($C\neq1$) | non-quadratic | type 2 or 3: **iterative** + randomised restarts |
+| **ARX** ($`C = 1`$) | quadratic | type 1: one-shot **least squares** |
+| **ARMAX / MAX** ($`C\neq1`$) | non-quadratic | type 2 or 3: **iterative** + randomised restarts |
 
-Order selection: cross-validation. Validation: check that $\varepsilon(t) = y(t) - \hat y(t\mid t-1;\hat\theta_N)$ is **white**.
+Order selection: cross-validation. Validation: check that $`\varepsilon(t) = y(t) - \hat y(t\mid t-1;\hat\theta_N)`$ is **white**.
 
 ## ARMA or ARMAX?
 
 ### When to use ARMA or ARMAX: example 1 (electric motor)
 
-System: an electric motor; output $y(t)$ = motor torque. Inputs: **current** (measurable, controllable, dominant); temperature, supply voltage, nearby magnetic fields (not controllable, not measurable, marginal).
-**Easy decision** → an I/O model (**ARMAX**), with the current as $u(t)$ and everything else in the noise.
+System: an electric motor; output $`y(t)`$ = motor torque. Inputs: **current** (measurable, controllable, dominant); temperature, supply voltage, nearby magnetic fields (not controllable, not measurable, marginal).
+**Easy decision** → an I/O model (**ARMAX**), with the current as $`u(t)`$ and everything else in the noise.
 
 ### Modelling approach: core model + disturbance model
 
-$u(t)\to$ **I/O model** → (+) → $y(t)$, with a **noise model** added at the output. All other inputs are lumped into **one noise model** driven by $e(t)$: $u\to\frac BAz^{-k}$, $e\to\frac CA$.
+$`u(t)\to`$ **I/O model** → (+) → $`y(t)`$, with a **noise model** added at the output. All other inputs are lumped into **one noise model** driven by $`e(t)`$: $`u\to\frac BAz^{-k}`$, $`e\to\frac CA`$.
 
 ### Example 2: an economic system
 
-The system is the "economic world"; $y(t)$ is the stock price of a listed company. Many inputs (some measurable, some not), **none dominant**, **none controllable** → model $y(t)$ as a **time series** (ARMA): $e\to\frac CA\to y$.
+The system is the "economic world"; $`y(t)`$ is the stock price of a listed company. Many inputs (some measurable, some not), **none dominant**, **none controllable** → model $`y(t)`$ as a **time series** (ARMA): $`e\to\frac CA\to y`$.
 
 ### Example 3: an environmental (air) system
 
-$y(t)$ = PM$_{10}$ concentration in Milan. Inputs: wind, rain, temperature, pressure, car traffic, heating in houses, ...
+$`y(t)`$ = $`\text{PM}_{10}`$ concentration in Milan. Inputs: wind, rain, temperature, pressure, car traffic, heating in houses, ...
 Questions: is there a **control variable** (car traffic, via restrictions)? Are some inputs **measurable**? Are there inputs with a **dominant** effect? If yes → **ARMAX**.
 
 ### Choice of regressors: ARMAX vs. ARMA
@@ -954,18 +956,18 @@ Questions: is there a **control variable** (car traffic, via restrictions)? Are 
 
 | | Time series (ARMA) | I/O system (ARMAX) |
 |---|---|---|
-| Simplicity | **simpler**: no measurement except $y(t)$ | **more complex**: bigger model, more signals to measure |
-| Prediction quality | **lower**: less information (only the past of $y$) | **higher**: more measured inputs = more information |
+| Simplicity | **simpler**: no measurement except $`y(t)`$ | **more complex**: bigger model, more signals to measure |
+| Prediction quality | **lower**: less information (only the past of $`y`$) | **higher**: more measured inputs = more information |
 | Control | no | **yes**, if there are controllable inputs |
 
 ## Exam theory questions
 
-1. Define ARMA$(n,m)$, MA, AR. When is an ARMA process stationary? Give the TF and the spectrum.
-2. Define the all-pass filter and prove $|T(e^{j\omega})| = 1$. Define the canonical representation and explain the role of each of its four conditions.
-3. **Derive the optimal $k$-step predictor of an ARMA process** (long division, predictor from noise, predictor from data). Give the error and its variance. The case $k = 1$.
-4. Properties of the prediction-error variance as a function of $k$; ESR.
-5. PEM: definition of $J_N(\theta)$, why one-step prediction, the three types of optimisation problems.
+1. Define $`\text{ARMA}(n,m)`$, MA, AR. When is an ARMA process stationary? Give the TF and the spectrum.
+2. Define the all-pass filter and prove $`|T(e^{j\omega})| = 1`$. Define the canonical representation and explain the role of each of its four conditions.
+3. **Derive the optimal $`k`$-step predictor of an ARMA process** (long division, predictor from noise, predictor from data). Give the error and its variance. The case $`k = 1`$.
+4. Properties of the prediction-error variance as a function of $`k`$; ESR.
+5. PEM: definition of $`J_N(\theta)`$, why one-step prediction, the three types of optimisation problems.
 6. **Least squares for AR/ARX**: derive the normal equations and the explicit solution; uniqueness condition.
 7. ARMA/ARMAX identification: why it is non-quadratic; Newton and quasi-Newton (Gauss–Newton); local minima.
 8. Order selection: why training error alone fails, cross-validation, under-/over-fitting, whiteness test.
-9. **Derive the $k$-step predictor of an ARMAX model.** Why is $k = 1$ general enough? When should you use ARMA vs. ARMAX?
+9. **Derive the $`k`$-step predictor of an ARMAX model.** Why is $`k = 1`$ general enough? When should you use ARMA vs. ARMAX?

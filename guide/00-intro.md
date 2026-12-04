@@ -3,12 +3,12 @@
 ## What the course is about
 
 - Subtitle: *Black-box approaches for modeling and variable estimation.*
-- Picture: a car with sensors produces measured signals $s(t)$, which feed a **black-box (data-driven) model** that outputs an estimate $\hat y(t)$ of a variable of interest.
-- The black-box model is trained by **supervised learning** on recorded input/output data $u(t), y(t)$.
+- Picture: a car with sensors produces measured signals $`s(t)`$, which feed a **black-box (data-driven) model** that outputs an estimate $`\hat y(t)`$ of a variable of interest.
+- The black-box model is trained by **supervised learning** on recorded input/output data $`u(t), y(t)`$.
 
 The whole course is about two closely related things:
 1. **Building models from data** (system identification): find a mathematical model of a dynamic system using measured inputs and outputs instead of physics.
-2. **Estimating variables that are not measured** (state sensing, *virtual sensing*, *software sensing*): compute $\hat y(t)$ from signals $s(t)$ that *are* measured.
+2. **Estimating variables that are not measured** (state sensing, *virtual sensing*, *software sensing*): compute $`\hat y(t)`$ from signals $`s(t)`$ that *are* measured.
 
 "Black-box" means we do not care about the physics inside the box. We only want the input→output behaviour to be reproduced well.
 
@@ -29,48 +29,48 @@ This repo covers MIDA 2 only. Because each part has two theory questions, you ne
 
 ### Reference example: ABS for a car (block diagram)
 
-$$
+```math
 u(t) = V(t)\ \longrightarrow\ \boxed{\text{Car dynamics (vehicle + wheels)}}\ \longrightarrow\ y(t) = \lambda(t)
-$$
-- **Input** $u(t) = V(t)$: voltage applied to the electric motor of the brake actuator.
-- **Output** $y(t) = \lambda(t)$: longitudinal **wheel slip**.
+```
+- **Input** $`u(t) = V(t)`$: voltage applied to the electric motor of the brake actuator.
+- **Output** $`y(t) = \lambda(t)`$: longitudinal **wheel slip**.
 
 The ABS (Anti-lock Braking System) is the running example of the course. The thing we can act on is the voltage of the brake actuator's e-motor. The thing we want to control is the wheel slip. Everything between them (motor, hydraulics, wheel, tyre, vehicle) is "the system".
 
 ### Longitudinal wheel slip
 
-$$
+```math
 \lambda(t) = \frac{v(t) - \omega(t)\,R}{v(t)}, \qquad 0 \le \lambda(t) \le 1
-$$
-- $v(t)$: longitudinal speed of the vehicle (wheel centre); $\omega(t)$: angular speed of the wheel; $R$: wheel radius.
-- $F_x(t)$: longitudinal friction force between tyre and ground, which brakes the car.
-- $\lambda$ is **dimensionless**: $\lambda = 0$ means the wheel is **free-rolling** ($\omega R = v$); $\lambda = 1$ means the wheel is **locked** ($\omega = 0$ while $v > 0$).
+```
+- $`v(t)`$: longitudinal speed of the vehicle (wheel centre); $`\omega(t)`$: angular speed of the wheel; $`R`$: wheel radius.
+- $`F_x(t)`$: longitudinal friction force between tyre and ground, which brakes the car.
+- $`\lambda`$ is **dimensionless**: $`\lambda = 0`$ means the wheel is **free-rolling** ($`\omega R = v`$); $`\lambda = 1`$ means the wheel is **locked** ($`\omega = 0`$ while $`v > 0`$).
 
-$\omega R$ is the speed of the tyre's contact point relative to the wheel centre. If it equals the vehicle speed, there is no sliding. When you brake, the wheel slows down more than the car, so $\omega R < v$ and the slip grows. The definition above is the **braking** slip. In braking, $0 \le \omega R \le v$, which is why $\lambda \in [0,1]$.
+$`\omega R`$ is the speed of the tyre's contact point relative to the wheel centre. If it equals the vehicle speed, there is no sliding. When you brake, the wheel slows down more than the car, so $`\omega R < v`$ and the slip grows. The definition above is the **braking** slip. In braking, $`0 \le \omega R \le v`$, which is why $`\lambda \in [0,1]`$.
 
 ### Longitudinal tyre force vs. slip
 
-- The curve $F_x(\lambda)$ grows from 0, reaches a **peak** at $\lambda = \bar\lambda$, then decreases towards $\lambda = 1$.
-- **Stable region** $0 \le \lambda < \bar\lambda$: more slip gives more braking force.
-- **Unstable region** $\bar\lambda < \lambda \le 1$: more slip gives *less* braking force, so the wheel tends to lock.
-- $\bar\lambda$ is the **best performance point**: maximum braking force, on the boundary between stability and instability.
+- The curve $`F_x(\lambda)`$ grows from 0, reaches a **peak** at $`\lambda = \bar\lambda`$, then decreases towards $`\lambda = 1`$.
+- **Stable region** $`0 \le \lambda < \bar\lambda`$: more slip gives more braking force.
+- **Unstable region** $`\bar\lambda < \lambda \le 1`$: more slip gives *less* braking force, so the wheel tends to lock.
+- $`\bar\lambda`$ is the **best performance point**: maximum braking force, on the boundary between stability and instability.
 
-This is why ABS exists. Beyond the peak there is positive feedback: more brake torque → more slip → less friction force → the wheel decelerates even faster → it locks. A locked wheel gives less braking force *and* no lateral force, so the car can't be steered. Typical $\bar\lambda$ on dry asphalt is about 0.1–0.2.
+This is why ABS exists. Beyond the peak there is positive feedback: more brake torque → more slip → less friction force → the wheel decelerates even faster → it locks. A locked wheel gives less braking force *and* no lateral force, so the car can't be steered. Typical $`\bar\lambda`$ on dry asphalt is about 0.1–0.2.
 
 ### ABS: control when the driver overshoots the peak
 
-$$
+```math
 \bar\lambda\ (\text{desired slip}) \to \boxed{\text{ABS control algorithm}} \xrightarrow{\ V(t)\ } \boxed{\text{System (vehicle + wheels)}} \to \lambda(t)
-$$
-with feedback of $\lambda(t)$ to the controller.
-- **Why ABS is needed**: if the driver asks for more slip than the optimum (overshoots the peak of $F_x$), the tyre enters the unstable region and the wheel locks.
-- **Model-based design**: to design the ABS controller we need a model of the system. **Key question: how do we model the dynamics from $V(t)$ to $\lambda(t)$?**
+```
+with feedback of $`\lambda(t)`$ to the controller.
+- **Why ABS is needed**: if the driver asks for more slip than the optimum (overshoots the peak of $`F_x`$), the tyre enters the unstable region and the wheel locks.
+- **Model-based design**: to design the ABS controller we need a model of the system. **Key question: how do we model the dynamics from $`V(t)`$ to $`\lambda(t)`$?**
 
 This motivates the first half of the course: you need a **model** to design a controller. The rest of the intro shows the two ways to get one.
 
 ### Multi-domain modeling of vehicle dynamics
 
-The chain from $V(t)$ to $\lambda(t)$ crosses several physical domains:
+The chain from $`V(t)`$ to $`\lambda(t)`$ crosses several physical domains:
 
 | Block | Dynamics | Domain |
 |---|---|---|
@@ -90,17 +90,17 @@ Writing a first-principles model for every block is possible, but slow. It needs
 ### Two modeling approaches: white-box vs. black-box
 
 **1. White-box modeling**: the model comes from first principles, e.g.
-$$
+```math
 \begin{cases}
 m\,\dot v = \sum F = -F_x \quad &\text{(vehicle longitudinal dynamics, Newton)}\\
 J\,\dot\omega = R\,F_x - T_b \quad &\text{(wheel rotational dynamics, } T_b \text{ = brake torque)}\\
 \ \vdots & \text{(motor, hydraulics, ...)}
 \end{cases}
-$$
+```
 
 **2. Black-box modeling**: run an **experiment** → collect **data** → **learn** the model from the data.
-- Input $u(t) = V(t)$ (e.g. brake voltage/pressure), usually a rich random-like signal. Output $y(t) = \lambda(t)$.
-- Samples $t = 1, 2, \dots, N$, sampling time $\Delta$ (e.g. 5 ms), number of data points $N$.
+- Input $`u(t) = V(t)`$ (e.g. brake voltage/pressure), usually a rich random-like signal. Output $`y(t) = \lambda(t)`$.
+- Samples $`t = 1, 2, \dots, N`$, sampling time $`\Delta`$ (e.g. 5 ms), number of data points $`N`$.
 
 | | White-box | Black-box |
 |---|---|---|
@@ -115,11 +115,11 @@ Grey-box (chapter 2.6) is the mix of the two: a physical structure with some par
 
 ### Second problem: state sensing / variable estimation
 
-- The slip $\lambda(t) = \dfrac{v(t) - \omega(t)R}{v(t)}$ needs $\omega(t)$ (easy: wheel **encoder**) and $v(t)$ (hard: from **GPS** or optical sensors).
+- The slip $`\lambda(t) = \dfrac{v(t) - \omega(t)R}{v(t)}`$ needs $`\omega(t)`$ (easy: wheel **encoder**) and $`v(t)`$ (hard: from **GPS** or optical sensors).
 - **Limits of direct measurement**: GPS is not always available (tunnels, urban canyons, low coverage). Optical ground-speed sensors are not always available (dirt, weather, occlusions), and they are expensive.
-- **So we must estimate** $v(t)$ (and hence $\lambda(t)$), using a model and the signals that *are* measured, e.g. wheel speeds $\omega_1,\dots,\omega_4$, longitudinal acceleration $a_x$, steering angle $\delta$, GPS when available, IMU...
-- Block diagram: $V(t) \to$ System $\to \lambda(t)$ (not measurable). The measured signals go into a **state estimator / sensor-fusion** block, which outputs $\hat v(t)$ and therefore $\hat\lambda(t)$.
-- **Goal**: estimate the unmeasurable wheel slip $\lambda(t)$ with a model-based observer or a data-driven estimator (sensor fusion).
+- **So we must estimate** $`v(t)`$ (and hence $`\lambda(t)`$), using a model and the signals that *are* measured, e.g. wheel speeds $`\omega_1,\dots,\omega_4`$, longitudinal acceleration $`a_x`$, steering angle $`\delta`$, GPS when available, IMU...
+- Block diagram: $`V(t) \to`$ System $`\to \lambda(t)`$ (not measurable). The measured signals go into a **state estimator / sensor-fusion** block, which outputs $`\hat v(t)`$ and therefore $`\hat\lambda(t)`$.
+- **Goal**: estimate the unmeasurable wheel slip $`\lambda(t)`$ with a model-based observer or a data-driven estimator (sensor fusion).
 
 This is the second big topic of MIDA 2: **software (virtual) sensing**. A variable that we can't measure cheaply or reliably is computed from other measurements. There are two families of solutions, both in the course:
 - **model-based** (e.g. the Kalman filter, chapter 2.4): needs a model of the system;
@@ -127,10 +127,10 @@ This is the second big topic of MIDA 2: **software (virtual) sensing**. A variab
 
 ### Summary of a general control architecture (e.g. ABS)
 
-$$
+```math
 \underbrace{\text{Reference calculation \& planning}}_{\text{e.g. desired slip}} \xrightarrow{\bar\lambda} \text{Control algorithm} \xrightarrow{u = V} \text{System (vehicle + wheels)} \xrightarrow{\lambda} \text{output}
-$$
-**Sensors** measure some variables (e.g. wheel speeds). An estimator turns them into $\hat\lambda$, which is fed back to the controller.
+```
+**Sensors** measure some variables (e.g. wheel speeds). An estimator turns them into $`\hat\lambda`$, which is fed back to the controller.
 
 This course focuses on:
 1. **System modeling**: modeling the vehicle and its subsystems.
@@ -142,10 +142,10 @@ Every modern control system has these blocks: **planning** (what we want), **con
 
 ### End-to-end AI for control: main idea
 
-- **Goal**: use AI to learn *end-to-end* the map from sensor measurements $s(t)$ to the control action $u(t)$, replicating an existing (good) controller.
-- **Training (data collection)**: record sequences while the system works correctly (e.g. with a well-designed controller). Dataset: $\{s(t), u(t), y(t)\}$ with good control performance.
+- **Goal**: use AI to learn *end-to-end* the map from sensor measurements $`s(t)`$ to the control action $`u(t)`$, replicating an existing (good) controller.
+- **Training (data collection)**: record sequences while the system works correctly (e.g. with a well-designed controller). Dataset: $`\{s(t), u(t), y(t)\}`$ with good control performance.
 - **Supervised learning (end-to-end)**.
-- **Deployment**: the trained model maps $s(t)$ directly to $u(t)$ and replaces the controller.
+- **Deployment**: the trained model maps $`s(t)`$ directly to $`u(t)`$ and replaces the controller.
 
 This is the extreme form of the black-box idea: learn the controller itself, not the plant model or the estimator. It is powerful, but:
 - it can only be as good as the controller it imitates (or the behaviour in the data);
